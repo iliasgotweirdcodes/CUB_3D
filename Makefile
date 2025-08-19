@@ -8,6 +8,9 @@ SRC = cub.c
 
 HEADER = cub.h
 
+# MXFLAGS = -lmlx -framework OpenGL -framework AppKit
+# MXFLAGS = MLXFLAGS = -lmlx -lXext -lX11 -lm
+
 OSRC = $(SRC:%.c=%.o)
 
 all : $(NAME)
@@ -17,7 +20,7 @@ all : $(NAME)
 	@echo "Compiling" $< "to" $@
 
 $(NAME) : $(OSRC)
-	@$(CC) $(CFLAGS) $(OSRC) -o $(NAME)
+	@$(CC) $(CFLAGS) $(MXFLAGS) $(OSRC) -o $(NAME)
 
 clean:
 	@rm -f $(OSRC)

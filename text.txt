@@ -1,0 +1,37 @@
+Ach khassk t9ra bach tkoun outstanding
+
+Maths:
+
+Trigonometry basics (sin, cos, tan).
+
+Pythagore (distance calculation).
+
+Raycasting logic (dda ray mn player direction, check f map fin kayt9abl m3a wall).
+
+Parsing:
+
+Read files line by line (get_next_line).
+
+String splitting, trimming, verifying values.
+
+Error handling strict.
+
+MiniLibX:
+
+How to open window.
+
+How to draw pixels o images.
+
+Event handling (keypress, close).
+
+Memory management:
+
+Structs bach t7afed parsing data.
+
+Free properly.
+
+Algorithms:
+
+DDA (Digital Differential Analyzer) or Bresenham method bach tchouf ray hits.
+
+Projection logic (convert distance -> wall height).
