@@ -1,37 +1,58 @@
-Ach khassk t9ra bach tkoun outstanding
+    Parsing
 
-Maths:
+    t9ra file .cub
 
-Trigonometry basics (sin, cos, tan).
+    tjbd menno textures, colors, map
 
-Pythagore (distance calculation).
+    tverifi map makhasshach tkon m7ellla
 
-Raycasting logic (dda ray mn player direction, check f map fin kayt9abl m3a wall).
+    Initialization
 
-Parsing:
+    t7eded position o direction dyal player
 
-Read files line by line (get_next_line).
+    t7eded camera plane
 
-String splitting, trimming, verifying values.
+    tft7 window b minilibx
 
-Error handling strict.
+    tload textures
 
-MiniLibX:
+    Main loop (raycasting)
 
-How to open window.
+    bda loop 3la kol column f screen
 
-How to draw pixels o images.
+    7ssab direction dyal ray
 
-Event handling (keypress, close).
+    st3mel DDA bach tchouf fin ray ytsadam m3a wall
 
-Memory management:
+    7ssab distance mn player l wall
 
-Structs bach t7afed parsing data.
+    project wall f screen b height mnasba
 
-Free properly.
+    draw floor o ceiling
 
-Algorithms:
+    Controls
 
-DDA (Digital Differential Analyzer) or Bresenham method bach tchouf ray hits.
+    WASD bach tmove
 
-Projection logic (convert distance -> wall height).
+    arrow keys bach trotate
+
+    ESC / red cross bach tsd window
+
+    Clean exit
+
+    tfree memory
+
+    tclose textures o window
+
+
+    parse_cub_file() → tjbd ldata mn file.
+
+parse_map() → create map grid o check valid.
+
+init_player() → t7eded spawn position + direction.
+
+init_window() → tfth window bach yban drawing.
+
+load_textures() → tjbd ltextures mn files.
+
+raycast_loop() → core dyal rendering.

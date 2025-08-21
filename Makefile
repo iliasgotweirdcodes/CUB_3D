@@ -35,7 +35,13 @@ NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC = cub.c
+SRC = 	cub.c\
+		getnextline/get_next_line_utils.c\
+		getnextline/get_next_line.c\
+		red_map.c\
+		map_len.c\
+		builde_map.c\
+
 OSRC = $(SRC:.c=.o)
 
 HEADER = cub.h
