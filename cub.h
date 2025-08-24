@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:17:05 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/24 01:07:01 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/25 00:09:18 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <math.h>
 #include "minilibx-linux/mlx.h"
 #include "getnextline/get_next_line.h"
 #include <fcntl.h>
 
-#define KEY_EXIT 17
-
+# define KEY_EXIT 17
+# define KEY_LEF 65361
+# define KEY_RIG 65363
+# define KEY_UP 65362
+# define KEY_DOW 65364
 
 typedef struct s_cub
 {
@@ -36,6 +40,7 @@ typedef struct s_cub
     int     dir_x;
     char    trend;
 	void	*img;
+	void	*img1;
 }   t_cub;
 
 char	*get_next_line(int fd);
@@ -45,5 +50,5 @@ int	    len_y(char **map);
 void	applly_map(t_cub * cub);
 void    find_player_pos(t_cub *cub);
 int     serche_snwe(t_cub *cub);
-
+int     presse_key(int keycode, t_cub *cub);
 #endif

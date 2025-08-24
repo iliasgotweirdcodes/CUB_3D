@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:16:50 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/24 00:50:45 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/24 23:46:42 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,7 @@ int main(int ac, char **av)
     cub->win = mlx_new_window(cub->mlx, cub->weith * 32, cub->hight * 32, "cub_3D");
     applly_map(cub);
     mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
+    // mlx_loop_hook(cub->mlx, presse_key, cub);
+    mlx_hook(cub->win, 2, 1, presse_key, cub);
     mlx_loop(cub->mlx);
 }
