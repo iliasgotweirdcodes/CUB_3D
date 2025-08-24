@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:17:05 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/21 12:01:56 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/24 01:07:01 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,9 @@ typedef struct s_cub
     int     weith;
     int     p_x;
     int     p_y;
+    int     dir_y;
+    int     dir_x;
+    char    trend;
 	void	*img;
 }   t_cub;
 
@@ -40,5 +43,7 @@ char    **red_map(char *file);
 int	    len_x(char *map);
 int	    len_y(char **map);
 void	applly_map(t_cub * cub);
+void    find_player_pos(t_cub *cub);
+int     serche_snwe(t_cub *cub);
 
 #endif

@@ -56,3 +56,216 @@ init_window() → tfth window bach yban drawing.
 load_textures() → tjbd ltextures mn files.
 
 raycast_loop() → core dyal rendering.
+
+
+
+
+🟢 Daor dial init_player
+
+init_player hya wa7da mn lfunctions lbasisiya f project cub3D.
+
+daor dialha:
+
+t7dded mnin kaybda player f map.
+
+t7dded ach direction kaychouf.
+
+t7dded camera plane bach raycasting y3rf ach fov (field of view).
+
+tbdl dak char dial spawn (N, S, E, W) b 0 bach lmap ykon clean.
+
+⚠️ ila ma 3mrtich player b hadchi, raycasting ghadi ybda ydir calculations b data khawya → crash ola screen khawi.
+
+🟢 Marahil kifach tkhadem init_player
+1. T9lb 3la spawn f map
+
+khassk tloop 3la map b rows & cols.
+
+mnin tla9a N ola S ola E ola W:
+
+khoud position dial cell (x,y).
+
+khoud orientation char.
+
+👉 hna katkoun 3raft fin player ghadi ybda o ach direction.
+
+2. T7ssab position precise
+
+dak (x,y) dial cell khass ytzad lih .5 f x w y.
+
+علاش .5?
+
+hit bghina player ybda f center dial case, machi f edge.
+
+ila ma zidnach .5, player ghadi yban stuck f corner.
+
+👉 mthal:
+
+cell spawn = (4,1).
+
+position precise = (4.5, 1.5).
+
+3. T7dded direction vector
+
+direction vector (dir_x, dir_y) kay3ni fin kaychouf player.
+
+katsma orientation vector:
+
+N → (0, -1)
+
+S → (0, +1)
+
+E → (+1, 0)
+
+W → (-1, 0)
+
+👉 mthal:
+
+ila player N, dir = (0, -1).
+
+hadi kat3ni raycasting ghadi ybda ydir rays lfou9.
+
+4. T7dded camera plane
+
+camera plane howa vector morthaba 3la direction.
+
+hadi katsma projection plane dial camera.
+
+3lach kayn?
+
+bach raycasting y9dr y3rf ch7al wide kaychouf player.
+
+f cub3D dima kaykono lvalues dyal plane constant (≈0.66).
+
+👉 mthal:
+
+ila dir = (0, -1) (north).
+
+plane = (0.66, 0).
+
+hadi kat3ni lcamera wide 66° f lisar w limn.
+
+5. Tcleani spawn f map
+
+dak char (N, S, E, W) khas ytbdl b 0.
+
+علاش؟
+
+hit makan dyal player khawi, machi wall.
+
+ila khaliti N, raycasting y9dr y7ssabha b7al wall.
+
+6. T7ot f struct
+
+daba player khaso ykon f struct:
+
+position (x,y).
+
+direction (dir_x, dir_y).
+
+plane (plane_x, plane_y).
+
+
+
+
+"1. find_spawn()
+
+daor: tqleb 3la map o tl9a char N / S / E / W.
+
+output: position (x,y) + orientation char.
+
+2. set_player_position()
+
+daor: t7ssab coordinates precise (center dial case).
+
+example: ila spawn f (4,1) → position = (4.5, 1.5).
+
+3. set_player_direction()
+
+daor: 3la 7asab orientation, t7dded vector dial direction (dir_x, dir_y).
+
+example:
+
+N → (0, -1)
+
+S → (0, +1)
+
+E → (+1, 0)
+
+W → (-1, 0)
+
+4. set_camera_plane()
+
+daor: t7ssab perpendicular vector bach t7dded FOV (≈ 66°).
+
+example: ila dir = (0, -1) → plane = (0.66, 0).
+
+5. clean_map_spawn()
+
+daor: tbdl dak char N / S / E / W b 0 f map, bach yb9a clean.
+
+6. init_player()
+
+daor: t3ayet lkol functions li fo9 b tartib:
+
+find_spawn()
+
+set_player_position()
+
+set_player_direction()
+
+set_camera_plane()
+
+clean_map_spawn()
+
+📌 summary:
+
+find_spawn → l9a fin ybda.
+
+set_player_position → hoto f center dial case.
+
+set_player_direction → direction vector.
+
+set_camera_plane → FOV.
+
+clean_map_spawn → n9i map.
+
+init_player → jam3hom kamlin."
+
+
+
+"set_player_position() → dir x.5 f center.
+
+set_player_direction() → 7awel trend l vector.
+
+set_camera_plane() → 7ssab perpendicular.
+
+clean_map_spawn()"
+
+
+
+wach had shih 100 o 3tini amtila 3la kola direction b mital marssoum "bdarija o hna 3andna x hia stora o y homa caractere "
+void find_player_pos(t_cub *cub)
+{
+	serche_snwe(cub);
+	if (cub->trend == 'N')
+	{
+		cub->dir_x = 0;
+		cub->dir_y = -1;
+	}
+	else if (cub->trend == 'S')
+	{
+		cub->dir_x = 0;
+		cub->dir_y = +1;
+	}
+	else if (cub->trend == 'W')
+	{
+		cub->dir_x = -1;
+		cub->dir_y = 0;
+	}
+	else if (cub->trend == 'E')
+	{
+		cub->dir_x = +1;
+		cub->dir_y = 0;
+	}
+}
