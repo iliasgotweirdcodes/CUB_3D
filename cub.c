@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:16:50 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/25 19:20:06 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/25 23:47:05 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ int main(int ac, char **av)
     cub->weith = len_x(*cub->map);
     cub->hight = len_y(cub->map);
     serche_snwe(cub);
-	// find_player_pos(cub);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->weith * 32, cub->hight * 32, "cub_3D");
     applly_map(cub, 0, 0);

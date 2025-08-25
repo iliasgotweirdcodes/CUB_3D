@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:17:05 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/25 17:14:21 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/25 23:26:26 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ int	    len_y(char **map);
 // void	applly_map(t_cub * cub);
 void    applly_map(t_cub *cub, int x, int y);
 void    find_player_pos(t_cub *cub);
-int     serche_snwe(t_cub *cub);
+// int     serche_snwe(t_cub *cub);
+void	serche_snwe(t_cub *cub);
 int     presse_key(int keycode, t_cub *cub);
 #endif
