@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:32:11 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/25 00:09:35 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/25 19:19:11 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int serche_snwe(t_cub *cub)
 			{
 				cub->p_x = i;
 				cub->p_y = j;
-				cub->trend = cub->map[i][j];
 				return (1);
 			}
 			j++;
@@ -68,67 +67,107 @@ void filexpm_to_image(t_cub *cub)
 	cub->img = mlx_xpm_file_to_image(cub->mlx, "white.xpm", &x, &y);
 	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "black.xpm", &x, &y);
 }
-void player_moving(t_cub *cub, int x, int y)
-{
-	serche_snwe(cub);
-	int j;
-	int i = 0;
-	while (i < cub->hight)
-	{
-		j = 0;
-		while (j < cub->weith)
-		{
-			if (cub->map[i][j] == 'N')
-			{
-				printf("[%d]\n", cub->p_y);
-				printf("[%d]\n", cub->p_x);
-				mlx_pixel_put(cub->mlx, cub->win, cub->p_x * y, cub->p_y++ * x, 0x0000FF00);
-			}
-			j++;
-		}
-		i++;
-	}
-}
+// void player_moving(t_cub *cub, int x, int y)
+// {
+// 	serche_snwe(cub);
+// 	int j;
+// 	int i = 0;
+// 	while (i < cub->hight)
+// 	{
+// 		j = 0;
+// 		while (j < cub->weith)
+// 		{
+// 			if (cub->map[i][j] == 'N')
+// 			{
+// 				printf("[%d]\n", cub->p_y);
+// 				printf("[%d]\n", cub->p_x);
+// 				mlx_pixel_put(cub->mlx, cub->win, x, y, 0x0000FF00);
+// 			}
+// 			j++;
+// 		}
+// 		i++;
+// 	}
+// }
+
+// void move_player(t_cub *cub, int x, int y)
+// {
+// 	int i = 0;
+// 	int j;
+// 	while (cub->map[i])
+// 	{
+// 		j = 0;
+// 		while (cub->map[i][j])
+// 		{
+// 			if (cub->map[i][j] == 'N')
+// 			{
+// 				mlx_pixel_put(cub->mlx, cub->win, y * 32 + 16, x * 32 + 16, 0x0000FF00);
+// 			}
+// 			j++;
+// 		}
+// 		i++;
+// 	}
+// }
+
 int presse_key(int keycode, t_cub *cub)
 {
-	printf("x%d\n", cub->p_x);
-	printf("y%d\n", cub->p_y);
-	if (keycode == KEY_DOW)
+	printf("----%d\n", keycode);
+	if (keycode == ESC)
 	{
-		player_moving(cub, 0, +5);
+		mlx_destroy_window(cub->mlx, cub->win);
+		exit(0);
+	}
+	else if (keycode == KEY_DOW)
+	{
+		cub->p_y++;
 	}
 	else if (keycode == KEY_LEF)
 	{
-		player_moving(cub, -5, 0);
+		cub->p_x--;
 	}
 	else if (keycode == KEY_RIG)
 	{
-		player_moving(cub, +5, 0);
+		cub->p_x++;
 	}
 	else if (keycode == KEY_UP)
 	{
-		player_moving(cub, -5, 0);
+		cub->p_y--;
 	}
+	applly_map(cub, cub->p_x, cub->p_y);
 	return (0);
 }
-void applly_map(t_cub *cub)
+void applly_map(t_cub *cub, int x, int y)
 {
 	int i = 0;
 	int j;
 	filexpm_to_image(cub);
-	serche_snwe(cub);
-	while (i < cub->hight)
+	// x = cub->p_x;
+	// y = cub->p_y;
+	while (cub->map[i])
 	{
 		j = 0;
-		while (j < cub->weith)
+		while (cub->map[i][j])
 		{
 			if (cub->map[i][j] == '1')
 			{
-				mlx_put_image_to_window(cub->mlx, cub->win, cub->img1, j * 32, i * 32);
+				mlx_put_image_to_window(cub->mlx, cub->win, cub->img, j * 32, i * 32);
 			}
 			else if (cub->map[i][j] == '0')
 			{
-				mlx_put_image_to_window(cub->mlx, cub->win, cub->img, j * 32, i * 32);
+				mlx_put_image_to_window(cub->mlx, cub->win, cub->img1, j * 32, i * 32);
+			}
+			else if (cub->map[i][j] == 'N')
+			{
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16 - 1, y  + 16 - 1, 0x0000FF00);
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16, y  + 16 - 1, 0x0000FF00);
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16 + 1, y  + 16 - 1, 0x0000FF00);
+				//
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16 -1, y  + 16, 0x0000FF00);
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16, y  + 16, 0x0000FF00);
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16 + 1, y  + 16, 0x0000FF00);
+				//
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16 - 1, y  + 16 + 1, 0x0000FF00);
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16, y  + 16 + 1, 0x0000FF00);
+				mlx_pixel_put(cub->mlx, cub->win, x  + 16 + 1, y  + 16 + 1, 0x0000FF00);
 			}
 			j++;
 		}

@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:16:50 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/24 23:46:42 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/25 19:20:06 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@ int press_x(t_cub *cub)
     mlx_destroy_window(cub->mlx, cub->win);
     exit(0);
 }
+// int clear(t_cub *cub) {
+//     mlx_clear_window(cub->mlx, cub->win);
+//     applly_map(cub, 0, 0);
+//     return 1;
+// }
 int main(int ac, char **av)
 {
     (void)ac;
@@ -34,9 +39,8 @@ int main(int ac, char **av)
 	// find_player_pos(cub);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->weith * 32, cub->hight * 32, "cub_3D");
-    applly_map(cub);
+    applly_map(cub, 0, 0);
     mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
-    // mlx_loop_hook(cub->mlx, presse_key, cub);
     mlx_hook(cub->win, 2, 1, presse_key, cub);
     mlx_loop(cub->mlx);
 }
