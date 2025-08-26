@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:16:50 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/25 23:47:05 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/26 20:21:00 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int main(int ac, char **av)
     serche_snwe(cub);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->weith * 32, cub->hight * 32, "cub_3D");
-    applly_map(cub, 0, 0);
+    applly_map(cub, cub->p_x, cub->p_y);
     mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
     mlx_hook(cub->win, 2, 1, presse_key, cub);
     mlx_loop(cub->mlx);

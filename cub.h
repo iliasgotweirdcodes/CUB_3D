@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:17:05 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/25 23:26:26 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/26 21:05:36 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,14 @@ typedef struct s_cub
     char    **map;
     int     hight;
     int     weith;
-    int     p_x;
-    int     p_y;
+    float     p_x;
+    float     p_y;
     int     dir_y;
     int     dir_x;
     char    trend;
 	void	*img;
 	void	*img1;
+    float   p_ang;
 }   t_cub;
 
 char	*get_next_line(int fd);
