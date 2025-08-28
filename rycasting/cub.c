@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 12:16:50 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/26 20:21:00 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/28 11:32:59 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int main(int ac, char **av)
     cub->weith = len_x(*cub->map);
     cub->hight = len_y(cub->map);
     serche_snwe(cub);
+    ft_set_ang(cub);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->weith * 32, cub->hight * 32, "cub_3D");
     applly_map(cub, cub->p_x, cub->p_y);

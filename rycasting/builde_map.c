@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builde_map.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:32:11 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/27 23:24:30 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/08/28 15:45:36 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void serche_snwe(t_cub *cub)
 				cub->p_ang = 45 * (M_PI / 180);
 				cub->p_x = j * 32 + 16;
 				cub->p_y = i * 32 + 16;
-				// cub->trend = cub->map[i][j];
+				 cub->trend = cub->map[i][j];
 				cub->map[i][j] = '0';
 				// return;
 			}
@@ -37,7 +37,26 @@ void serche_snwe(t_cub *cub)
 		i++;
 	}
 }
-
+void ft_set_ang(t_cub *cub)
+{
+	serche_snwe(cub);
+	if (cub->trend == 'N')
+	{		
+		cub->p_ang = 45;
+	}
+	else if (cub->trend == 'S')
+	{	
+		cub->p_ang = 45;
+	}
+	else if (cub->trend == 'W')
+	{
+		cub->p_ang = 45;
+	}
+	else if (cub->trend == 'E')
+	{
+		cub->p_ang = 45;
+	}
+}
 void filexpm_to_image(t_cub *cub)
 {
 	int x = 32;
@@ -45,32 +64,30 @@ void filexpm_to_image(t_cub *cub)
 	cub->img = mlx_xpm_file_to_image(cub->mlx, "white.xpm", &x, &y);
 	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "black.xpm", &x, &y);
 }
-int ft_iswall(t_cub *cub, int x, int y)
+void	ft_set_ray(t_cub *cub)
 {
-	int i = 0;
 	int j;
-	(void)x;
-	(void)y;
-	while (cub->map[i])
+	int i = 0;
+	while(cub->map[i])
 	{
 		j = 0;
 		while (cub->map[i][j])
 		{
-			if (cub->map[i][j] == '1')
+			if (cub->map[i][j] == 'N')
 			{
-				return (1);
+				printf("LLLLL\n");
 			}
 			j++;
 		}
 		i++;
 	}
-	return (0);
 }
 int presse_key(int keycode, t_cub *cub)
 {
 	// printf("&%d&\n", ft_iswall(cub));
-	printf("----%d\n", keycode);
+	//printf("----%f\n", cub->p_ang);
 	// printf("(%f -- %f), %f, %f \n", cub->p_y, cub->p_x, cub->p_y * cos(cub->p_ang), cub->p_x * sin(cub->p_ang));
+	ft_set_ray(cub);
 	if (keycode == ESC)
 	{
 		mlx_destroy_window(cub->mlx, cub->win);
@@ -139,6 +156,7 @@ void applly_map(t_cub *cub, int x, int y)
 			}
 			else
 			{
+				ft_set_ray(cub);
 				mlx_pixel_put(cub->mlx, cub->win, x - 1, y - 1, 0x0000FF00);
 				mlx_pixel_put(cub->mlx, cub->win, x, y - 1, 0x0000FF00);
 				mlx_pixel_put(cub->mlx, cub->win, x + 1, y - 1, 0x0000FF00);
@@ -156,67 +174,3 @@ void applly_map(t_cub *cub, int x, int y)
 		i++;
 	}
 }
-// void player_moving(t_cub *cub, int x, int y)
-// {
-// 	serche_snwe(cub);
-// 	int j;
-// 	int i = 0;
-// 	while (i < cub->hight)
-// 	{
-// 		j = 0;
-// 		while (j < cub->weith)
-// 		{
-// 			if (cub->map[i][j] == 'N')
-// 			{
-// 				printf("[%d]\n", cub->p_y);
-// 				printf("[%d]\n", cub->p_x);
-// 				mlx_pixel_put(cub->mlx, cub->win, x, y, 0x0000FF00);
-// 			}
-// 			j++;
-// 		}
-// 		i++;
-// 	}
-// }
-
-// void move_player(t_cub *cub, int x, int y)
-// {
-// 	int i = 0;
-// 	int j;
-// 	while (cub->map[i])
-// 	{
-// 		j = 0;
-// 		while (cub->map[i][j])
-// 		{
-// 			if (cub->map[i][j] == 'N')
-// 			{
-// 				mlx_pixel_put(cub->mlx, cub->win, y * 32 + 16, x * 32 + 16, 0x0000FF00);
-// 			}
-// 			j++;
-// 		}
-// 		i++;
-// 	}
-// }
-// void find_player_pos(t_cub *cub)
-// {
-// 	serche_snwe(cub);
-// 	if (cub->trend == 'N')
-// 	{
-// 		cub->dir_x = 0;
-// 		cub->dir_y = -1;
-// 	}
-// 	else if (cub->trend == 'S')
-// 	{
-// 		cub->dir_x = 0;
-// 		cub->dir_y = +1;
-// 	}
-// 	else if (cub->trend == 'W')
-// 	{
-// 		cub->dir_x = -1;
-// 		cub->dir_y = 0;
-// 	}
-// 	else if (cub->trend == 'E')
-// 	{
-// 		cub->dir_x = +1;
-// 		cub->dir_y = 0;
-// 	}
-// }
