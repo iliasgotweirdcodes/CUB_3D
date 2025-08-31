@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/08/31 22:57:38 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/08/31 23:27:20 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,6 @@ void ft_set_line(t_cub *cub, double x_1, double y_1)
 	y_inc = (y_1 - p_y) / (double)steps;
 	while ((int)steps)
 	{
-		// mimg_pix_put(g, p_x, p_y, 0x000000FF);
 		mlx_pixel_put(cub->mlx, cub->win, p_x, p_y, 0x000000FF);
 		p_x += x_inc;
 		p_y += y_inc;
