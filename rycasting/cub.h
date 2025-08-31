@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/18 12:17:05 by ucfdev            #+#    #+#             */
-/*   Updated: 2025/08/28 16:17:13 by youmoumn         ###   ########.fr       */
+/*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
+/*   Updated: 2025/08/31 22:45:09 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,34 +17,39 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <math.h>
-//#include "minilibx-linux/mlx.h"
-# include <mlx.h>
+#include "minilibx-linux/mlx.h"
+// # include <mlx.h>
 #include "getnextline/get_next_line.h"
 #include <fcntl.h>
 
-//# define KEY_EXIT 17
-//# define KEY_LEF 65361
-//# define KEY_RIG 65363
-//# define KEY_UP 65362
-//# define KEY_DOW 65364
-//# define ESC 65307
+// linux
 
 # define KEY_EXIT 17
-# define ESC     53
-# define KEY_LEF    123
-# define KEY_RIG   124
-# define KEY_DOW    125
-# define KEY_UP      126
+# define KEY_LEF 65361
+# define KEY_RIG 65363
+# define KEY_UP 65362
+# define KEY_DOW 65364
+# define ESC 65307
 
-//# define KEY_W 119
-//# define KEY_A 97
-//# define KEY_S 115
-//# define KEY_D 100
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
 
-# define KEY_W 13
-# define KEY_A 0
-# define KEY_S 1
-# define KEY_D 2
+//macos
+
+// # define KEY_EXIT 17
+// # define ESC     53
+// # define KEY_LEF    123
+// # define KEY_RIG   124
+// # define KEY_DOW    125
+// # define KEY_UP      126
+
+
+// # define KEY_W 13
+// # define KEY_A 0
+// # define KEY_S 1
+// # define KEY_D 2
 
 typedef struct s_cub
 {
@@ -61,6 +66,9 @@ typedef struct s_cub
 	void	*img;
 	void	*img1;
     float   p_ang;
+    double   fov;
+    int     nb_ray;
+    int     step;
 }   t_cub;
 
 char	*get_next_line(int fd);
