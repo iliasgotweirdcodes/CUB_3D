@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/08/31 22:45:09 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/01 14:53:42 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,32 +24,32 @@
 
 // linux
 
-# define KEY_EXIT 17
-# define KEY_LEF 65361
-# define KEY_RIG 65363
-# define KEY_UP 65362
-# define KEY_DOW 65364
-# define ESC 65307
+//# define KEY_EXIT 17
+//# define KEY_LEF 65361
+//# define KEY_RIG 65363
+//# define KEY_UP 65362
+//# define KEY_DOW 65364
+//# define ESC 65307
 
-# define KEY_W 119
-# define KEY_A 97
-# define KEY_S 115
-# define KEY_D 100
+//# define KEY_W 119
+//# define KEY_A 97
+//# define KEY_S 115
+//# define KEY_D 100
 
 //macos
 
-// # define KEY_EXIT 17
-// # define ESC     53
-// # define KEY_LEF    123
-// # define KEY_RIG   124
-// # define KEY_DOW    125
-// # define KEY_UP      126
+ # define KEY_EXIT 17
+ # define ESC     53
+ # define KEY_LEF    123
+ # define KEY_RIG   124
+ # define KEY_DOW    125
+ # define KEY_UP      126
 
 
-// # define KEY_W 13
-// # define KEY_A 0
-// # define KEY_S 1
-// # define KEY_D 2
+ # define KEY_W 13
+ # define KEY_A 0
+ # define KEY_S 1
+ # define KEY_D 2
 
 typedef struct s_cub
 {
@@ -62,6 +62,7 @@ typedef struct s_cub
     float     p_y;
     int     dir_y;
     int     dir_x;
+    double  dir;
     char    trend;
 	void	*img;
 	void	*img1;
@@ -77,8 +78,10 @@ int	    len_x(char *map);
 int	    len_y(char **map);
 // void	applly_map(t_cub * cub);
 void    applly_map(t_cub *cub, int x, int y);
-void	ft_set_ang(t_cub *cub);
+void	ft_set_fov(t_cub *cub);
 // int     serche_snwe(t_cub *cub);
 void	serche_snwe(t_cub *cub);
 int     presse_key(int keycode, t_cub *cub);
+void	ft_set_dir(t_cub *cub);
+double ft_to_rad(double dgr);
 #endif

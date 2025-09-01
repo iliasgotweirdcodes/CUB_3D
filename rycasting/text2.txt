@@ -1,0 +1,120 @@
+ok 😎 daba ngolik kolchi step by step bach tdir project Cub3D (3D raycasting) clean o structured f darija, men awal parsing tal rendering 3D.
+
+Step 1: parsing map
+
+qra map mn file .cub
+
+verify:
+
+size dyal map rectangle
+
+walls 1 all borders
+
+valid characters (1, 0, N, S, E, W)
+
+store map f 2D array
+
+Step 2: player initialization
+
+l position dyal player mn map (N/S/E/W)
+
+playerX, playerY → center of tile
+
+direction vector (dirX, dirY) → based on N/S/E/W
+
+plane vector (planeX, planeY) → perpendicular, scaled by FOV
+
+Step 3: FOV setup
+
+FOV standard = 60° → convert to radians FOV_rad = 60 * PI / 180
+
+planeX = -dirY * tan(FOV/2), planeY = dirX * tan(FOV/2)
+
+define nb_ray = number of vertical slices (columns) f screen
+
+Step 4: key handling / movement
+
+define keys (W/A/S/D, arrows, ESC)
+
+movement:
+
+W/S → move forward/backward along dir vector
+
+A/D → strafe left/right along plane vector
+
+rotation:
+
+left/right arrows → rotate dir vector + plane vector (angle step)
+
+Step 5: cast rays (main 3D rendering)
+
+loop over screen columns (0 → screen_width-1)
+
+calculate cameraX = -1 + 2 * x / screen_width
+
+rayDir = dir + plane * cameraX
+
+use DDA to find wall intersection
+
+compute distance perpendicular (avoid fish-eye)
+
+calculate wall slice height = screen_height / distance
+
+Step 6: draw walls
+
+vertical line f screen column
+
+color based on wall type / orientation (horizontal/vertical)
+
+optional: shading → darker for far walls / side walls
+
+Step 7: draw floor & ceiling
+
+optionally fill floor/ceiling colors behind walls
+
+can optimize with simple loop / gradient
+
+Step 8: update screen
+
+mlx_clear_window (or buffer)
+
+draw map tiles (optional mini-map)
+
+draw player dot on map (optional)
+
+draw rays (for debugging, optional)
+
+Step 9: repeat
+
+on each key press / loop:
+
+move player / rotate
+
+call ft_cast_rays()
+
+update screen
+
+✅ Summary of core functions
+
+parse_map() → read file, validate, store map
+
+init_player() → set player pos, dir, plane, FOV
+
+handle_keys() → move + rotate player
+
+ft_cast_rays() → main raycasting + DDA
+
+draw_walls() → vertical slice per ray
+
+apply_map() → draw map / debug player position (optional)
+
+💡 tips:
+
+always separate logic (raycasting, movement) mn drawing (mlx functions)
+
+use radians for all trig functions
+
+test step by step → d’abord map & player, then rays, then walls
+
+ila bghiti, nقدر n3tik flow diagram / pseudo-code clean li kaybeyn kol step mn parsing tal 3D rendering bach tkhlli lik roadmap complete.
+bghiti ndirha daba?
