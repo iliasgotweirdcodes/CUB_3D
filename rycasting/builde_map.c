@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/02 14:48:07 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/02 16:02:31 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,7 +146,7 @@ void applly_map(t_cub *cub, int x, int y)
 	}
 	ft_set_dir(cub);
 	ft_set_fov(cub);
-	printf("{%d}\n", cub->dir_x);
+	//printf("{%f}\n", cub->ray_angle);
 	int h = 0;
 	while (h <= cub->weith)
 	{
