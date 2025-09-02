@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/02 16:02:31 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/02 21:27:52 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,12 +47,10 @@ void serche_snwe(t_cub *cub)
 void ft_set_fov(t_cub *cub)
 {
     double start_angle;
-    double end_angle;
     double angle_step;
     int i;
 
     start_angle = cub->dir - (cub->fov / 2);
-    end_angle = cub->dir + (cub->fov / 2);
 	angle_step = (cub->fov) / (cub->nb_ray - 1);
     i = 0;
     while (i < cub->nb_ray)
