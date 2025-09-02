@@ -11,6 +11,7 @@ SRC = 	cub.c\
  		map_len.c\
  		builde_map.c\
 		ft_set.c\
+		ft_mouvment.c\
 
 
 HEADER = cub.h
