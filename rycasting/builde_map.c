@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/01 17:49:57 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/02 11:56:11 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void serche_snwe(t_cub *cub)
 			{
 				// cub->p_ang = 45 * (M_PI / 180);
 				cub->fov = ft_to_rad(60);
-				cub->nb_ray = 6;
+				cub->nb_ray = 10;
 				cub->step = cub->fov / cub->nb_ray;
 				cub->p_x = j * 32 + 16;
 				cub->p_y = i * 32 + 16;
@@ -48,16 +48,16 @@ void ft_set_fov(t_cub *cub)
 {
     double start_angle;
     double end_angle;
-    double nb_angle;
+    double angle_step;
     int i;
 
     start_angle = cub->dir - (cub->fov / 2);
     end_angle = cub->dir + (cub->fov / 2);
-    nb_angle = cub->fov / cub->nb_ray;
+	angle_step = (cub->fov) / (cub->nb_ray - 1);
     i = 0;
     while (i < cub->nb_ray)
     {
-		
+		cub->ray_angle = start_angle + i * angle_step;
         i++;
     }
 }
@@ -111,9 +111,8 @@ void applly_map(t_cub *cub, int x, int y)
 	int j;
 	filexpm_to_image(cub);
 	// ft_set_ray(cub);
-	ft_set_fov(cub);
-	ft_set_dir(cub);
-	printf("xxxxxxxxx{%f}\n", cub->dir);
+	//ft_set_dir(cub);
+	//ft_set_fov(cub);
 	while (cub->map[i])
 	{
 		j = 0;
@@ -145,6 +144,9 @@ void applly_map(t_cub *cub, int x, int y)
 		}
 		i++;
 	}
+	ft_set_dir(cub);
+	ft_set_fov(cub);
+	printf("{%f}\n", cub->ray_angle);
 	int h = 0;
 	while (h <= cub->weith)
 	{

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/01 14:53:42 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/02 12:35:22 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,6 @@
 //# define KEY_EXIT 17
 //# define KEY_LEF 65361
 //# define KEY_RIG 65363
-//# define KEY_UP 65362
-//# define KEY_DOW 65364
 //# define ESC 65307
 
 //# define KEY_W 119
@@ -42,8 +40,6 @@
  # define ESC     53
  # define KEY_LEF    123
  # define KEY_RIG   124
- # define KEY_DOW    125
- # define KEY_UP      126
 
 
  # define KEY_W 13
@@ -69,6 +65,7 @@ typedef struct s_cub
     float   p_ang;
     double   fov;
     int     nb_ray;
+    double ray_angle;
     int     step;
 }   t_cub;
 
