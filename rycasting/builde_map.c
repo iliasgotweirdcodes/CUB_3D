@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/02 21:27:52 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/04 23:27:14 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,20 +46,19 @@ void serche_snwe(t_cub *cub)
 
 void ft_set_fov(t_cub *cub)
 {
-    double start_angle;
-    double angle_step;
-    int i;
+	double start_angle;
+	double angle_step;
+	int i;
 
-    start_angle = cub->dir - (cub->fov / 2);
+	start_angle = cub->dir - (cub->fov / 2);
 	angle_step = (cub->fov) / (cub->nb_ray - 1);
-    i = 0;
-    while (i < cub->nb_ray)
-    {
+	i = 0;
+	while (i < cub->nb_ray)
+	{
 		cub->ray_angle = start_angle + i * angle_step;
-        i++;
-    }
+		i++;
+	}
 }
-
 
 void filexpm_to_image(t_cub *cub)
 {
@@ -68,23 +67,24 @@ void filexpm_to_image(t_cub *cub)
 	cub->img = mlx_xpm_file_to_image(cub->mlx, "white.xpm", &x, &y);
 	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "black.xpm", &x, &y);
 }
- void ft_set_ray(t_cub *cub)
- {
- 	int x = cub->p_x;
- 	int y = cub->p_y;
- 	while (1)
- 	{
- 		if (cub->map[(int)(y / 32)][(int)(x / 32)] == '1')
- 			break;
- 	}
- }
+void ft_set_ray(t_cub *cub)
+{
+	int x = cub->p_x;
+	int y = cub->p_y;
+	while (1)
+	{
+		if (cub->map[(int)(y / 32)][(int)(x / 32)] == '1')
+			break;
+	}
+}
+
 void ft_set_line(t_cub *cub, double x_1, double y_1)
 {
-	double	p_x;
-	double	p_y;
-	double	x_inc;
-	double	y_inc;
-	double	steps;
+	double p_x;
+	double p_y;
+	double x_inc;
+	double y_inc;
+	double steps;
 
 	p_x = cub->p_x;
 	p_y = cub->p_y;
@@ -109,8 +109,8 @@ void applly_map(t_cub *cub, int x, int y)
 	int j;
 	filexpm_to_image(cub);
 	// ft_set_ray(cub);
-	//ft_set_dir(cub);
-	//ft_set_fov(cub);
+	// ft_set_dir(cub);
+	// ft_set_fov(cub);
 	while (cub->map[i])
 	{
 		j = 0;
@@ -144,13 +144,13 @@ void applly_map(t_cub *cub, int x, int y)
 	}
 	ft_set_dir(cub);
 	ft_set_fov(cub);
-	//printf("{%f}\n", cub->ray_angle);
+	// printf("{%f}\n", cub->ray_angle);
 	int h = 0;
 	while (h <= cub->weith)
 	{
 		if (cub->map[(int)(cub->p_y / 32)][(int)(cub->p_x / 32)] == '1')
 			break;
-		ft_set_line(cub, 0 , h * 32);
+		ft_set_line(cub, 0, h * 32);
 		h++;
 	}
 }
