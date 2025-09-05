@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/04 23:27:14 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/05 17:59:15 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,8 @@ void ft_set_line(t_cub *cub, double x_1, double y_1)
 		steps -= 1;
 	}
 }
+
+
 
 void applly_map(t_cub *cub, int x, int y)
 {
