@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/05 17:59:15 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/06 00:35:04 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,7 +144,7 @@ void applly_map(t_cub *cub, int x, int y)
 		}
 		i++;
 	}
-	ft_set_dir(cub);
+	// ft_set_dir(cub);
 	ft_set_fov(cub);
 	// printf("{%f}\n", cub->ray_angle);
 	int h = 0;

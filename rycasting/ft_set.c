@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/05 17:57:05 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/06 00:35:52 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 void	ft_set_dir(t_cub *cub)
 {
 	if(cub->trend == 'N')
-		cub->dir = ft_to_rad(90);
-	else if(cub->trend == 'S')
 		cub->dir = ft_to_rad(270);
+	else if(cub->trend == 'S')
+		cub->dir = ft_to_rad(90);
 	else if(cub->trend == 'W')
 		cub->dir = ft_to_rad(180);
 	else if (cub->trend == 'E')
