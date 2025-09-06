@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/06 00:35:52 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/06 16:45:46 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,72 +22,30 @@ void	ft_set_dir(t_cub *cub)
 		cub->dir = ft_to_rad(180);
 	else if (cub->trend == 'E')
 		cub->dir = ft_to_rad(0);
-	//cub->dir_x = cos(cub->dir);
-	//cub->dir_y = sin(cub->dir);
 }
+void ft_set_line(t_cub *cub, double x_1, double y_1)
+{
+	double p_x;
+	double p_y;
+	double x_inc;
+	double y_inc;
+	double steps;
 
-//int presse_key(int keycode, t_cub *cub)
-//{
-//	// printf("&%d&\n", ft_iswall(cub));
-//	// printf("----%f\n", cub->p_ang);
-//	// printf("(%f -- %f), %f, %f \n", cub->p_y, cub->p_x, cub->p_y * cos(cub->p_ang), cub->p_x * sin(cub->p_ang));
-//	if (keycode == ESC)
-//	{
-//		mlx_destroy_window(cub->mlx, cub->win);
-//		exit(0);
-//	}
-//	else if (keycode == KEY_S)
-//	{
-//		// if (cub->map[(int)((cub->p_y + 1) * cos(cub->p_ang)) / 32][(int)(cub->p_x * sin(cub->p_ang)) /32] == '1')
-//		// 	return(0);
-//		// cub->p_x += cos(cub->p_ang);
-//		// cub->p_y += sin(cub->p_ang);
-//		//printf("{%f}\n", cub->fov);
-//		if (cub->map[(int)(cub->p_y + 1) / 32][(int)(cub->p_x) / 32] == '1')
-//			return (0);
-//		cub->p_y++;
-//		// if (cub->map[(int)(cub->p_y * cos(cub->p_ang)) / 32][(int)((cub->p_x + 1) * sin(cub->p_ang)) /32] == '1')
-//		// 	return(0);
-//	}
-//	else if (keycode == KEY_A)
-//	{
-		// cub->p_x += cos(cub->p_ang + M_PI_2);
-		// cub->p_y += sin(cub->p_ang + M_PI_2);
-//		//printf("{%f}\n", cub->fov);
-//		if (cub->map[(int)(cub->p_y) / 32][(int)(cub->p_x - 1) / 32] == '1')
-//			return (0);
-//		cub->p_x--;
-//	}
-//	else if (keycode == KEY_D)
-//	{
-//		// cub->p_x += cos(cub->p_ang - M_PI_2);
-//		// cub->p_y += sin(cub->p_ang - M_PI_2);
-//		//printf("{%f}\n", cub->fov);
-//		if (cub->map[(int)(cub->p_y) / 32][(int)(cub->p_x + 1) / 32] == '1')
-//			return (0);
-//		cub->p_x++;
-//	}
-//	else if (keycode == KEY_W)
-//	{
-//		// if (cub->map[(int)(cub->p_y * cos(cub->p_ang)) / 32][(int)((cub->p_x - 1) * sin(cub->p_ang)) /32] == '1')
-//		// 	return(0);
-//		// cub->p_x -= cos(cub->p_ang);
-//		// if (cub->map[(int)((cub->p_y - 1) * cos(cub->p_ang)) / 32][(int)(cub->p_x * sin(cub->p_ang)) /32] == '1')
-//		// 	return(0);
-//		// cub->p_y -= sin(cub->p_ang);
-//		//printf("{%f}\n", cub->fov);
-//		if (cub->map[(int)(cub->p_y - 1) / 32][(int)(cub->p_x) / 32] == '1')
-//			return (0);
-//		cub->p_y--;
-//	}
-//	else if (keycode == KEY_LEF)
-//	{
-//		printf("L\n");
-//	}
-//	else if (keycode == KEY_RIG)
-//	{
-//		printf("\n");
-//	}
-//	applly_map(cub, cub->p_x, cub->p_y);
-//	return (0);
-//}
+	p_x = cub->p_x;
+	p_y = cub->p_y;
+	if (fabs(x_1 - p_x) > fabs(y_1 - p_y))
+		steps = fabs(x_1 - p_x);
+	else
+		steps = fabs(y_1 - p_y);
+	x_inc = (x_1 - p_x) / (double)steps;
+	y_inc = (y_1 - p_y) / (double)steps;
+	while ((int)steps)
+	{
+		mlx_pixel_put(cub->mlx, cub->win, p_x, p_y, 0x000000FF);
+		p_x += x_inc;
+		p_y += y_inc;
+		if (cub->map[(int)(p_y/32)][(int)(p_x/32)] == '1')
+        	break;
+		steps -= 1;
+	}
+}
