@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/06 18:03:22 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/07 23:40:42 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,16 +44,14 @@ void serche_snwe(t_cub *cub)
 
 void ft_set_fov(t_cub *cub)
 {
-	double start_angle;
-	double angle_step;
 	int i;
 
-	start_angle = cub->dir - (cub->fov / 2);
-	angle_step = (cub->fov) / (cub->nb_ray - 1);
+	cub->start_angle = cub->dir - (cub->fov / 2);
+	cub->angle_step = (cub->fov) / (cub->nb_ray - 1);
 	i = 0;
 	while (i < cub->nb_ray)
 	{
-		cub->ray_angle = start_angle + i * angle_step;
+		cub->ray_angle_step = cub->start_angle + i * cub->angle_step;
 		i++;
 	}
 }
@@ -65,16 +63,7 @@ void filexpm_to_image(t_cub *cub)
 	cub->img = mlx_xpm_file_to_image(cub->mlx, "white.xpm", &x, &y);
 	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "black.xpm", &x, &y);
 }
-void ft_set_ray(t_cub *cub)
-{
-	int x = cub->p_x;
-	int y = cub->p_y;
-	while (1)
-	{
-		if (cub->map[(int)(y / 32)][(int)(x / 32)] == '1')
-			break;
-	}
-}
+
 
 void applly_map(t_cub *cub, int x, int y)
 {
@@ -124,3 +113,5 @@ void applly_map(t_cub *cub, int x, int y)
 		h++;
 	}
 }
+
+

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/06 18:01:39 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/07 17:08:42 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,21 +62,20 @@ typedef struct s_cub
     char trend;
     void *img;
     void *img1;
-    // float p_ang;
     double fov;
     int nb_ray;
-    double ray_angle;
+    double ray_angle_step;
     int step;
+    double start_angle;
+	double angle_step;
 } t_cub;
 
 char *get_next_line(int fd);
 char **red_map(char *file);
 int len_x(char *map);
 int len_y(char **map);
-// void	applly_map(t_cub * cub);
 void applly_map(t_cub *cub, int x, int y);
 void ft_set_fov(t_cub *cub);
-// int     serche_snwe(t_cub *cub);
 void serche_snwe(t_cub *cub);
 int presse_key(int keycode, t_cub *cub);
 void ft_set_dir(t_cub *cub);
