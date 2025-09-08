@@ -52,6 +52,7 @@ SRC = 	cub.c\
  		builde_map.c\
 		ft_set.c\
 		ft_mouvment.c\
+		ft_intersection.c\
 
 OSRC = $(SRC:.c=.o)
 

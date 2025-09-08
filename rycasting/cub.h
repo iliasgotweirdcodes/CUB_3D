@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/07 17:08:42 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:13:59 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@
 #define KEY_S 115
 #define KEY_D 100
 #define SPEED 2;
+#define TAILL 32;
 
 // macos
 
@@ -54,8 +55,10 @@ typedef struct s_cub
     char **map;
     int hight;
     int weith;
-    float p_x;
-    float p_y;
+    double p_x;
+    double p_y;
+    double wall_y;
+    double wall_x;
     int dir_y;
     int dir_x;
     double dir;
@@ -81,4 +84,5 @@ int presse_key(int keycode, t_cub *cub);
 void ft_set_dir(t_cub *cub);
 double  ft_to_rad(double dgr);
 void    ft_set_line(t_cub *cub, double x_1, double y_1);
+void    ft_wall_pos(t_cub *cub);
 #endif
