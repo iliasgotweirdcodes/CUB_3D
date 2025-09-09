@@ -144,3 +144,88 @@ Calculate line limits → start/end pixel f screen
 Draw vertical line → mlx_pixel_put
 
 Optional texture → replace color b texture"
+
+
+
+
+
+'1️⃣ 3raf height dial wall f screen
+
+formula simple (projection perspective):
+
+wall_height_on_screen = (tile_size / distance) * distance_to_projection_plane
+
+
+tile_size = size dial wall f map (ex: 32 pixels)
+
+distance = distance li 7ssabti f DDA
+
+distance_to_projection_plane = constant li kay3tabr f camera, katsawi screen_width / (2 * tan(fov/2))
+
+amtila:
+
+tile_size = 32
+
+distance = 28.28
+
+screen_width = 640
+
+fov = 60 deg → distance_to_projection_plane = 640 / (2 * tan(30deg)) ≈ 554
+
+wall_height = (32 / 28.28) * 554 ≈ 627 pixels (ghadi tkhdem stretch)
+
+2️⃣ draw vertical line f screen
+
+f raycasting, kol ray kaymatcha m3a vertical stripe f screen
+
+column = index dial ray
+
+draw vertical line men screen_center - wall_height/2 → screen_center + wall_height/2
+
+amtila:
+
+ray 0 → draw f x = 0
+
+ray 1 → draw f x = 1
+
+…
+
+kol line height = wall_height li 7ssabti
+
+3️⃣ shading / color
+
+distance qssira → bright color
+
+distance toul → dark color
+
+katsayb effet 3D (depth cue)
+
+4️⃣ movement / rotation
+
+melli player t7rrak / tdir rotate:
+
+recalc dir (player direction)
+
+recalc rays angles
+
+recalc DDA f kol ray
+
+recalc distance
+
+redraw vertical stripes
+
+5️⃣ summary lflow
+
+loop 0 → nb_ray:
+
+angle = dir - fov/2 + i*angle_step
+
+run DDA → wall_hit
+
+calc distance
+
+calc wall_height
+
+draw vertical line
+
+update player movement / rotation → repeat loop'

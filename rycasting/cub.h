@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/09 17:02:49 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/09 18:59:52 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ typedef struct s_cub
     void *mlx;
     void *win;
     char **map;
-    int hight;
-    int weith;
+    int height;
+    int width;
     double p_x;
     double p_y;
     double wall_y;
@@ -87,4 +87,5 @@ double  ft_to_rad(double dgr);
 void    ft_set_line(t_cub *cub, double x_1, double y_1);
 void    ft_wall_pos(t_cub *cub);
 double ft_wall_dis(t_cub *cub);
+double ft_set_height_wall(t_cub * cub);
 #endif

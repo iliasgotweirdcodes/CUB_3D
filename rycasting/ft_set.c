@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/09 18:04:52 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/09 18:59:04 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,10 @@ void ft_set_line(t_cub *cub, double x_1, double y_1)
 		}
 		steps -= 1;
 	}
+}
+
+double ft_set_height_wall(t_cub * cub)
+{
+	double p_plane = (cub->width / 2) / tan(cub->fov / 2);
+	return ((32 / cub->distance) * p_plane);
 }
