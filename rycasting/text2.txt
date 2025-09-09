@@ -118,3 +118,29 @@ test step by step → d’abord map & player, then rays, then walls
 
 ila bghiti, nقدر n3tik flow diagram / pseudo-code clean li kaybeyn kol step mn parsing tal 3D rendering bach tkhlli lik roadmap complete.
 bghiti ndirha daba?
+
+
+
+
+
+
+
+
+
+
+
+
+
+"DDA → l9a hit point
+
+Calculate distance → distance bin player o wall
+
+Correct fisheye → distance_real = distance * cos(ray_angle - dir)
+
+Wall height → proportional l distance_real
+
+Calculate line limits → start/end pixel f screen
+
+Draw vertical line → mlx_pixel_put
+
+Optional texture → replace color b texture"

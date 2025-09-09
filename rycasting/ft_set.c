@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/08 16:15:26 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/09 18:04:52 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ void ft_set_line(t_cub *cub, double x_1, double y_1)
 		p_y += y_inc;
 		if (cub->map[(int)(p_y/32)][(int)(p_x/32)] == '1')
 		{
+			cub->wall_x = p_x;
+			cub->wall_y = p_y;
         	break;
 		}
 		steps -= 1;

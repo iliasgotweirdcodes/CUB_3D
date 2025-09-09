@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/08 16:15:02 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:05:40 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,8 @@ int main(int ac, char **av)
     serche_snwe(cub);
     ft_set_dir(cub);
 	ft_set_fov(cub);
-    printf("^%f^\n", cub->wall_x);
-	printf("^%f^\n", cub->wall_y);
+    ft_wall_dis(cub);
+    printf("{%f}\n", cub->distance);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->weith * 32, cub->hight * 32, "cub_3D");
     applly_map(cub, cub->p_x, cub->p_y);

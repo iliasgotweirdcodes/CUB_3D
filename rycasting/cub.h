@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/08 16:13:59 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:02:49 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,7 @@ typedef struct s_cub
     int step;
     double start_angle;
 	double angle_step;
+    double  distance;
 } t_cub;
 
 char *get_next_line(int fd);
@@ -85,4 +86,5 @@ void ft_set_dir(t_cub *cub);
 double  ft_to_rad(double dgr);
 void    ft_set_line(t_cub *cub, double x_1, double y_1);
 void    ft_wall_pos(t_cub *cub);
+double ft_wall_dis(t_cub *cub);
 #endif

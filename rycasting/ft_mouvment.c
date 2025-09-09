@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/08 16:12:46 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:24:26 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ int presse_key(int keycode, t_cub *cub)
 {
 	double next_px;
 	double next_py;
+	printf("(%f, %f)\n", cub->wall_x, cub->wall_y);
 	if (keycode == ESC)
 	{
 		mlx_destroy_window(cub->mlx, cub->win);
@@ -64,14 +65,14 @@ int presse_key(int keycode, t_cub *cub)
 	else if (keycode == KEY_LEF)
 	{
 		cub->dir -= ft_to_rad(2);
-		// if (cub->dir < 0)
-		// 	cub->dir += 2 * M_PI;
+		if (cub->dir < 0)
+			cub->dir += 2 * M_PI;
 	}
 	else if (keycode == KEY_RIG)
 	{
 		cub->dir += ft_to_rad(2);
-		// if (cub->dir >= 2 * M_PI)
-		// 	cub->dir -= 2 * M_PI;
+		if (cub->dir >= 2 * M_PI)
+			cub->dir -= 2 * M_PI;
 		
 	}
 	applly_map(cub, cub->p_x, cub->p_y);
