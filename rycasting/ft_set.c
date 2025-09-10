@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/09 18:59:04 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/10 16:53:55 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	ft_set_dir(t_cub *cub)
 	else if (cub->trend == 'E')
 		cub->dir = ft_to_rad(0);
 }
+
 void ft_set_line(t_cub *cub, double x_1, double y_1)
 {
 	double p_x;

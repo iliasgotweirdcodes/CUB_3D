@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/09 18:59:52 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/10 17:12:39 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,9 @@
 #define KEY_A 97
 #define KEY_S 115
 #define KEY_D 100
-#define SPEED 2;
-#define TAILL 32;
+#ifndef TILE_SIZE
+# define TILE_SIZE 32
+#endif
 
 // macos
 
@@ -59,6 +60,8 @@ typedef struct s_cub
     double p_y;
     double wall_y;
     double wall_x;
+    double wall_hitx_in;
+    double wall_hity_in;
     int dir_y;
     int dir_x;
     double dir;
@@ -88,4 +91,5 @@ void    ft_set_line(t_cub *cub, double x_1, double y_1);
 void    ft_wall_pos(t_cub *cub);
 double ft_wall_dis(t_cub *cub);
 double ft_set_height_wall(t_cub * cub);
+void ft_insec_h(t_cub *cub);
 #endif

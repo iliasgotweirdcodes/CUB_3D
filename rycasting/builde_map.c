@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/08 17:17:37 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/10 16:57:37 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ void serche_snwe(t_cub *cub)
 				cub->fov = ft_to_rad(60);
 				cub->nb_ray = 10;
 				cub->step = cub->fov / cub->nb_ray;
-				cub->p_x = j * 32 + 16;
-				cub->p_y = i * 32 + 16;
+				cub->p_x = j * TILE_SIZE + 16;
+				cub->p_y = i * TILE_SIZE + 16;
 				cub->trend = cub->map[i][j];
 				cub->map[i][j] = '0';
 			}
@@ -58,8 +58,8 @@ void ft_set_fov(t_cub *cub)
 
 void filexpm_to_image(t_cub *cub)
 {
-	int x = 32;
-	int y = 32;
+	int x = TILE_SIZE;
+	int y = TILE_SIZE;
 	cub->img = mlx_xpm_file_to_image(cub->mlx, "white.xpm", &x, &y);
 	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "black.xpm", &x, &y);
 }
@@ -77,11 +77,11 @@ void applly_map(t_cub *cub, int x, int y)
 		{
 			if (cub->map[i][j] == '1')
 			{
-				mlx_put_image_to_window(cub->mlx, cub->win, cub->img, j * 32, i * 32);
+				mlx_put_image_to_window(cub->mlx, cub->win, cub->img, j * TILE_SIZE, i * TILE_SIZE);
 			}
 			else if (cub->map[i][j] == '0')
 			{
-				mlx_put_image_to_window(cub->mlx, cub->win, cub->img1, j * 32, i * 32);
+				mlx_put_image_to_window(cub->mlx, cub->win, cub->img1, j * TILE_SIZE, i * TILE_SIZE);
 			}
 			else
 			{
