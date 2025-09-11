@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/11 11:42:07 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/11 23:56:52 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,13 @@
 //  # define KEY_A 0
 //  # define KEY_S 1
 //  # define KEY_D 2
-
+typedef struct s_ray
+{
+    double wall_y;
+    double wall_x;
+    double wall_hitx_in;
+    double wall_hity_in;
+} t_ray;
 typedef struct s_cub
 {
     void *mlx;

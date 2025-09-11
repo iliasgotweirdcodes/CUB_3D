@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_intersection.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/11 18:00:37 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/11 23:16:41 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void    ft_face_ang(t_cub *cub)
         cub->face_ang = 1;
     else if (cub->dir > M_PI && cub->dir < 0)
         cub->face_ang = 2;
-    else if (cub->dir > 3 * M_PI / 2 && cub->dir < cub->dir < M_PI / 2)
+    else if (cub->dir > 3 * M_PI / 2 && cub->dir < M_PI / 2)
         cub->face_ang = 3;
     else if (cub->dir > M_PI / 2 && cub->dir < 3 * M_PI / 2)
         cub->face_ang = 4;
@@ -55,6 +55,7 @@ void ft_insec_h(t_cub *cub)
         {
             printf("::::\n");
             cub->wall_x = next_step_x;
+            cub->wall_y = next_step_y;
             break;
         }
         else

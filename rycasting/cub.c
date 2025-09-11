@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/11 17:58:15 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/11 23:11:30 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int main(int ac, char **av)
 	ft_set_fov(cub);
     ft_wall_dis(cub);
     ft_insec_h(cub);
-    // printf("{%f}\n", cub->wall_x);
+    printf("{%f}\n", cub->wall_x);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->width * TILE_SIZE, cub->height * TILE_SIZE, "cub_3D");
     applly_map(cub, cub->p_x, cub->p_y);

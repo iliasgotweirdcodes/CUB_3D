@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builde_map.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/11 18:10:57 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/11 23:55:28 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,17 +101,7 @@ void applly_map(t_cub *cub, int x, int y)
 		}
 		i++;
 	}
-	double angle = cub->dir - (cub->fov / 2);
-	double angle_step = cub->fov / cub->nb_ray;
-	int h = 0;
-	while (h < cub->nb_ray)
-	{
-		double ray_x = cub->p_x + cos(angle) * 900;
-		double ray_y = cub->p_y + sin(angle) * 900;
-		ft_set_line(cub, ray_x, ray_y);
-		angle += angle_step;
-		h++;
-	}
+	ft_set_line(cub, cub->p_x + cos(cub->dir) * 900, cub->p_y + sin(cub->dir) * 900);
 }
 
 
