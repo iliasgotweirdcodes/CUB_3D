@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/10 17:12:39 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/11 11:42:07 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 // # include <mlx.h>
 #include "getnextline/get_next_line.h"
 #include <fcntl.h>
+#include <stdbool.h>
 
 // linux
 
@@ -66,6 +67,7 @@ typedef struct s_cub
     int dir_x;
     double dir;
     char trend;
+    int face_ang;
     void *img;
     void *img1;
     double fov;
