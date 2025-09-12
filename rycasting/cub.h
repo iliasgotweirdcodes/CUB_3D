@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 21:08:51 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/12 22:54:23 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ char *get_next_line(int fd);
 char **red_map(char *file);
 int len_x(char *map);
 int len_y(char **map);
-void applly_map(t_cub *cub, int x, int y);
+void applly_map(t_cub *cub, int x, int y, t_ray *ray);
 void ft_set_fov(t_cub *cub);
 void serche_snwe(t_cub *cub);
 int presse_key(int keycode, t_cub *cub);

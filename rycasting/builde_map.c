@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 17:49:58 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/12 22:54:12 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void filexpm_to_image(t_cub *cub)
 }
 
 
-void applly_map(t_cub *cub, int x, int y)
+void applly_map(t_cub *cub, int x, int y, t_ray *ray)
 {
 	int i = 0;
 	int j;
@@ -101,7 +101,7 @@ void applly_map(t_cub *cub, int x, int y)
 		}
 		i++;
 	}
-	ft_set_line(cub, cub->p_x + cos(cub->dir) * 900, cub->p_y + sin(cub->dir) * 900);
+	ft_set_line(cub, ray->wall_H_x, ray->wall_H_y);
 }
 
 

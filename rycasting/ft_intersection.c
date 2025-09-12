@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 18:00:54 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/12 23:08:46 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     double next_step_y;
 
     ray->wall_hitx_in = floorl(cub->p_y / TILE_SIZE) * TILE_SIZE;
-    ray->wall_hity_in = (cub->p_x + (ray->wall_hity_in - cub->p_y) / tan(cub->dir));
+    ray->wall_hity_in = (cub->p_x + (ray->wall_hitx_in - cub->p_y) / tan(cub->dir));
     step_y = TILE_SIZE;
     step_x = TILE_SIZE / tan(cub->dir);
     if (cub->dir > 0 && cub->dir < M_PI)
@@ -53,9 +53,9 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     {
         if (cub->map[(int)next_step_x / TILE_SIZE][(int)next_step_y / TILE_SIZE] == '1')
         {
-            printf("::::\n");
             ray->wall_H_x = next_step_x;
             ray->wall_H_y = next_step_y;
+            printf("%f %f\n", next_step_x, next_step_y);
             break;
         }
         else

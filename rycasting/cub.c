@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 22:39:50 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/12 22:58:22 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,11 @@ int main_draw(t_cub *cub)
     t_ray *ray;
     ray = malloc(sizeof(t_ray));
     // ft_init_all(cub, ray);
-    applly_map(cub, cub->p_x, cub->p_y);
     ft_insec_h(cub, ray);
+    applly_map(cub, cub->p_x, cub->p_y, ray);
     // printf("(%f, %f)", ray->wall_hitx_in, ray->wall_hity_in);
-    printf("(%f, %f)", cub->p_y, cub->p_x);
+    // printf("(%f, %f)", cub->p_y, cub->p_x);
+    // mlx_clear_window(cub->mlx, cub->win);
     return (0);
 }
 int main(int ac, char **av)
