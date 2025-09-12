@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 15:27:04 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/12 21:30:01 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int presse_key(int keycode, t_cub *cub)
 		mlx_destroy_window(cub->mlx, cub->win);
 		exit(0);
 	}
-	else if (keycode == KEY_S)
+	if (keycode == KEY_S)
 	{
 		next_px = cub->p_x - cos(cub->dir);
 		next_py = cub->p_y - sin(cub->dir);
@@ -31,7 +31,7 @@ int presse_key(int keycode, t_cub *cub)
 			cub->p_y = next_py;
 		}
 	}
-	else if (keycode == KEY_W)
+	if (keycode == KEY_W)
 	{
 		next_px = cub->p_x + cos(cub->dir);
 		next_py = cub->p_y + sin(cub->dir);
@@ -41,7 +41,7 @@ int presse_key(int keycode, t_cub *cub)
 			cub->p_y = next_py;
 		}
 	}
-	else if (keycode == KEY_A)
+	if (keycode == KEY_A)
 	{
 		next_px = cub->p_x + sin(cub->dir);
 		next_py = cub->p_y - cos(cub->dir);
@@ -51,7 +51,7 @@ int presse_key(int keycode, t_cub *cub)
 			cub->p_y = next_py;
 		}
 	}
-	else if (keycode == KEY_D)
+	if (keycode == KEY_D)
 	{
 		next_px = cub->p_x - sin(cub->dir);
 		next_py = cub->p_y + cos(cub->dir);
@@ -61,13 +61,13 @@ int presse_key(int keycode, t_cub *cub)
 			cub->p_y = next_py;
 		}
 	}
-	else if (keycode == KEY_LEF)
+	if (keycode == KEY_LEF)
 	{
 		cub->dir -= ft_to_rad(2);
 		if (cub->dir < 0)
 			cub->dir += 2 * M_PI;
 	}
-	else if (keycode == KEY_RIG)
+	if (keycode == KEY_RIG)
 	{
 		cub->dir += ft_to_rad(2);
 		if (cub->dir >= 2 * M_PI)
