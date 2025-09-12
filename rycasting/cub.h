@@ -6,7 +6,7 @@
 /*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/11 23:56:52 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/12 16:30:00 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,11 +51,22 @@
 //  # define KEY_D 2
 typedef struct s_ray
 {
-    double wall_y;
-    double wall_x;
+    double wall_H_y;
+    double wall_H_x;
+    double wall_V_x;
+    double wall_V_y;
+    // double wall_Vhitx_in;
+    // double wall_Vhity_in;
+    // double wall_Hhity_in;
+    // double wall_Hhitx_in;
     double wall_hitx_in;
     double wall_hity_in;
+    double  V_distance;
+    double  H_distance;
+    
 } t_ray;
+
+
 typedef struct s_cub
 {
     void *mlx;
@@ -65,10 +76,10 @@ typedef struct s_cub
     int width;
     double p_x;
     double p_y;
-    double wall_y;
-    double wall_x;
-    double wall_hitx_in;
-    double wall_hity_in;
+    // double wall_y;
+    // double wall_x;
+    // double wall_hitx_in;
+    // double wall_hity_in;
     int dir_y;
     int dir_x;
     double dir;
@@ -82,7 +93,7 @@ typedef struct s_cub
     int step;
     double start_angle;
 	double angle_step;
-    double  distance;
+    // double  distance;
 } t_cub;
 
 char *get_next_line(int fd);
@@ -97,7 +108,7 @@ void ft_set_dir(t_cub *cub);
 double  ft_to_rad(double dgr);
 void    ft_set_line(t_cub *cub, double x_1, double y_1);
 void    ft_wall_pos(t_cub *cub);
-double ft_wall_dis(t_cub *cub);
+double ft_wall_H_dis(t_cub *cub, t_ray *ray);
 double ft_set_height_wall(t_cub * cub);
-void ft_insec_h(t_cub *cub);
+void ft_insec_h(t_cub *cub, t_ray *ray);
 #endif
