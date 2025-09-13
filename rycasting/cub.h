@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/13 18:25:12 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/13 23:38:14 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,10 +110,11 @@ int presse_key(int keycode, t_cub *cub);
 void ft_set_dir(t_cub *cub);
 double  ft_to_rad(double dgr);
 void    ft_set_line(t_cub *cub, double x_1, double y_1);
-void    ft_wall_pos(t_cub *cub);
 double ft_wall_H_dis(t_cub *cub, t_ray *ray);
-double ft_set_height_wall(t_cub * cub);
+double ft_wall_V_dis(t_cub *cub, t_ray *ray);
+// double ft_set_height_wall(t_cub * cub);
 void ft_insec_h(t_cub *cub, t_ray *ray);
 void    ft_insec_v(t_cub *cub, t_ray *ray);
 void    ft_init_facing(t_cub *cub, t_ray *ray);
+void    ft_small_dis(t_ray *ray);
 #endif

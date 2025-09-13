@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/13 18:47:56 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/13 23:38:51 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,11 @@ int main_draw(t_cub *cub)
     ft_insec_h(cub, ray);
     ft_insec_v(cub, ray);
     ft_wall_H_dis(cub, ray);
+    ft_wall_V_dis(cub, ray);
+    ft_small_dis(ray);
     applly_map(cub, cub->p_x, cub->p_y, ray);
-    printf("[%f]\n", ray->H_distance);
+    // printf("[%f]\n", ray->H_distance);
+    printf("{%f}\n", ray->Fdistance);
     return (0);
 }
 int main(int ac, char **av)
