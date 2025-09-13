@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_mouvment.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 22:56:50 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/13 10:50:00 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,5 @@ int presse_key(int keycode, t_cub *cub)
 			cub->dir -= 2 * M_PI;
 		
 	}
-	// applly_map(cub, cub->p_x, cub->p_y);
 	return (0);
 }

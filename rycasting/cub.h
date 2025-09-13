@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 22:54:23 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/13 18:25:12 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,15 +55,19 @@ typedef struct s_ray
     double wall_H_x;
     double wall_V_x;
     double wall_V_y;
-    // double wall_Vhitx_in;
-    // double wall_Vhity_in;
-    // double wall_Hhity_in;
-    // double wall_Hhitx_in;
-    double wall_hitx_in;
-    double wall_hity_in;
+    double wall_Vhitx_in;
+    double wall_Vhity_in;
+    double wall_Hhity_in;
+    double wall_Hhitx_in;
+    // double wall_hitx_in;
+    // double wall_hity_in;
     double  V_distance;
     double  H_distance;
-    
+    bool fac_up;
+    bool fac_down;
+    bool fac_lef;
+    bool fac_right;
+    double  Fdistance;
 } t_ray;
 
 
@@ -93,7 +97,6 @@ typedef struct s_cub
     int step;
     double start_angle;
 	double angle_step;
-    // double  distance;
 } t_cub;
 
 char *get_next_line(int fd);
@@ -111,4 +114,6 @@ void    ft_wall_pos(t_cub *cub);
 double ft_wall_H_dis(t_cub *cub, t_ray *ray);
 double ft_set_height_wall(t_cub * cub);
 void ft_insec_h(t_cub *cub, t_ray *ray);
+void    ft_insec_v(t_cub *cub, t_ray *ray);
+void    ft_init_facing(t_cub *cub, t_ray *ray);
 #endif
