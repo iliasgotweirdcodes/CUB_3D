@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/14 18:56:19 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/14 19:19:21 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ double	fix_ang(double angle)
 		angle = (2 * M_PI) + angle;
 	return (angle);
 }
-void    ft_init_facing(t_cub *cub, t_ray *ray)
+void    ft_init_facing(t_ray *ray)
 {
     // double dir_fix;
     // dir_fix = fix_ang(cub->dir);
@@ -30,10 +30,10 @@ void    ft_init_facing(t_cub *cub, t_ray *ray)
     ray->H_distance = INT_MAX;
     ray->V_distance = INT_MAX;
     ray->Fdistance = 0;
-    if (cub->dir > 0 && cub->dir < M_PI)
+    if (ray->dir > 0 && ray->dir < M_PI)
         ray->fac_down = true;
     ray->fac_up = !ray->fac_down;
-    if (cub->dir > 3 * M_PI / 2 || cub->dir < M_PI / 2)
+    if (ray->dir > 3 * M_PI / 2 || ray->dir < M_PI / 2)
         ray->fac_right = true;
     ray->fac_lef = !ray->fac_right;
 }
@@ -48,11 +48,11 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     ray->wall_Hhity_in = floorl(cub->p_y / TILE_SIZE) * TILE_SIZE;
     if (ray->fac_down)
         ray->wall_Hhity_in += TILE_SIZE;
-    ray->wall_Hhitx_in = (cub->p_x + (ray->wall_Hhity_in - cub->p_y) / tan(cub->dir));
+    ray->wall_Hhitx_in = (cub->p_x + (ray->wall_Hhity_in - cub->p_y) / tan(ray->dir));
     step_y = TILE_SIZE;
     if (ray->fac_up)
         step_y *= -1;
-    step_x = TILE_SIZE / tan(cub->dir);
+    step_x = TILE_SIZE / tan(ray->dir);
     if(ray->fac_lef && step_x > 0)
         step_x *= -1;
     if (ray->fac_right && step_x < 0)
@@ -86,11 +86,11 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
     ray->wall_Vhitx_in = floorl(cub->p_x / TILE_SIZE) * TILE_SIZE;
     if (ray->fac_right)
         ray->wall_Vhitx_in += TILE_SIZE;
-    ray->wall_Vhity_in = (cub->p_y + (ray->wall_Vhitx_in - cub->p_x) * tan(cub->dir));
+    ray->wall_Vhity_in = (cub->p_y + (ray->wall_Vhitx_in - cub->p_x) * tan(ray->dir));
     step_x = TILE_SIZE;
     if (ray->fac_lef)
         step_x *= -1;
-    step_y = TILE_SIZE * tan(cub->dir);
+    step_y = TILE_SIZE * tan(ray->dir);
     if(ray->fac_up && step_y > 0)
         step_y *= -1;
     if (ray->fac_down && step_y < 0)
@@ -118,5 +118,5 @@ void    ft_draw_wall(t_cub * cub, t_ray *ray)
 {
     double ppp = (TILE_SIZE / 2) / tan(cub->fov / 2);
     ray->wall_height = (TILE_SIZE / ray->Fdistance) * ppp;
-    printf("H=> %d\n", ray->wall_height);
+    // printf("(%d) [%f] H=> %d\n",ray->index,ray->Fdistance, ray->wall_height);
 }

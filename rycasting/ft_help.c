@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 15:51:55 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/14 17:58:11 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/14 19:12:08 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,16 @@
 
 double ft_wall_H_dis(t_cub *cub, t_ray *ray)
 {
+    if (ray->wall_H_x == 0 && ray->wall_H_y == 0)
+        return (INT_MAX);
     ray->H_distance = sqrt(pow((ray->wall_H_x - cub->p_x), 2) + pow((ray->wall_H_y - cub->p_y), 2));
     return (ray->H_distance);
 }
 
 double ft_wall_V_dis(t_cub *cub, t_ray *ray)
 {
+    if (ray->wall_V_x == 0 && ray->wall_V_y == 0)
+        return (INT_MAX);
     ray->V_distance = sqrt(pow((ray->wall_V_x - cub->p_x), 2) + pow((ray->wall_V_y - cub->p_y), 2));
     return (ray->V_distance);
 }

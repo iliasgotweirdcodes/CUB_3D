@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/14 17:59:18 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/14 19:20:05 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,10 +109,10 @@ void applly_map(t_cub *cub, int x, int y, t_ray *ray)
 	}
 	(void)ray;
 	// printf("%f %f\n", ray->wall_H_x, ray->wall_H_y);
-	if (ray->hit_vertical)
-    	ft_set_line(cub, ray->wall_V_x, ray->wall_V_y, 0x0000FF00);
-	else
-   		ft_set_line(cub, ray->wall_H_x, ray->wall_H_y, 0x000000FF);
+	// if (ray->hit_vertical)
+    // 	ft_set_line(cub, ray->wall_V_x, ray->wall_V_y, 0x0000FF00);
+	// else
+   	// 	ft_set_line(cub, ray->wall_H_x, ray->wall_H_y, 0x000000FF);
 }
 
 
