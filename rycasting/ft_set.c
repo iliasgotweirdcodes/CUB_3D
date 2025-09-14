@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_set.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/12 16:30:24 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/14 16:46:20 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_set_dir(t_cub *cub)
 		cub->dir = ft_to_rad(0);
 }
 
-void ft_set_line(t_cub *cub, double x_1, double y_1)
+void ft_set_line(t_cub *cub, double x_1, double y_1, int color)
 {
 	double p_x;
 	double p_y;
@@ -42,7 +42,7 @@ void ft_set_line(t_cub *cub, double x_1, double y_1)
 	y_inc = (y_1 - p_y) / (double)steps;
 	while ((int)steps)
 	{
-		mlx_pixel_put(cub->mlx, cub->win, p_x, p_y, 0x000000FF);
+		mlx_pixel_put(cub->mlx, cub->win, p_x, p_y, color);
 		p_x += x_inc;
 		p_y += y_inc;
 		// if (cub->map[(int)(p_y/32)][(int)(p_x/32)] == '1')

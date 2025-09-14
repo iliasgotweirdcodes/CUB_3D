@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builde_map.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/13 21:49:23 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/14 17:59:18 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,13 +97,22 @@ void applly_map(t_cub *cub, int x, int y, t_ray *ray)
 				mlx_pixel_put(cub->mlx, cub->win, x, y + 1, 0x0000FF00);
 				mlx_pixel_put(cub->mlx, cub->win, x + 1, y + 1, 0x0000FF00);
 			}
+			for(int x = 0; x <= TILE_SIZE; x++) {
+				for(int y = 0; y <= TILE_SIZE; y++){
+					if (y % TILE_SIZE == 0 || x % TILE_SIZE == 0)
+						mlx_pixel_put(cub->mlx, cub->win, x + j * TILE_SIZE, y + i * TILE_SIZE, 0x00FF0000);
+				}
+			}
 			j++;
 		}
 		i++;
 	}
 	(void)ray;
-	ft_set_line(cub, ray->wall_V_x, ray->wall_V_y);
-	// ft_set_line(cub, cub->p_x + cos(cub->dir) * 900, cub->p_y + sin(cub->dir) * 900);
+	// printf("%f %f\n", ray->wall_H_x, ray->wall_H_y);
+	if (ray->hit_vertical)
+    	ft_set_line(cub, ray->wall_V_x, ray->wall_V_y, 0x0000FF00);
+	else
+   		ft_set_line(cub, ray->wall_H_x, ray->wall_H_y, 0x000000FF);
 }
 
 

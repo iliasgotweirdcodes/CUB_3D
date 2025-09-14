@@ -53,6 +53,7 @@ SRC = 	cub.c\
 		ft_set.c\
 		ft_mouvment.c\
 		ft_intersection.c\
+		ft_help.c\
 
 OSRC = $(SRC:.c=.o)
 

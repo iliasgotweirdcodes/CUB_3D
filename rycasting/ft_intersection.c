@@ -3,35 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_intersection.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/13 23:38:21 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/14 18:56:19 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
-
-double ft_wall_H_dis(t_cub *cub, t_ray *ray)
-{
-    ray->H_distance = sqrt(pow((ray->wall_H_x - cub->p_x), 2) + pow((ray->wall_H_y - cub->p_y), 2));
-    return (ray->H_distance);
-}
-
-double ft_wall_V_dis(t_cub *cub, t_ray *ray)
-{
-    ray->V_distance = sqrt(pow((ray->wall_V_x - cub->p_x), 2) + pow((ray->wall_V_y - cub->p_y), 2));
-    return (ray->V_distance);
-}
-
-
-void    ft_small_dis(t_ray *ray)
-{
-    if (ray->H_distance > ray->V_distance)
-        ray->Fdistance = ray->V_distance;
-    else
-        ray->Fdistance = ray->H_distance;
-}
 
 double	fix_ang(double angle)
 {
@@ -66,7 +45,7 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     double next_step_x;
     double next_step_y;
 
-    ray->wall_Hhity_in = floor(cub->p_y / TILE_SIZE) * TILE_SIZE;
+    ray->wall_Hhity_in = floorl(cub->p_y / TILE_SIZE) * TILE_SIZE;
     if (ray->fac_down)
         ray->wall_Hhity_in += TILE_SIZE;
     ray->wall_Hhitx_in = (cub->p_x + (ray->wall_Hhity_in - cub->p_y) / tan(cub->dir));
@@ -82,7 +61,7 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Hhity_in;
     if(ray->fac_up)
         next_step_y--;
-    while (next_step_x >= 0 && next_step_x < cub->width * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->height * TILE_SIZE)
+    while (next_step_y >= 0 && next_step_y < cub->height * TILE_SIZE && next_step_x >= 0 && next_step_x < cub->width * TILE_SIZE)
     {
         if(cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
         {
@@ -104,7 +83,7 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
     double step_y;
     double next_step_x;
     double next_step_y;
-    ray->wall_Vhitx_in = floor(cub->p_x / TILE_SIZE) * TILE_SIZE;
+    ray->wall_Vhitx_in = floorl(cub->p_x / TILE_SIZE) * TILE_SIZE;
     if (ray->fac_right)
         ray->wall_Vhitx_in += TILE_SIZE;
     ray->wall_Vhity_in = (cub->p_y + (ray->wall_Vhitx_in - cub->p_x) * tan(cub->dir));
@@ -134,4 +113,10 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
             next_step_y += step_y;
         }
     }
+}
+void    ft_draw_wall(t_cub * cub, t_ray *ray)
+{
+    double ppp = (TILE_SIZE / 2) / tan(cub->fov / 2);
+    ray->wall_height = (TILE_SIZE / ray->Fdistance) * ppp;
+    printf("H=> %d\n", ray->wall_height);
 }

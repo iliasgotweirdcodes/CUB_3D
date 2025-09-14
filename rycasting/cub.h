@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/13 23:38:14 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/14 19:06:43 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,9 @@ typedef struct s_ray
     double wall_Vhity_in;
     double wall_Hhity_in;
     double wall_Hhitx_in;
-    // double wall_hitx_in;
-    // double wall_hity_in;
+    double wall_FX;
+    double wall_FY;
+    // double wall_height;
     double  V_distance;
     double  H_distance;
     bool fac_up;
@@ -68,6 +69,10 @@ typedef struct s_ray
     bool fac_lef;
     bool fac_right;
     double  Fdistance;
+    bool hit_vertical;
+    int wall_height;
+    int index;
+    double dir;
 } t_ray;
 
 
@@ -80,10 +85,6 @@ typedef struct s_cub
     int width;
     double p_x;
     double p_y;
-    // double wall_y;
-    // double wall_x;
-    // double wall_hitx_in;
-    // double wall_hity_in;
     int dir_y;
     int dir_x;
     double dir;
@@ -109,7 +110,7 @@ void serche_snwe(t_cub *cub);
 int presse_key(int keycode, t_cub *cub);
 void ft_set_dir(t_cub *cub);
 double  ft_to_rad(double dgr);
-void    ft_set_line(t_cub *cub, double x_1, double y_1);
+void    ft_set_line(t_cub *cub, double x_1, double y_1, int color);
 double ft_wall_H_dis(t_cub *cub, t_ray *ray);
 double ft_wall_V_dis(t_cub *cub, t_ray *ray);
 // double ft_set_height_wall(t_cub * cub);
@@ -117,4 +118,5 @@ void ft_insec_h(t_cub *cub, t_ray *ray);
 void    ft_insec_v(t_cub *cub, t_ray *ray);
 void    ft_init_facing(t_cub *cub, t_ray *ray);
 void    ft_small_dis(t_ray *ray);
+void    ft_draw_wall(t_cub * cub, t_ray *ray);
 #endif

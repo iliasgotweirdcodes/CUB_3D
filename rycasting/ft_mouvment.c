@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/13 10:50:00 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/14 18:00:33 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,13 +63,13 @@ int presse_key(int keycode, t_cub *cub)
 	}
 	if (keycode == KEY_LEF)
 	{
-		cub->dir -= ft_to_rad(2);
+		cub->dir -= ft_to_rad(1);
 		if (cub->dir < 0)
 			cub->dir += 2 * M_PI;
 	}
 	if (keycode == KEY_RIG)
 	{
-		cub->dir += ft_to_rad(2);
+		cub->dir += ft_to_rad(1);
 		if (cub->dir >= 2 * M_PI)
 			cub->dir -= 2 * M_PI;
 		
