@@ -6,26 +6,26 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 15:51:55 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/14 19:12:08 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/16 12:26:48 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
 
-double ft_wall_H_dis(t_cub *cub, t_ray *ray)
+void ft_wall_H_dis(t_cub *cub, t_ray *ray)
 {
-    if (ray->wall_H_x == 0 && ray->wall_H_y == 0)
-        return (INT_MAX);
-    ray->H_distance = sqrt(pow((ray->wall_H_x - cub->p_x), 2) + pow((ray->wall_H_y - cub->p_y), 2));
-    return (ray->H_distance);
+    if (ray->wall_H_x != 0)
+        ray->H_distance = sqrt(pow((ray->wall_H_x - cub->p_x), 2) + pow((ray->wall_H_y - cub->p_y), 2));
+    else
+        ray->H_distance = INFINITY;
 }
 
-double ft_wall_V_dis(t_cub *cub, t_ray *ray)
+void ft_wall_V_dis(t_cub *cub, t_ray *ray)
 {
-    if (ray->wall_V_x == 0 && ray->wall_V_y == 0)
-        return (INT_MAX);
-    ray->V_distance = sqrt(pow((ray->wall_V_x - cub->p_x), 2) + pow((ray->wall_V_y - cub->p_y), 2));
-    return (ray->V_distance);
+    if (ray->wall_V_x != 0)
+        ray->V_distance = sqrt(pow((ray->wall_V_x - cub->p_x), 2) + pow((ray->wall_V_y - cub->p_y), 2));
+    else
+        ray->V_distance = INFINITY;
 }
 
 
@@ -46,3 +46,12 @@ void    ft_small_dis(t_ray *ray)
         ray->hit_vertical = false;
     }
 }
+
+// void    ft_render3dwalls(t_cub * cub, t_ray *ray)
+// {
+//     int i = 0;
+//     while (i < cub->nb_ray)
+//     {
+        
+//     }
+// }

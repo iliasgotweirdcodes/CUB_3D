@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/14 19:19:21 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/16 17:13:03 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,9 @@ double	fix_ang(double angle)
 		angle = (2 * M_PI) + angle;
 	return (angle);
 }
-void    ft_init_facing(t_ray *ray)
+void    ft_init_facing(t_cub *cub, t_ray *ray)
 {
-    // double dir_fix;
-    // dir_fix = fix_ang(cub->dir);
+    (void)cub;
     ray->fac_down = false;
     ray->fac_up = false;
     ray->fac_lef = false;
@@ -61,7 +60,7 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Hhity_in;
     if(ray->fac_up)
         next_step_y--;
-    while (next_step_y >= 0 && next_step_y < cub->height * TILE_SIZE && next_step_x >= 0 && next_step_x < cub->width * TILE_SIZE)
+    while (next_step_y >= 0 && next_step_y < cub->height && next_step_x >= 0 && next_step_x < cub->width)
     {
         if(cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
         {
@@ -99,7 +98,7 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Vhity_in;
     if(ray->fac_lef)
         next_step_x--;
-    while (next_step_x >= 0 && next_step_x < cub->width * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->height * TILE_SIZE)
+    while (next_step_x >= 0 && next_step_x < cub->width && next_step_y >= 0 && next_step_y < cub->height)
     {
         if(cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
         {
@@ -116,7 +115,6 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
 }
 void    ft_draw_wall(t_cub * cub, t_ray *ray)
 {
-    double ppp = (TILE_SIZE / 2) / tan(cub->fov / 2);
+    double ppp = (cub->width / 2) / tan(cub->fov / 2);
     ray->wall_height = (TILE_SIZE / ray->Fdistance) * ppp;
-    // printf("(%d) [%f] H=> %d\n",ray->index,ray->Fdistance, ray->wall_height);
 }
