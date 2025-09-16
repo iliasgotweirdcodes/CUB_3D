@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/16 17:11:42 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/16 19:55:15 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int main_draw(t_cub *cub)
     t_ray *ray;
     ray = malloc(sizeof(t_ray));
     if (!ray)
-        return (0);
+    return (0);
     ray->dir = cub->dir - (cub->fov / 2);
     ray->index = 0;
     while (ray->index < cub->width)
@@ -62,7 +62,6 @@ int main_draw(t_cub *cub)
         ray->dir += (cub->fov / cub->width);
         ray->index++;
     }
-    mlx_clear_window(cub->mlx, cub->win);
     return (0);
 }
 int main(int ac, char **av)
@@ -83,11 +82,11 @@ int main(int ac, char **av)
     cub->height = 600;
     serche_snwe(cub);
     ft_set_dir(cub);
-	ft_set_fov(cub);
     cub->mlx = mlx_init();
     cub->win = mlx_new_window(cub->mlx, cub->width, cub->height, "cub_3D");
     mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
     mlx_hook(cub->win, 2, 1, presse_key, cub);
+    mlx_loop_hook(cub->mlx, clear_win, cub);
     mlx_loop_hook(cub->mlx, main_draw, cub);
     mlx_loop(cub->mlx);
 }

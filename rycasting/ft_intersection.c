@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/16 17:13:03 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/16 19:53:33 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,9 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
         next_step_x--;
     while (next_step_x >= 0 && next_step_x < cub->width && next_step_y >= 0 && next_step_y < cub->height)
     {
-        if(cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
+        int map_x = (int)(next_step_x);
+        int map_y = (int)(next_step_y);
+        if(cub->map[map_y / TILE_SIZE][map_x / TILE_SIZE] == '1')
         {
             ray->wall_V_x = next_step_x;
             ray->wall_V_y = next_step_y;

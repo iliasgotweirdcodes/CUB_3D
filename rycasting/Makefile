@@ -42,7 +42,7 @@
 NAME = cub3D
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -fsanitize=address -g3
 
 SRC = 	cub.c\
  		getnextline/get_next_line_utils.c\

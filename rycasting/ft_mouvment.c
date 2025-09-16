@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/14 18:00:33 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/16 19:28:57 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,5 +74,6 @@ int presse_key(int keycode, t_cub *cub)
 			cub->dir -= 2 * M_PI;
 		
 	}
+	mlx_clear_window(cub->mlx, cub->win);
 	return (0);
 }
