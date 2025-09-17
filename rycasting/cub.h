@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 15:37:19 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/17 17:52:02 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@
 #define KEY_D 100
 #ifndef TILE_SIZE
 # define TILE_SIZE 32
-// # define MINI_TILE 8
+# define MINI_TILE 0.8
 #endif
 
 // macos
@@ -108,7 +108,7 @@ char *get_next_line(int fd);
 char **red_map(char *file);
 int len_x(char *map);
 int len_y(char **map);
-void applly_map(t_cub *cub, int x, int y, t_ray *ray);
+void applly_map(t_cub *cub, int x, int y);
 void ft_set_fov(t_cub *cub);
 void serche_snwe(t_cub *cub);
 int presse_key(int keycode, t_cub *cub);

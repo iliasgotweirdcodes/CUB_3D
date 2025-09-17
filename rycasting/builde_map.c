@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 14:31:10 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/17 17:52:16 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,19 +42,19 @@ void serche_snwe(t_cub *cub)
 	}
 }
 
-void ft_set_fov(t_cub *cub)
-{
-	int i;
+// void ft_set_fov(t_cub *cub)
+// {
+// 	int i;
 
-	cub->start_angle = cub->dir - (cub->fov / 2);
-	cub->angle_step = (cub->fov) / (cub->nb_ray - 1);
-	i = 0;
-	while (i < cub->nb_ray)
-	{
-		cub->ray_angle_step = cub->start_angle + i * cub->angle_step;
-		i++;
-	}
-}
+// 	cub->start_angle = cub->dir - (cub->fov / 2);
+// 	cub->angle_step = (cub->fov) / (cub->nb_ray - 1);
+// 	i = 0;
+// 	while (i < cub->nb_ray)
+// 	{
+// 		cub->ray_angle_step = cub->start_angle + i * cub->angle_step;
+// 		i++;
+// 	}
+// }
 
 void filexpm_to_image(t_cub *cub)
 {
@@ -65,7 +65,7 @@ void filexpm_to_image(t_cub *cub)
 }
 
 
-void applly_map(t_cub *cub, int x, int y, t_ray *ray)
+void applly_map(t_cub *cub, int x, int y)
 {
 	int i = 0;
 	int j;
@@ -107,12 +107,7 @@ void applly_map(t_cub *cub, int x, int y, t_ray *ray)
 		}
 		i++;
 	}
-	(void)ray;
-	// printf("%f %f\n", ray->wall_H_x, ray->wall_H_y);
-	// if (ray->hit_vertical)
-    // 	ft_set_line(cub, ray->wall_V_x, ray->wall_V_y, 0x0000FF00);
-	// else
-   	// 	ft_set_line(cub, ray->wall_H_x, ray->wall_H_y, 0x000000FF);
+    ft_set_line(cub, cub->p_x + cos(cub->dir) * 14, cub->p_y + sin(cub->dir) * 14, 0x0000FF00);
 }
 
 
