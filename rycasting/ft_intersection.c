@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/16 19:53:33 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/17 15:37:16 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Hhity_in;
     if(ray->fac_up)
         next_step_y--;
-    while (next_step_y >= 0 && next_step_y < cub->height && next_step_x >= 0 && next_step_x < cub->width)
+     while (next_step_x >= 0 && next_step_x < cub->width_map * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->height_map * TILE_SIZE)
     {
         if(cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
         {
@@ -98,7 +98,7 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Vhity_in;
     if(ray->fac_lef)
         next_step_x--;
-    while (next_step_x >= 0 && next_step_x < cub->width && next_step_y >= 0 && next_step_y < cub->height)
+    while (next_step_x >= 0 && next_step_x < cub->width_map * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->height_map * TILE_SIZE)
     {
         int map_x = (int)(next_step_x);
         int map_y = (int)(next_step_y);
@@ -118,5 +118,5 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
 void    ft_draw_wall(t_cub * cub, t_ray *ray)
 {
     double ppp = (cub->width / 2) / tan(cub->fov / 2);
-    ray->wall_height = (TILE_SIZE / ray->Fdistance) * ppp;
+    ray->wall_height = (TILE_SIZE / (ray->Fdistance * cos(ray->dir - cub->dir))) * ppp;
 }

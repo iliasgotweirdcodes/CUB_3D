@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:18:02 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/16 17:13:33 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/17 15:37:19 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,8 @@ typedef struct s_cub
     void *mlx;
     void *win;
     char **map;
+    int height_map;
+    int width_map;
     int height;
     int width;
     double p_x;
