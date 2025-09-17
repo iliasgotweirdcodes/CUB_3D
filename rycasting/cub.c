@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 17:51:28 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/17 19:08:55 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,17 +41,17 @@ int main_draw(t_cub *cub)
 {
     t_ray *ray;
     int start;
+    int end_w;
     int i;
     ray = malloc(sizeof(t_ray));
     if (!ray)
         return (0);
     ray->dir = cub->dir - (cub->fov / 2);
     ray->index = 0;
-    applly_map(cub, cub->p_x, cub->p_y);
     while (ray->index < cub->width)
     {
         ft_init_all(ray);
-        ft_init_facing(cub ,ray);
+        ft_init_facing(ray);
         ft_insec_v(cub, ray);
         ft_insec_h(cub, ray);
         ft_wall_H_dis(cub, ray);
@@ -61,24 +61,25 @@ int main_draw(t_cub *cub)
         if (ray->wall_height >  cub->height)
             ray->wall_height =  cub->height;
         start = (( cub->height) / 2 ) - (ray->wall_height / 2);
+        end_w = ray->wall_height + (( cub->height) / 2 ) - (ray->wall_height / 2);
         i = 0;
-        // while(i < start)
-        // {
-        //     mlx_pixel_put(cub->mlx, cub->win, ray->index , i, 0x00199EF3);
-        //     i++;
-        // }
-        // while (start < ray->wall_height + (( cub->height) / 2 ) - (ray->wall_height / 2))
-        // {
-        //     mlx_pixel_put(cub->mlx, cub->win, ray->index , start, 0x00FFFFFF);
-        //     start++;
-        // }
-        // i = start;
-        // while(i < cub->height)
-        // {
-        //     mlx_pixel_put(cub->mlx, cub->win, ray->index , i, 0x00008040);
-        //     i++;
-        // }
-        // ray->dir += (cub->fov / cub->width);
+        while(i < start)
+        {
+            mlx_pixel_put(cub->mlx, cub->win, ray->index , i, 0x00199EF3);
+            i++;
+        }
+        while (start < end_w)
+        {
+            mlx_pixel_put(cub->mlx, cub->win, ray->index , start, 0x00FFFFFF);
+            start++;
+        }
+        i = start;
+        while(i < cub->height)
+        {
+            mlx_pixel_put(cub->mlx, cub->win, ray->index , i, 0x00008040);
+            i++;
+        }
+        ray->dir += (cub->fov / cub->width);
         ray->index++;
     }
     return (0);
@@ -94,6 +95,8 @@ int main(int ac, char **av)
     {
         return (free(cub), 1);
     }
+    printf("....{%f}\n", 10.5);
+    printf("-----{%f}\n", fmod(10.5, 2 * M_PI));
     cub->map = red_map(av[1]);
     cub->width_map = len_x(*cub->map);
     cub->height_map = len_y(cub->map);

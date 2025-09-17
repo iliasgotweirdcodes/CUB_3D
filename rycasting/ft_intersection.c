@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 15:37:16 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/17 18:06:50 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,11 @@ double	fix_ang(double angle)
 		angle = (2 * M_PI) + angle;
 	return (angle);
 }
-void    ft_init_facing(t_cub *cub, t_ray *ray)
+void    ft_init_facing(t_ray *ray)
 {
-    (void)cub;
+    double  fix_angle;
+
+    fix_angle = fix_ang(ray->dir);
     ray->fac_down = false;
     ray->fac_up = false;
     ray->fac_lef = false;
@@ -29,10 +31,10 @@ void    ft_init_facing(t_cub *cub, t_ray *ray)
     ray->H_distance = INT_MAX;
     ray->V_distance = INT_MAX;
     ray->Fdistance = 0;
-    if (ray->dir > 0 && ray->dir < M_PI)
+    if (fix_angle > 0 && fix_angle < M_PI)
         ray->fac_down = true;
     ray->fac_up = !ray->fac_down;
-    if (ray->dir > 3 * M_PI / 2 || ray->dir < M_PI / 2)
+    if (fix_angle > 3 * M_PI / 2 || fix_angle < M_PI / 2)
         ray->fac_right = true;
     ray->fac_lef = !ray->fac_right;
 }
