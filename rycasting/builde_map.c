@@ -6,11 +6,11 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 17:52:16 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 15:01:50 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub.h"
+#include "../cub3d.h"
 double ft_to_rad(double dgr)
 {
 	return (dgr * (M_PI / 180));
@@ -20,7 +20,7 @@ void serche_snwe(t_cub *cub)
 	int j;
 	int i;
 	i = 0;
-	while (cub->map[i])
+	while (cub->map && cub->map[i])
 	{
 		j = 0;
 		while (cub->map[i][j])
@@ -42,19 +42,7 @@ void serche_snwe(t_cub *cub)
 	}
 }
 
-// void ft_set_fov(t_cub *cub)
-// {
-// 	int i;
 
-// 	cub->start_angle = cub->dir - (cub->fov / 2);
-// 	cub->angle_step = (cub->fov) / (cub->nb_ray - 1);
-// 	i = 0;
-// 	while (i < cub->nb_ray)
-// 	{
-// 		cub->ray_angle_step = cub->start_angle + i * cub->angle_step;
-// 		i++;
-// 	}
-// }
 
 void filexpm_to_image(t_cub *cub)
 {

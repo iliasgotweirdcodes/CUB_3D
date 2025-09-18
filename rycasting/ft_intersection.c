@@ -6,11 +6,11 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 18:06:50 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 14:42:14 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub.h"
+#include "../cub3d.h"
 
 double	fix_ang(double angle)
 {
@@ -62,9 +62,9 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Hhity_in;
     if(ray->fac_up)
         next_step_y--;
-     while (next_step_x >= 0 && next_step_x < cub->width_map * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->height_map * TILE_SIZE)
+     while (next_step_x >= 0 && next_step_x < cub->map_width * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->map_height * TILE_SIZE)
     {
-        if(cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
+        if(cub->map && cub->map[(int)(next_step_y / TILE_SIZE)][(int)(next_step_x / TILE_SIZE)] == '1')
         {
             ray->wall_H_x = next_step_x;
             ray->wall_H_y = next_step_y;
@@ -100,11 +100,11 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
     next_step_y = ray->wall_Vhity_in;
     if(ray->fac_lef)
         next_step_x--;
-    while (next_step_x >= 0 && next_step_x < cub->width_map * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->height_map * TILE_SIZE)
+    while (next_step_x >= 0 && next_step_x < cub->map_width * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->map_height * TILE_SIZE)
     {
         int map_x = (int)(next_step_x);
         int map_y = (int)(next_step_y);
-        if(cub->map[map_y / TILE_SIZE][map_x / TILE_SIZE] == '1')
+        if(cub->map && cub->map[map_y / TILE_SIZE][map_x / TILE_SIZE] == '1')
         {
             ray->wall_V_x = next_step_x;
             ray->wall_V_y = next_step_y;
@@ -120,5 +120,8 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
 void    ft_draw_wall(t_cub * cub, t_ray *ray)
 {
     double ppp = (cub->width / 2) / tan(cub->fov / 2);
-    ray->wall_height = (TILE_SIZE / (ray->Fdistance * cos(ray->dir - cub->dir))) * ppp;
+    if (ray->Fdistance <= 0)
+        ray->wall_height = cub->width;
+    else
+        ray->wall_height = ((TILE_SIZE / (ray->Fdistance * cos(ray->dir - cub->dir))) * ppp);
 }

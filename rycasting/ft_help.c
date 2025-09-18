@@ -6,11 +6,11 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 15:51:55 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/17 15:58:41 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 14:25:44 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub.h"
+#include "../cub3d.h"
 
 void ft_wall_H_dis(t_cub *cub, t_ray *ray)
 {
@@ -32,7 +32,7 @@ void    ft_small_dis(t_ray *ray)
         ray->wall_FY = ray->wall_V_y;
         ray->hit_vertical = true;
     }
-    else
+    if (ray->H_distance < ray->V_distance)
     {
         ray->Fdistance = ray->H_distance;
         ray->wall_FX = ray->wall_H_x;
