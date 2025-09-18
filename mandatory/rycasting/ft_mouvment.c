@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 15:01:32 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 16:08:26 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int presse_key(int keycode, t_cub *cub)
 	{
 		next_px = cub->p_x - cos(new_dir) * speed;
 		next_py = cub->p_y - sin(new_dir) * speed;
-		if (cub->map[(int)(next_py) / 32][(int)(next_px) / 32] != '1')
+		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
@@ -38,7 +38,7 @@ int presse_key(int keycode, t_cub *cub)
 	{
 		next_px = cub->p_x + cos(new_dir) * speed;
 		next_py = cub->p_y + sin(new_dir) * speed;
-		if (cub->map[(int)(next_py) / 32][(int)(next_px) / 32] != '1')
+		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
@@ -48,7 +48,7 @@ int presse_key(int keycode, t_cub *cub)
 	{
 		next_px = cub->p_x + sin(new_dir) * speed;
 		next_py = cub->p_y - cos(new_dir) * speed;
-		if (cub->map[(int)(next_py) / 32][(int)(next_px) / 32] != '1')
+		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
@@ -58,7 +58,7 @@ int presse_key(int keycode, t_cub *cub)
 	{
 		next_px = cub->p_x - sin(new_dir) * speed;
 		next_py = cub->p_y + cos(new_dir) * speed;
-		if (cub->map[(int)(next_py) / 32][(int)(next_px) / 32] != '1')
+		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;

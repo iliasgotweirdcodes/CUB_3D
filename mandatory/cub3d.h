@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 14:52:00 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 17:15:24 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@
 // #define KEY_A 97
 // #define KEY_S 115
 // #define KEY_D 100
-# define TILE_SIZE 32
+# define TILE_SIZE 16
 # define MINI_TILE 0.8
 
 // macos
@@ -134,7 +134,6 @@ void ft_wall_H_dis(t_cub *cub, t_ray *ray);
 void ft_wall_V_dis(t_cub *cub, t_ray *ray);
 void ft_insec_h(t_cub *cub, t_ray *ray);
 void    ft_insec_v(t_cub *cub, t_ray *ray);
-// void    ft_init_facing(t_ray *ray);
 void    ft_init_facing(t_ray *ray);
 void    ft_small_dis(t_ray *ray);
 void    ft_draw_wall(t_cub * cub, t_ray *ray);

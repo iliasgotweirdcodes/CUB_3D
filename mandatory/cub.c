@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 14:57:36 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 18:51:39 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,13 @@ void ft_init_all(t_ray *ray)
     ray->wall_H_y = 0;
     ray->wall_V_x = 0;
     ray->wall_V_y = 0;
-    ray->wall_height = 0;
-
 }
 void    my_mlx_pixel_put(t_img *img , int x, int y, int color)
 {
     char    *dst;
 
     dst = img->my_img_addr + (y * img->line_len + x * (img->bpp / 8));
-    *(unsigned int*)dst = color;
+    *(long unsigned int*)dst = color;
 }
 
 int main_draw(t_cub *cub)
@@ -67,7 +65,6 @@ int main_draw(t_cub *cub)
         ft_wall_V_dis(cub, ray);
         ft_small_dis(ray);
         ft_draw_wall(cub, ray);
-        // printf("[%d]\n", ray->wall_height);
         if (ray->wall_height >  cub->height)
             ray->wall_height =  cub->height;
         start = (( cub->height) / 2 ) - (ray->wall_height / 2);
