@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builde_map.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 15:01:50 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 22:19:23 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,8 @@ void serche_snwe(t_cub *cub)
 			if (cub->map[i][j] == 'N' || cub->map[i][j] == 'E' ||
 				cub->map[i][j] == 'W' || cub->map[i][j] == 'S')
 			{
-				cub->fov = ft_to_rad(60);
-				cub->nb_ray = 10;
-				cub->step = cub->fov / cub->nb_ray;
+				cub->fov = ft_to_rad(70);
+				cub->nb_ray = 6;
 				cub->p_x = j * TILE_SIZE + 16;
 				cub->p_y = i * TILE_SIZE + 16;
 				cub->trend = cub->map[i][j];

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 18:51:39 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 22:35:43 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ int main(int ac, char **av)
 		return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
 	if (!parsing(av[1], &cub))
 		return (1);
-    print_map(&cub);
+    // print_map(&cub);
     cub.width = 1200;
     cub.height = 600;
     serche_snwe(&cub);

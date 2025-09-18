@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_help.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 15:51:55 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 17:12:42 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/18 22:13:40 by ucfdev           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 void ft_wall_H_dis(t_cub *cub, t_ray *ray)
 {
-    ray->H_distance = sqrt(pow((ray->wall_H_x - cub->p_x), 2) + pow((ray->wall_H_y - cub->p_y), 2));
+    ray->H_distance = sqrt(pow((cub->p_x - ray->wall_H_x), 2) + pow((cub->p_y - ray->wall_H_y), 2));
 }
 
 void ft_wall_V_dis(t_cub *cub, t_ray *ray)
 {
-    ray->V_distance = sqrt(pow((ray->wall_V_x - cub->p_x), 2) + pow((ray->wall_V_y - cub->p_y), 2));
+    ray->V_distance = sqrt(pow((cub->p_x - ray->wall_V_x), 2) + pow((cub->p_y - ray->wall_V_y), 2));
 }
 
 
@@ -37,6 +37,6 @@ void    ft_small_dis(t_ray *ray)
         ray->Fdistance = ray->H_distance;
         ray->wall_FX = ray->wall_H_x;
         ray->wall_FY = ray->wall_H_y;
-        ray->hit_vertical = false;
+        // ray->hit_vertical = false;
     }
 }
