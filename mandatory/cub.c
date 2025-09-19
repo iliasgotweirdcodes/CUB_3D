@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 18:39:44 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/19 22:15:29 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int main_draw(t_cub *cub)
     img = malloc(sizeof(t_img));
     if (!ray || !img)
         return (0);
+    
     img->my_img = mlx_new_image(cub->mlx, cub->width, cub->height);
     img->my_img_addr = mlx_get_data_addr(img->my_img, &img->bpp, &img->line_len, &img->end);
     ray->index = 0;
@@ -72,28 +73,28 @@ int main_draw(t_cub *cub)
         i = 0;
         while(i < start)
         {
-            mlx_pixel_put(cub->mlx, cub->win, ray->index , i, 0x00199EF3);
-            // my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
+            // mlx_pixel_put(cub->mlx, cub->win, ray->index , i, cub->ceiling_color);
+            my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
             i++;
         }
         while (start < end_w)
         {
-            mlx_pixel_put(cub->mlx, cub->win, ray->index , start, 0x00FFFFFF);
-            // my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
+            // mlx_pixel_put(cub->mlx, cub->win, ray->index , start, 0x00FFFFFF);
+            my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
             start++;
         }
         i = start;
         while(i < cub->height)
         {
-            mlx_pixel_put(cub->mlx, cub->win, ray->index , i, 0x00008040);
-            // my_mlx_pixel_put(img, ray->index, i, cub->floor_color);
+            // mlx_pixel_put(cub->mlx, cub->win, ray->index , i, cub->floor_color);
+            my_mlx_pixel_put(img, ray->index, i, cub->floor_color);
             i++;
         }
         ray->dir += (cub->fov / cub->width);
         ray->index++;
     }
-    // mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
-    // mlx_destroy_image(cub->mlx, img->my_img);
+    mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
+    mlx_destroy_image(cub->mlx, img->my_img);
     return (0);
 }
 
@@ -118,7 +119,7 @@ int main(int ac, char **av)
     // ft_init_key(&key);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
-    mlx_loop_hook(cub.mlx, clear_win, &cub);
+    // mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
     mlx_loop_hook(cub.mlx, main_draw, &cub);
     // mlx_hook(cub.win, 2, 0, key_pr, &cub.key);
@@ -131,5 +132,5 @@ int main(int ac, char **av)
     // printf("[%d]\n", key.left);
     // printf("[%d]\n", key.right);
     mlx_loop(cub.mlx);
-    free_cub(&cub);
+    // free_cub(&cub);
 }

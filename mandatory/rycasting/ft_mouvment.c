@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 18:39:35 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/19 22:15:53 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int key_pr(int keycode, t_key *key)
 	if(keycode == KEY_S)
 		key->s = 1;
 	if(keycode == KEY_D)
-		key->d = 1;
+		key->d = -1;
 	if(keycode == KEY_A)
 		key->a = 1;
 	if(keycode == KEY_W)

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 18:38:55 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/19 22:15:36 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@
 #define KEY_S 115
 #define KEY_D 100
 # define TILE_SIZE 128
-# define MINI_TILE 0.8
+// # define MINI_TILE 0.8
 
 // macos
 
