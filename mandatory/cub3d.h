@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ucfdev <ucfdev@student.42.fr>              +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/18 22:28:26 by ucfdev           ###   ########.fr       */
+/*   Updated: 2025/09/19 11:59:30 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@
 #define KEY_A 97
 #define KEY_S 115
 #define KEY_D 100
-# define TILE_SIZE 16
+# define TILE_SIZE 128
 # define MINI_TILE 0.8
 
 // macos
@@ -86,6 +86,17 @@ typedef struct s_img
 	int end;
 	int line_len;
 }	t_img;
+
+
+typedef struct s_key
+{
+    int a;
+    int d;
+    int w;
+    int s;
+    int left;
+    int right;
+}   t_key;
 
 typedef struct s_cub
 {

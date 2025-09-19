@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 17:52:54 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/10 20:44:38 by ilel-hla         ###   ########.fr       */
+/*   Updated: 2025/09/19 10:48:54 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,9 @@ void free_cub(t_cub *cub)
 {
 	int i;
 
+	i = 0;
     if (!cub)
         return;
-	i = 0;
     if (cub->no_texture)
         free(cub->no_texture);
     if (cub->so_texture)
