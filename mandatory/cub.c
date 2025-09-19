@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 11:52:57 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/19 18:39:44 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,11 @@ int main_draw(t_cub *cub)
     return (0);
 }
 
+// int help_move(t_cub *cub, t_key *key)
+// {
+//     presse_key(cub, key);
+//     return (0);
+// }
 int main(int ac, char **av)
 {
     t_cub cub;
@@ -110,12 +115,21 @@ int main(int ac, char **av)
     cub.height = 600;
     serche_snwe(&cub);
     ft_set_dir(&cub);
+    // ft_init_key(&key);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
     mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
-    mlx_hook(cub.win, 2, 1, presse_key, &cub);
     mlx_loop_hook(cub.mlx, main_draw, &cub);
+    // mlx_hook(cub.win, 2, 0, key_pr, &cub.key);
+    // mlx_hook(cub.win, 3, 0, key_re, &cub.key);
+    mlx_hook(cub.win, 2, 1, presse_key, &cub);
+    // printf("[%d]\n", key.a);
+    // printf("[%d]\n", key.d);
+    // printf("[%d]\n", key.s);
+    // printf("[%d]\n", key.w);
+    // printf("[%d]\n", key.left);
+    // printf("[%d]\n", key.right);
     mlx_loop(cub.mlx);
     free_cub(&cub);
 }

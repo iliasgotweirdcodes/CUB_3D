@@ -6,11 +6,21 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 12:56:54 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/19 18:39:35 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+
+// void ft_init_key(t_key *key)
+// {
+// 	key->s = 0;
+// 	key->a = 0;
+// 	key->d = 0;
+// 	key->w = 0;
+// 	key->left = 0;
+// 	key->right = 0;
+// }
 
 int key_re(int keycode, t_key *key)
 {
@@ -53,6 +63,7 @@ int presse_key(int keycode, t_cub *cub)
 	double new_dir;
 	double speed = 8;
 	new_dir = fix_ang(cub->dir);
+	// printf("......\n");
 	if (keycode == ESC)
 	{
 		mlx_destroy_window(cub->mlx, cub->win);
