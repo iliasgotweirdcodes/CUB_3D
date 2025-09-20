@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 22:15:36 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/20 18:26:16 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,11 +129,13 @@ typedef struct s_cub
     double start_angle;
 	double angle_step;
     t_key *key;
+    // struct s_key *key;
 } t_cub;
 
 void applly_map(t_cub *cub, int x, int y);
 void serche_snwe(t_cub *cub);
-int presse_key(int keycode, t_cub *cub);
+// int presse_key(t_cub *cub);
+int presse_key(t_cub *cub, t_key *key);
 // void presse_key(t_cub *cub, t_key *key);
 void ft_set_dir(t_cub *cub);
 double  ft_to_rad(double dgr);
@@ -149,7 +151,10 @@ double	fix_ang(double angle);
 void ft_init_key(t_key *key);
 int key_re(int keycode, t_key *key);
 int key_pr(int keycode, t_key *key);
-int update_player(t_cub *cub);
+// int update_player(t_cub *cub);
+void ft_init_key2(t_key *key);
+void ft_init_key(t_key *key);
+void ft_init_key3(t_key *key);
 
 ///////parssing///////
 
