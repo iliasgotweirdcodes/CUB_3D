@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/20 18:28:39 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/21 19:13:43 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,10 @@ void    my_mlx_pixel_put(t_img *img , int x, int y, int color)
 {
     char    *dst;
 
+    //  if (x < 0 || x >= img->width || y < 0 || y >= img->height)
+    //     return;
     dst = img->my_img_addr + (y * img->line_len + x * (img->bpp / 8));
-    *(long unsigned int*)dst = color;
+    *(unsigned int*)dst = color;
 }
 
 int main_draw(t_cub *cub)
@@ -53,9 +55,15 @@ int main_draw(t_cub *cub)
         return (0);
     
     img->my_img = mlx_new_image(cub->mlx, cub->width, cub->height);
+    if (!img->my_img)
+        return (1);
     img->my_img_addr = mlx_get_data_addr(img->my_img, &img->bpp, &img->line_len, &img->end);
+    if (!img->my_img_addr)
+        return (1);
     ray->index = 0;
     ray->dir = cub->dir - (cub->fov / 2);
+    img->width = cub->width;
+    img->height = cub->height;
     while (ray->index < cub->width)
     {
         ft_init_all(ray);
@@ -95,15 +103,10 @@ int main_draw(t_cub *cub)
     }
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
     mlx_destroy_image(cub->mlx, img->my_img);
+    presse_key(cub);
     return (0);
 }
 
-int help_dm(t_cub *cub, t_key *key)
-{
-    main_draw(cub);
-    presse_key(cub, key);
-    return (0);
-}
 
 int press_esc(t_cub *cub)
 {
@@ -113,26 +116,27 @@ int press_esc(t_cub *cub)
 
 int main(int ac, char **av)
 {
-    t_cub cub;
-    t_key *key = malloc(sizeof(t_key));
-
+    t_cub *cub;
+    cub = malloc(sizeof(t_cub));
+    cub->key = malloc(sizeof(t_key));
+    if (!cub)
+        return (1);
     if (ac != 2) 
 		return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
-	if (!parsing(av[1], &cub))
+	if (!parsing(av[1], cub))
 		return (1);
-    cub.width = 1200;
-    cub.height = 600;
-    serche_snwe(&cub);
-    ft_set_dir(&cub);
-    cub.mlx = mlx_init();
-    cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
-    mlx_loop_hook(cub.mlx, clear_win, &cub);
-    mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
-    // mlx_hook(cub.win, 2, 1, press_esc, &cub);
-    mlx_loop_hook(cub.mlx, help_dm, &cub);
-    mlx_hook(cub.win, 02, 1L<<0, key_pr, key);
-    mlx_hook(cub.win, 03, 1L<<1, key_re, key);
-    // mlx_hook(cub.win, 2, 1L<<0, presse_key, &cub);
-    mlx_loop(cub.mlx);
-    // free_cub(&cub);
+    cub->width = 1200;
+    cub->height = 600;
+    serche_snwe(cub);
+    ft_set_dir(cub);
+    ft_init_key(cub);
+    cub->mlx = mlx_init();
+    cub->win = mlx_new_window(cub->mlx, cub->width, cub->height, "cub_3D");
+    mlx_loop_hook(cub->mlx, clear_win, cub);
+    mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
+    mlx_hook(cub->win, 2, 1L<<0, key_pr, cub);
+    mlx_hook(cub->win, 3, 1L<<1, key_re, cub);
+    mlx_loop_hook(cub->mlx, main_draw, cub);
+    mlx_loop(cub->mlx);
+    free_cub(cub);
 }
