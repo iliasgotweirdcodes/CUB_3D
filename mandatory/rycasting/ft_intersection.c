@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/21 17:24:22 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/22 13:33:06 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,17 +60,18 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
         step_x *= -1;
     next_step_x = ray->wall_Hhitx_in;
     next_step_y = ray->wall_Hhity_in;
-    if(ray->fac_up)
-        next_step_y -= 1;
     while (next_step_x >= 0 && next_step_x < cub->map_width * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->map_height * TILE_SIZE)
     {
+        if(ray->fac_up)
+            next_step_y -= 1;
         double map_x = next_step_x / TILE_SIZE;
         double map_y = next_step_y / TILE_SIZE;
         if(cub->map && cub->map[(int)map_y][(int)map_x] == '1')
         {
             ray->wall_H_x = next_step_x;
             ray->wall_H_y = next_step_y;
-            return ;
+            // return ;
+            break ;
         }
         else
         {
@@ -78,10 +79,8 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
             next_step_y += step_y;
         }
     }
-    ray->wall_H_x = INT_MAX;
-    ray->wall_H_y = INT_MAX;
-    // if(ray->fac_up)
-    //     next_step_y += 1;
+    // ray->wall_H_x = INT_MAX;
+    // ray->wall_H_y = INT_MAX;
 }
 
 void    ft_insec_v(t_cub *cub, t_ray *ray)
@@ -104,17 +103,18 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
         step_y *= -1;
     next_step_x = ray->wall_Vhitx_in;
     next_step_y = ray->wall_Vhity_in;
-    if(ray->fac_lef)
-        next_step_x -= 1;
     while (next_step_x >= 0 && next_step_x < cub->map_width * TILE_SIZE && next_step_y >= 0 && next_step_y < cub->map_height * TILE_SIZE)
     {
+        if(ray->fac_lef)
+            next_step_x -= 1;
         double map_x = next_step_x / TILE_SIZE;
         double map_y = next_step_y / TILE_SIZE;
         if(cub->map && cub->map[(int)map_y][(int)map_x] == '1')
         {
             ray->wall_V_x = next_step_x;
             ray->wall_V_y = next_step_y;
-            return ;
+            // return ;
+            break ;
         }
         else
         {
@@ -122,10 +122,8 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
             next_step_y += step_y;
         }
     }
-    ray->wall_V_x = INT_MAX;
-    ray->wall_V_y = INT_MAX;
-    // if(ray->fac_lef)
-    //     next_step_x += 1;
+    // ray->wall_V_x = INT_MAX;
+    // ray->wall_V_y = INT_MAX;
 }
 
 void    ft_draw_wall(t_cub * cub, t_ray *ray)

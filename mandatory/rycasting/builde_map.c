@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/19 22:15:41 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/22 16:37:48 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,17 +84,17 @@ void applly_map(t_cub *cub, int x, int y)
 				mlx_pixel_put(cub->mlx, cub->win, x, y + 1, 0x0000FF00);
 				mlx_pixel_put(cub->mlx, cub->win, x + 1, y + 1, 0x0000FF00);
 			}
-			for(int x = 0; x <= TILE_SIZE; x++) {
-				for(int y = 0; y <= TILE_SIZE; y++){
-					if (y % TILE_SIZE == 0 || x % TILE_SIZE == 0)
-						mlx_pixel_put(cub->mlx, cub->win, x + j * TILE_SIZE, y + i * TILE_SIZE, 0x00FF0000);
-				}
-			}
+			// for(int x = 0; x <= TILE_SIZE; x++) {
+			// 	for(int y = 0; y <= TILE_SIZE; y++){
+			// 		if (y % TILE_SIZE == 0 || x % TILE_SIZE == 0)
+			// 			mlx_pixel_put(cub->mlx, cub->win, x + j * TILE_SIZE, y + i * TILE_SIZE, 0x00FF0000);
+			// 	}
+			// }
 			j++;
 		}
 		i++;
 	}
-    ft_set_line(cub, cub->p_x + cos(cub->dir) * 14, cub->p_y + sin(cub->dir) * 14, 0x0000FF00);
+    // ft_set_line(cub, cub->p_x + cos(cub->dir) * 14, cub->p_y + sin(cub->dir) * 14, 0x0000FF00);
 }
 
 
