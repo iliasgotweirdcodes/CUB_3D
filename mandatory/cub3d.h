@@ -26,7 +26,6 @@
 #include <fcntl.h>
 #include <stdbool.h>
 #include <limits.h>
-
 // linux
 
 #define KEY_EXIT 17
