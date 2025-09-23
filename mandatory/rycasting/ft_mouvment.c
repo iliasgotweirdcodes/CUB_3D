@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/22 16:27:11 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/23 19:16:25 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,47 +84,67 @@ int presse_key(t_cub *cub)
 	double next_px;
 	double next_py;
 	double new_dir;
-	double speed = 5;
+	double speed = 2;
 	new_dir = fix_ang(cub->dir);
 	if (cub->key->s)
 	{
 		next_px = cub->p_x - cos(new_dir) * speed;
 		next_py = cub->p_y - sin(new_dir) * speed;
-		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
+		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
+	// 	else
+	// 	{
+	// 		printf("[%f]\n", cub->dir);
+	// 		printf("S\n");
+	// 	}
 	}
 	if (cub->key->w)
 	{
 		next_px = cub->p_x + cos(new_dir) * speed;
 		next_py = cub->p_y + sin(new_dir) * speed;
-		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
+		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
+		// else
+		// {
+		// 	printf("[%f]\n", cub->dir);
+		// 	printf("W\n");
+		// }
 	}
 	if (cub->key->a)
 	{
 		next_px = cub->p_x + sin(new_dir) * speed;
 		next_py = cub->p_y - cos(new_dir) * speed;
-		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
+		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
+		// else
+		// {
+		// 	printf("[%f]\n", cub->dir);
+		// 	printf("A\n");
+		// }
 	}
 	if (cub->key->d)
 	{
 		next_px = cub->p_x - sin(new_dir) * speed;
 		next_py = cub->p_y + cos(new_dir) * speed;
-		if (cub->map[(int)(next_py) / TILE_SIZE][(int)(next_px) / TILE_SIZE] != '1')
+		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
+		// else
+		// {
+		// 	printf("[%f]\n", cub->dir);
+		// 	printf("D\n");
+		// }
 	}
 	if (cub->key->left)
 	{

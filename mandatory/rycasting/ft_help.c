@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 15:51:55 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/22 12:38:22 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/23 12:58:20 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,6 @@ void    ft_small_dis(t_ray *ray)
         ray->Fdistance = ray->H_distance;
         ray->wall_FX = ray->wall_H_x;
         ray->wall_FY = ray->wall_H_y;
-        // ray->hit_vertical = false;
+        ray->hit_vertical = false;
     }
 }
