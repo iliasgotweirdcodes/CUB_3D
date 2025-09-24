@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 17:18:59 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 19:13:46 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ int clear_win(t_cub *cub)
 
 void ft_init_all(t_ray *ray)
 {
+    // ray->wall_Hhitx_in = 0;
+    // ray->wall_Hhity_in = 0;
     ray->wall_H_x = INT_MAX;
     ray->wall_H_y = INT_MAX;
     ray->wall_V_x = INT_MAX;
@@ -67,7 +69,6 @@ int main_draw(t_cub *cub)
         return (1);
     ray->index = 0;
     ray->dir = cub->dir - (cub->fov / 2);
-    // applly_map(cub, cub->p_x, cub->p_y);
     while (ray->index < cub->width)
     {
         ft_init_all(ray);
@@ -91,14 +92,12 @@ int main_draw(t_cub *cub)
         }
         while (start < end_w)
         {
-            // mlx_pixel_put(cub->mlx, cub->win, ray->index , start, 0x00FFFFFF);
             my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
-            // printf("%f %f %f \n", ray->H_distance, ray->V_distance, ray->dir);
-            // if (ray->hit_vertical) {
+            // if (ray->hit_vertical)
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
-            // }
-            // else
+            // else   
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FF00FF);
+            // draw_textured_wall_stripe(cub, img, ray, start);
             start++;
         }
         i = start;
@@ -146,6 +145,7 @@ int main(int ac, char **av)
     ft_init_key(&cub);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
+     load_all_textures(&cub);
     mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
     mlx_hook(cub.win, 2, 1L<<0, key_pr, &cub);

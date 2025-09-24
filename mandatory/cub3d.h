@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 14:38:01 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 18:02:06 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,10 @@ typedef struct s_cub
     // int nb_ray;
     // double ray_angle_step;
     t_key *key;
+    t_img tex_no;
+    t_img tex_so;
+    t_img tex_we;
+    t_img tex_ea;
     // struct s_key *key;
 } t_cub;
 
@@ -146,6 +150,7 @@ double	fix_ang(double angle);
 int		key_re(int keycode, t_cub *cub);
 int		key_pr(int keycode, t_cub *cub);
 void	ft_init_key(t_cub *cub);
+void    my_mlx_pixel_put(t_img *img , int x, int y, int color);;
 
 ///////parssing///////
 
@@ -174,5 +179,7 @@ void	ft_error(t_cub *cub, char *line, char *msg, int fd);
 void	print_map(t_cub *cub);
 int	    check_for_gaps(char *line);
 int		parsing(char *file, t_cub *cub);
+void	load_all_textures(t_cub *cub);
+void	draw_textured_wall_stripe(t_cub *cub, t_img *img, t_ray *ray, int start);
 
 #endif

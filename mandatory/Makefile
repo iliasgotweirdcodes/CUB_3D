@@ -13,7 +13,7 @@ SRC = 	cub.c\
 		gnl/get_next_line.c gnl/get_next_line_utils.c \
     	parsing/parsing.c parsing/check_file_ext.c parsing/parse_map_file.c \
     	parsing/parsing_utils.c parsing/parse_map_file1.c parsing/parse_map_file2.c \
-    	parsing/parse_map_file3.c parsing/clean.c parsing/ft_split.c\
+    	parsing/parse_map_file3.c parsing/clean.c parsing/ft_split.c parsing/load_textures.c\
 
 OSRC = $(SRC:.c=.o)
 

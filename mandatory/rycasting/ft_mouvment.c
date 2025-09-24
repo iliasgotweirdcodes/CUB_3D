@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 14:37:56 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 19:20:16 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,11 +95,6 @@ int presse_key(t_cub *cub)
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
-	// 	else
-	// 	{
-	// 		printf("[%f]\n", cub->dir);
-	// 		printf("S\n");
-	// 	}
 	}
 	if (cub->key->w)
 	{
@@ -110,11 +105,6 @@ int presse_key(t_cub *cub)
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
-		// else
-		// {
-		// 	printf("[%f]\n", cub->dir);
-		// 	printf("W\n");
-		// }
 	}
 	if (cub->key->a)
 	{
@@ -125,11 +115,6 @@ int presse_key(t_cub *cub)
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
-		// else
-		// {
-		// 	printf("[%f]\n", cub->dir);
-		// 	printf("A\n");
-		// }
 	}
 	if (cub->key->d)
 	{
@@ -140,11 +125,6 @@ int presse_key(t_cub *cub)
 			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
-		// else
-		// {
-		// 	printf("[%f]\n", cub->dir);
-		// 	printf("D\n");
-		// }
 	}
 	if (cub->key->left)
 	{

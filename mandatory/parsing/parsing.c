@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:25:23 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/18 14:52:50 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 18:03:58 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,17 +26,26 @@ int	init_cub(t_cub *cub)
 	return (1);
 }
 
-void	print_map(t_cub *cub)
+void check_texture_file(const char *path, t_cub *cub)
 {
-	printf("NO: %s\nSO: %s\nWE: %s\nEA: %s\n", cub->no_texture, cub->so_texture, cub->we_texture, cub->ea_texture);
-	printf("Floor color: %06X\nCeiling color: %06X\n", cub->floor_color, cub->ceiling_color);
-	printf("height: %d, width: %d\n", cub->map_height, cub->map_width);
-	int	i = 0;
-	while (cub->map && cub->map[i])
-	{
-		printf("%s\n", cub->map[i]);
-		i++;
-	}
+    int fd;
+
+    if (access(path, F_OK) != 0)
+        ft_error(cub, NULL, "Texture file does not exist\n", -1);
+    if (access(path, R_OK) != 0)
+        ft_error(cub, NULL, "No read permission for texture file\n", -1);
+    fd = open(path, O_RDONLY);
+    if (fd < 0)
+        ft_error(cub, NULL, "Cannot open texture file\n", -1);
+    close(fd);
+}
+
+void check_all_textures(t_cub *cub)
+{
+    check_texture_file(cub->no_texture, cub);
+    check_texture_file(cub->so_texture, cub);
+    check_texture_file(cub->we_texture, cub);
+    check_texture_file(cub->ea_texture, cub);
 }
 
 int	parsing(char *file, t_cub *cub)
@@ -50,27 +59,10 @@ int	parsing(char *file, t_cub *cub)
 		return (0);
 	init_cub(cub);
 	parse_cfg(cub, fd);
+	check_all_textures(cub);
 	close(fd);
 	if (!read_map(file, cub))
 		return (free_textures(cub), ft_putstr_fd("Error\ninvalid map!\n", 2), 0);
 	parse_map(cub);
 	return (1);
 }
-
-void x()
-{
-	system("lsof -c cub3D");
-	system("leaks cub3D");
-}
-
-// int main(int ac, char **av)
-// {
-// 	// atexit(x);
-// 	t_cub cub;
-
-// 	if (ac != 2) 
-// 		return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
-// 	if (!parsing(av[1], &cub))
-// 		return (1);
-// 	return (0);
-// }
