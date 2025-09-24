@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/23 18:17:11 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 14:34:43 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,20 +41,7 @@ void    ft_init_facing(t_ray *ray)
         ray->fac_right = true;
     ray->fac_lef = !ray->fac_right;
 }
-// void is_wall_h(t_ray *ray, t_cub *cub, double x_s, double y_s)
-// {
-//     while (ray->wall_Hhitx_in >= 0 && cub->map_width * TILE_SIZE < 0 && ray->wall_Hhity_in >= 0 && cub->height * TILE_SIZE < 0)
-//     {
-//         if (cub->map[(int)(ray->wall_Hhity_in / TILE_SIZE)][(int)(ray->wall_Hhitx_in / TILE_SIZE)] == '1')
-//         {
-//             ray->wall_H_x = next_step_x;
-//             ray->wall_H_y = next_step_y;
-//             break;
-//             ray->wall_H_x = next_step_x;
-//             ray->wall_H_y = next_step_y;
-//         }
-//     }
-// }
+
 void ft_insec_h(t_cub *cub, t_ray *ray)
 {
     double step_x;

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/23 18:52:51 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 14:38:01 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@
 #define KEY_A 97
 #define KEY_S 115
 #define KEY_D 100
-# define TILE_SIZE 128
+# define TILE_SIZE 64
 // # define MINI_TILE 0.8
 
 // macos
@@ -123,8 +123,8 @@ typedef struct s_cub
     void *img;
     void *img1;
     double fov;
-    int nb_ray;
-    double ray_angle_step;
+    // int nb_ray;
+    // double ray_angle_step;
     t_key *key;
     // struct s_key *key;
 } t_cub;

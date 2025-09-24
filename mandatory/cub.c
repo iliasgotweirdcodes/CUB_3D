@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 12:34:08 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 14:48:28 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,17 @@ int clear_win(t_cub *cub)
     mlx_clear_window(cub->mlx, cub->win);
     return (1);
 }
+
 void ft_init_all(t_ray *ray)
 {
     ray->wall_Hhitx_in = 0;
     ray->wall_Hhity_in = 0;
-    ray->wall_H_x = 0;
-    ray->wall_H_y = 0;
-    ray->wall_V_x = 0;
-    ray->wall_V_y = 0;
+    ray->wall_H_x = INT_MAX;
+    ray->wall_H_y = INT_MAX;
+    ray->wall_V_x = INT_MAX;
+    ray->wall_V_y = INT_MAX;
+    ray->H_distance = INT_MAX;
+    ray->V_distance = INT_MAX;
     ray->hit_vertical = false;
 }
 void    my_mlx_pixel_put(t_img *img , int x, int y, int color)
@@ -65,7 +68,6 @@ int main_draw(t_cub *cub)
     if (!img->my_img_addr)
         return (1);
     ray->index = 0;
-    // ray->dir = fix_ang(ray->dir);
     ray->dir = cub->dir - (cub->fov / 2);
     while (ray->index < cub->width)
     {
@@ -92,8 +94,9 @@ int main_draw(t_cub *cub)
         {
             // mlx_pixel_put(cub->mlx, cub->win, ray->index , start, 0x00FFFFFF);
             my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
+            // printf("%f %f %f \n", ray->H_distance, ray->V_distance, ray->dir);
             // if (ray->hit_vertical) {
-            //     // printf("%f %f %f \n", ray->H_distance, ray->V_distance, ray->dir);
+            //     my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
             // }
             // else
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FF00FF);
@@ -112,6 +115,8 @@ int main_draw(t_cub *cub)
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
     mlx_destroy_image(cub->mlx, img->my_img);
     presse_key(cub);
+    // free(ray);
+    // free(img);
     return (0);
 }
 
