@@ -4,12 +4,12 @@ NAME = cub3D_bonus
 CC = cc
 CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g3
 
-SRC = 	cub.c\
- 		rycasting/builde_map.c\
-		rycasting/ft_set.c\
-		rycasting/ft_mouvment.c\
-		rycasting/ft_intersection.c\
-		rycasting/ft_help.c\
+SRC = 	cub_bonus.c\
+ 		rycasting/builde_map_bonus.c\
+		rycasting/ft_set_bonus.c\
+		rycasting/ft_mouvment_bonus.c\
+		rycasting/ft_intersection_bonus.c\
+		rycasting/ft_help_bonus.c\
 		gnl/get_next_line.c gnl/get_next_line_utils.c \
     	parsing/parsing.c parsing/check_file_ext.c parsing/parse_map_file.c \
     	parsing/parsing_utils.c parsing/parse_map_file1.c parsing/parse_map_file2.c \

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 14:48:28 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 17:18:59 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,6 @@ int clear_win(t_cub *cub)
 
 void ft_init_all(t_ray *ray)
 {
-    ray->wall_Hhitx_in = 0;
-    ray->wall_Hhity_in = 0;
     ray->wall_H_x = INT_MAX;
     ray->wall_H_y = INT_MAX;
     ray->wall_V_x = INT_MAX;
@@ -69,6 +67,7 @@ int main_draw(t_cub *cub)
         return (1);
     ray->index = 0;
     ray->dir = cub->dir - (cub->fov / 2);
+    // applly_map(cub, cub->p_x, cub->p_y);
     while (ray->index < cub->width)
     {
         ft_init_all(ray);

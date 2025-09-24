@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 14:34:43 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 15:51:25 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
         next_step_y += step_y;
     }
     // if(ray->fac_up)
-    //     next_step_y += 1;
+    //     next_step_y += 2;
 }
 
 void    ft_insec_v(t_cub *cub, t_ray *ray)
@@ -120,7 +120,7 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
         next_step_y += step_y;
     }
     // if(ray->fac_lef)
-    //     next_step_x += 1;
+    //     next_step_x += 2;
 }
 
 void    ft_draw_wall(t_cub * cub, t_ray *ray)
