@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/23 19:18:07 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 12:34:08 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,27 +124,29 @@ int press_esc(t_cub *cub)
 
 int main(int ac, char **av)
 {
-    t_cub *cub;
-    cub = malloc(sizeof(t_cub));
-    cub->key = malloc(sizeof(t_key));
-    if (!cub)
+    t_cub cub;
+
+    if (ac != 2)
+    {
+        return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
+    }
+	if (!parsing(av[1], &cub))
         return (1);
-    if (ac != 2) 
-		return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
-	if (!parsing(av[1], cub))
-		return (1);
-    cub->width = 1200;
-    cub->height = 600;
-    serche_snwe(cub);
-    ft_set_dir(cub);
-    ft_init_key(cub);
-    cub->mlx = mlx_init();
-    cub->win = mlx_new_window(cub->mlx, cub->width, cub->height, "cub_3D");
-    mlx_loop_hook(cub->mlx, clear_win, cub);
-    mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
-    mlx_hook(cub->win, 2, 1L<<0, key_pr, cub);
-    mlx_hook(cub->win, 3, 1L<<1, key_re, cub);
-    mlx_loop_hook(cub->mlx, main_draw, cub);
-    mlx_loop(cub->mlx);
-    free_cub(cub);
+    cub.key = malloc(sizeof(t_key));
+    if (!cub.key)
+        return (1);
+    cub.width = 1200;
+    cub.height = 600;
+    serche_snwe(&cub);
+    ft_set_dir(&cub);
+    ft_init_key(&cub);
+    cub.mlx = mlx_init();
+    cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
+    mlx_loop_hook(cub.mlx, clear_win, &cub);
+    mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
+    mlx_hook(cub.win, 2, 1L<<0, key_pr, &cub);
+    mlx_hook(cub.win, 3, 1L<<1, key_re, &cub);
+    mlx_loop_hook(cub.mlx, main_draw, &cub);
+    mlx_loop(cub.mlx);
+    free_cub(&cub);
 }
