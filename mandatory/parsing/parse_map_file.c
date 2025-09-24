@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:25:21 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/18 15:03:10 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/24 12:34:56 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,7 +178,7 @@ int	parse_cfg(t_cub *cub, int fd)
 		else if (get_cfg_type(tmp))
 			ft_error(cub, line, "Too many configuration lines\n", fd);
 		else if (!is_map_line(tmp))
-        	ft_error(cub, line, "Invalid config line\n", fd);
+        	ft_error(cub, line, "Invalid config line Or Invalid char\n", fd);
 		else
 			free(line);
 	}
