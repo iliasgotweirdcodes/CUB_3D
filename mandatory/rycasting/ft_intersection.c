@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 11:17:47 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 15:51:25 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 14:15:52 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,15 +72,15 @@ void ft_insec_h(t_cub *cub, t_ray *ray)
         if(cub->map && cub->map[map_y][map_x] == '1')
         {
             ray->wall_H_x = next_step_x;
-            ray->wall_H_y = next_step_y;
+            if(ray->fac_up)
+                ray->wall_H_y = next_step_y + 1;
+            else
+                ray->wall_H_y = next_step_y;
             break ;
-            // return ;
         }
         next_step_x += step_x;
         next_step_y += step_y;
     }
-    // if(ray->fac_up)
-    //     next_step_y += 2;
 }
 
 void    ft_insec_v(t_cub *cub, t_ray *ray)
@@ -111,16 +111,16 @@ void    ft_insec_v(t_cub *cub, t_ray *ray)
         int map_y = (int)(next_step_y / TILE_SIZE);
         if(cub->map && cub->map[map_y][map_x] == '1')
         {
-            ray->wall_V_x = next_step_x;
+            if(ray->fac_lef)
+                ray->wall_V_x = next_step_x + 1;
+            else
+                ray->wall_V_x = next_step_x;
             ray->wall_V_y = next_step_y;
             break ;
-            // return ;
         }
         next_step_x += step_x;
         next_step_y += step_y;
     }
-    // if(ray->fac_lef)
-    //     next_step_x += 2;
 }
 
 void    ft_draw_wall(t_cub * cub, t_ray *ray)

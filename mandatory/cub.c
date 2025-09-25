@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 12:58:34 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 14:02:05 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,12 +96,12 @@ int main_draw(t_cub *cub)
         }
         while (start < end_w)
         {
-            my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
+            // my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
             // if (ray->hit_vertical)
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
             // else   
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FF00FF);
-            // draw_textured_wall_stripe(cub, img, ray, start);
+            draw_textured_wall_stripe(cub, img, ray, start);
             start++;
         }
         i = start;
