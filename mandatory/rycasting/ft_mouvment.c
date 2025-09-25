@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 17:02:01 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 17:32:56 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,12 +148,8 @@ int presse_key(t_cub *cub)
 		}
 	}
 	if (cub->key->left)
-	{
 		cub->dir -= ft_to_rad(1);
-	}
 	if (cub->key->right)
-	{
 		cub->dir += ft_to_rad(1);
-	}
 	return (0);
 }
