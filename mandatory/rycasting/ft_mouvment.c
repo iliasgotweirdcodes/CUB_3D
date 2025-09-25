@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 13:28:49 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 17:02:01 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,17 +85,19 @@ int presse_key(t_cub *cub)
 	double next_py;
 	double new_dir;
 	double speed = 2;
-	// int s_edg = 3;
+	double s_edg = 4;
 	new_dir = fix_ang(cub->dir);
 	if (cub->key->s)
 	{
 		next_px = cub->p_x - cos(new_dir) * speed;
 		next_py = cub->p_y - sin(new_dir) * speed;
-		if (cub->map[(int)(cub->p_y / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1'
+		&& cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 		}
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(cub->p_x / TILE_SIZE)] != '1')
+		if (cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)(cub->p_x / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg)/ TILE_SIZE)] != '1')
 		{
 			cub->p_y = next_py;
 		}
@@ -104,11 +106,13 @@ int presse_key(t_cub *cub)
 	{
 		next_px = cub->p_x + cos(new_dir) * speed;
 		next_py = cub->p_y + sin(new_dir) * speed;
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(cub->p_x / TILE_SIZE)] != '1')
+		if (cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)((cub->p_x + s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_y = next_py;
 		}
-		if (cub->map[(int)(cub->p_y / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 		}
@@ -117,11 +121,13 @@ int presse_key(t_cub *cub)
 	{
 		next_px = cub->p_x + sin(new_dir) * speed;
 		next_py = cub->p_y - cos(new_dir) * speed;
-		if (cub->map[(int)(cub->p_y / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 		}
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(cub->p_x / TILE_SIZE)] != '1')
+		if (cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)((cub->p_x + s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_y = next_py;
 		}
@@ -130,22 +136,24 @@ int presse_key(t_cub *cub)
 	{
 		next_px = cub->p_x - sin(new_dir) * speed;
 		next_py = cub->p_y + cos(new_dir) * speed;
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(cub->p_x / TILE_SIZE)] != '1')
+		if (cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)((cub->p_x + s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_y = next_py;
 		}
-		if (cub->map[(int)(cub->p_y / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
 		}
 	}
 	if (cub->key->left)
 	{
-		cub->dir -= ft_to_rad(0.5);
+		cub->dir -= ft_to_rad(1);
 	}
 	if (cub->key->right)
 	{
-		cub->dir += ft_to_rad(0.5);
+		cub->dir += ft_to_rad(1);
 	}
 	return (0);
 }

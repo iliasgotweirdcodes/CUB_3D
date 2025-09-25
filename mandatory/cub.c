@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 14:02:05 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:54:26 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ int main_draw(t_cub *cub)
         return (1);
     ray->index = 0;
     ray->dir = cub->dir - (cub->fov / 2);
+    // if (ray->wall_height >  cub->height)
+    //     ray->wall_height =  cub->height;
     while (ray->index < cub->width)
     {
         ft_init_all(ray);
@@ -79,16 +81,14 @@ int main_draw(t_cub *cub)
         ft_wall_H_dis(cub, ray);
         ft_small_dis(ray);
         ft_draw_wall(cub, ray);
-        if (ray->wall_height >  cub->height)
-            ray->wall_height =  cub->height;
         start = ((cub->height) / 2 ) - (ray->wall_height / 2);
-        // if (start < 0)
-        //     start = 0;
+        if (start < 0)
+            start = 0;
         end_w = ray->wall_height + ((cub->height) / 2 ) - (ray->wall_height / 2);
-        // if (end_w > cub->height)
-        //     end_w = cub->height;
+        if (end_w > cub->height)
+            end_w = cub->height;
         i = 0;
-        while(i < start)
+        while (i < start)
         {
             // mlx_pixel_put(cub->mlx, cub->win, ray->index , i, cub->ceiling_color);
             my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
