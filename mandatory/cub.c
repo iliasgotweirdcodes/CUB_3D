@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 19:13:46 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 12:58:34 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,11 @@ int main_draw(t_cub *cub)
         if (ray->wall_height >  cub->height)
             ray->wall_height =  cub->height;
         start = ((cub->height) / 2 ) - (ray->wall_height / 2);
+        // if (start < 0)
+        //     start = 0;
         end_w = ray->wall_height + ((cub->height) / 2 ) - (ray->wall_height / 2);
+        // if (end_w > cub->height)
+        //     end_w = cub->height;
         i = 0;
         while(i < start)
         {

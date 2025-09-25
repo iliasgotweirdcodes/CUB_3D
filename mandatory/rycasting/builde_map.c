@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 14:14:05 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/25 11:18:49 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ void serche_snwe(t_cub *cub)
 				cub->map[i][j] == 'W' || cub->map[i][j] == 'S')
 			{
 				cub->fov = ft_to_rad(60);
-				// cub->nb_ray = 60;
 				cub->p_x = j * TILE_SIZE + 16;
 				cub->p_y = i * TILE_SIZE + 16;
 				cub->trend = cub->map[i][j];
