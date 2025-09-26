@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/26 10:35:11 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/26 19:21:26 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ int presse_key(t_cub *cub)
 	double next_px;
 	double next_py;
 	double new_dir;
-	double speed = 2;
+	double speed = 3;
 	double s_edg = 4;
 	new_dir = fix_ang(cub->dir);
 	if (cub->key->s)

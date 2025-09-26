@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/26 12:56:57 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/26 19:17:23 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,9 @@ typedef struct s_cub
     void *img;
     void *img1;
     double fov;
-    double prev_mouse_x;
+    int prev_mouse_x;
+    int center_x;
+    int center_y;
     t_key *key;
 } t_cub;
 
@@ -130,7 +132,7 @@ double	fix_ang(double angle);
 int		key_re(int keycode, t_cub *cub);
 int		key_pr(int keycode, t_cub *cub);
 void	ft_init_key(t_cub *cub);
-int     ft_move_mouse(t_cub *cub);
+int     ft_move_mouse(int x, int y, t_cub *cub);
 int     main_draw(t_cub *cub);
 
 ///////parssing///////

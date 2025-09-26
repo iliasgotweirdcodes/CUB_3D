@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/26 13:05:08 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/26 19:46:21 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,6 @@ int main_draw(t_cub *cub)
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
     mlx_destroy_image(cub->mlx, img->my_img);
     presse_key(cub);
-    // ft_move_mouse(cub);
     // free(ray);
     // free(img);
     return (0);
@@ -148,11 +147,12 @@ int main(int ac, char **av)
     ft_init_key(&cub);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D_bonus");
+    mlx_mouse_hide(cub.mlx, cub.win);
     mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
     mlx_hook(cub.win, 2, 1L<<0, key_pr, &cub);
     mlx_hook(cub.win, 3, 1L<<1, key_re, &cub);
-    mlx_hook(cub.win, 6, 0, ft_move_mouse, &cub);
+    mlx_hook(cub.win, 6, 1L<<6, ft_move_mouse, &cub);
     mlx_loop_hook(cub.mlx, main_draw, &cub);
     mlx_loop(cub.mlx);
     free_cub(&cub);
