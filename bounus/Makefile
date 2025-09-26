@@ -1,44 +1,52 @@
-
-NAME = cub3D_bonus
+BNAME = cub3D_bonus
 
 CC = cc
+
 CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g3
 
-SRC = 	cub_bonus.c\
+BSRC = 	cub_bonus.c\
  		rycasting/builde_map_bonus.c\
 		rycasting/ft_set_bonus.c\
 		rycasting/ft_mouvment_bonus.c\
 		rycasting/ft_intersection_bonus.c\
 		rycasting/ft_help_bonus.c\
-		gnl/get_next_line.c gnl/get_next_line_utils.c \
-    	parsing/parsing.c parsing/check_file_ext.c parsing/parse_map_file.c \
-    	parsing/parsing_utils.c parsing/parse_map_file1.c parsing/parse_map_file2.c \
-    	parsing/parse_map_file3.c parsing/clean.c parsing/ft_split.c\
+		rycasting/ft_rot_mouse.c\
+		gnl/get_next_line_bonus.c\
+		gnl/get_next_line_utils_bonus.c\
+    	parsing/parsing_bonus.c\
+		parsing/check_file_ext_bonus.c\
+		parsing/parse_map_file_bonus.c\
+    	parsing/parsing_utils_bonus.c\
+		parsing/parse_map_file1_bonus.c\
+		parsing/parse_map_file2_bonus.c\
+    	parsing/parse_map_file3_bonus.c\
+		parsing/clean_bonus.c\
+		parsing/ft_split_bonus.c\
 
-OSRC = $(SRC:.c=.o)
+BOSRC = $(BSRC:.c=.o)
 
-HEADER = cub3d.h
+BHEADER = cub3d_bonus.h
 
 MLX_DIR = ./minilibx-linux
 MLX = $(MLX_DIR)/libmlx.a
 MLXFLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
-all : $(NAME)
+all : $(BNAME)
 
-%.o : %.c $(HEADER)
+%.o: %.c $(BHEADER)
 	@$(CC) -c $< $(CFLAGS) -o $@
 	@echo "Compiling" $< "to" $@
 
-$(NAME) : $(OSRC)
-	@$(CC) $(CFLAGS) $(OSRC) $(MLX) $(MLXFLAGS) -o $(NAME)
+$(BNAME) : $(BOSRC)
+	@$(CC) $(CFLAGS) $(BOSRC) $(MLX) $(MLXFLAGS) -o $(BNAME)
 
 clean:
-	@rm -f $(OSRC)
+	@rm -f $(BOSRC)
 
 fclean: clean
-	@rm -f $(NAME)
+	@rm -f $(BNAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: clean
 

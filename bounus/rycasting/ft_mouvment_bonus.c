@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 15:30:33 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/26 10:35:11 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,74 +85,71 @@ int presse_key(t_cub *cub)
 	double next_py;
 	double new_dir;
 	double speed = 2;
+	double s_edg = 4;
 	new_dir = fix_ang(cub->dir);
 	if (cub->key->s)
 	{
 		next_px = cub->p_x - cos(new_dir) * speed;
 		next_py = cub->p_y - sin(new_dir) * speed;
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1'
+		&& cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
+		}
+		if (cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)(cub->p_x / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg)/ TILE_SIZE)] != '1')
+		{
 			cub->p_y = next_py;
 		}
-	// 	else
-	// 	{
-	// 		printf("[%f]\n", cub->dir);
-	// 		printf("S\n");
-	// 	}
 	}
 	if (cub->key->w)
 	{
 		next_px = cub->p_x + cos(new_dir) * speed;
 		next_py = cub->p_y + sin(new_dir) * speed;
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)((cub->p_x + s_edg) / TILE_SIZE)] != '1')
 		{
-			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
-		// else
-		// {
-		// 	printf("[%f]\n", cub->dir);
-		// 	printf("W\n");
-		// }
+		if (cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1')
+		{
+			cub->p_x = next_px;
+		}
 	}
 	if (cub->key->a)
 	{
 		next_px = cub->p_x + sin(new_dir) * speed;
 		next_py = cub->p_y - cos(new_dir) * speed;
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1')
 		{
 			cub->p_x = next_px;
+		}
+		if (cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)((cub->p_x + s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg) / TILE_SIZE)] != '1')
+		{
 			cub->p_y = next_py;
 		}
-		// else
-		// {
-		// 	printf("[%f]\n", cub->dir);
-		// 	printf("A\n");
-		// }
 	}
 	if (cub->key->d)
 	{
 		next_px = cub->p_x - sin(new_dir) * speed;
 		next_py = cub->p_y + cos(new_dir) * speed;
-		if (cub->map[(int)(next_py / TILE_SIZE)][(int)(next_px / TILE_SIZE)] != '1')
+		if (cub->map[(int)((next_py - s_edg) / TILE_SIZE)][(int)((cub->p_x - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((next_py + s_edg) / TILE_SIZE)][(int)((cub->p_x + s_edg) / TILE_SIZE)] != '1')
 		{
-			cub->p_x = next_px;
 			cub->p_y = next_py;
 		}
-		// else
-		// {
-		// 	printf("[%f]\n", cub->dir);
-		// 	printf("D\n");
-		// }
+		if (cub->map[(int)((cub->p_y - s_edg) / TILE_SIZE)][(int)((next_px - s_edg) / TILE_SIZE)] != '1' 
+		&& cub->map[(int)((cub->p_y + s_edg) / TILE_SIZE)][(int)((next_px + s_edg) / TILE_SIZE)] != '1')
+		{
+			cub->p_x = next_px;
+		}
 	}
 	if (cub->key->left)
-	{
-		cub->dir -= ft_to_rad(0.5);
-	}
+		cub->dir -= ft_to_rad(1);
 	if (cub->key->right)
-	{
-		cub->dir += ft_to_rad(0.5);
-	}
+		cub->dir += ft_to_rad(1);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 15:29:33 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/26 12:56:57 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,10 @@
 #include <unistd.h>
 #include <math.h>
 #include "minilibx-linux/mlx.h"
-// # include <mlx.h>
-#include "gnl/get_next_line.h"
+#include "gnl/get_next_line_bonus.h"
 #include <fcntl.h>
 #include <stdbool.h>
 #include <limits.h>
-// linux
 
 #define KEY_EXIT 17
 #define KEY_LEF 65361
@@ -40,18 +38,6 @@
 # define TILE_SIZE 64
 // # define MINI_TILE 0.8
 
-// macos
-
-// # define KEY_EXIT 17
-// # define ESC     53
-// # define KEY_LEF    123
-// # define KEY_RIG   124
-// # define KEY_W 13
-// # define KEY_A 0
-// # define KEY_S 1
-// # define KEY_D 2
-
-//
 typedef struct s_ray
 {
     double wall_H_y;
@@ -123,10 +109,8 @@ typedef struct s_cub
     void *img;
     void *img1;
     double fov;
-    // int nb_ray;
-    // double ray_angle_step;
+    double prev_mouse_x;
     t_key *key;
-    // struct s_key *key;
 } t_cub;
 
 void	applly_map(t_cub *cub, int x, int y);
@@ -146,6 +130,8 @@ double	fix_ang(double angle);
 int		key_re(int keycode, t_cub *cub);
 int		key_pr(int keycode, t_cub *cub);
 void	ft_init_key(t_cub *cub);
+int     ft_move_mouse(t_cub *cub);
+int     main_draw(t_cub *cub);
 
 ///////parssing///////
 
