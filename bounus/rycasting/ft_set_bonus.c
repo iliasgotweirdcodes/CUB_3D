@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 15:30:37 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/27 18:09:03 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,23 @@
 
 void	ft_set_dir(t_cub *cub)
 {
-	if(cub->trend == 'N')
+	if (cub->trend == 'N')
 		cub->dir = ft_to_rad(270);
-	else if(cub->trend == 'S')
+	else if (cub->trend == 'S')
 		cub->dir = ft_to_rad(90);
-	else if(cub->trend == 'W')
+	else if (cub->trend == 'W')
 		cub->dir = ft_to_rad(180);
 	else if (cub->trend == 'E')
 		cub->dir = ft_to_rad(0);
 }
 
-void ft_set_line(t_cub *cub, double x_1, double y_1, int color)
+void	ft_set_line(t_cub *cub, double x_1, double y_1, int color)
 {
-	double p_x;
-	double p_y;
-	double x_inc;
-	double y_inc;
-	double steps;
+	double	p_x;
+	double	p_y;
+	double	x_inc;
+	double	y_inc;
+	double	steps;
 
 	p_x = cub->p_x;
 	p_y = cub->p_y;

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 10:14:54 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/27 12:45:52 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@
 #define KEY_S 115
 #define KEY_D 100
 # define TILE_SIZE 64
-// # define MINI_TILE 0.8
 
 // macos
 
@@ -133,7 +132,7 @@ typedef struct s_cub
     // struct s_key *key;
 } t_cub;
 
-void	applly_map(t_cub *cub, int x, int y);
+// void	applly_map(t_cub *cub, int x, int y);
 void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
 void	ft_set_dir(t_cub *cub);

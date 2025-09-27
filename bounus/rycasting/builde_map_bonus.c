@@ -6,19 +6,22 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/24 15:30:20 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/27 17:11:18 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
-double ft_to_rad(double dgr)
+
+double	ft_to_rad(double dgr)
 {
 	return (dgr * (M_PI / 180));
 }
-void serche_snwe(t_cub *cub)
+
+void	serche_snwe(t_cub *cub)
 {
-	int j;
-	int i;
+	int	j;
+	int	i;
+
 	i = 0;
 	while (cub->map && cub->map[i])
 	{
@@ -28,8 +31,7 @@ void serche_snwe(t_cub *cub)
 			if (cub->map[i][j] == 'N' || cub->map[i][j] == 'E' ||
 				cub->map[i][j] == 'W' || cub->map[i][j] == 'S')
 			{
-				cub->fov = ft_to_rad(60);
-				// cub->nb_ray = 60;
+				cub->fov = ft_to_rad(50);
 				cub->p_x = j * TILE_SIZE + 16;
 				cub->p_y = i * TILE_SIZE + 16;
 				cub->trend = cub->map[i][j];
@@ -40,61 +42,3 @@ void serche_snwe(t_cub *cub)
 		i++;
 	}
 }
-
-
-
-void filexpm_to_image(t_cub *cub)
-{
-	int x = TILE_SIZE;
-	int y = TILE_SIZE;
-	cub->img = mlx_xpm_file_to_image(cub->mlx, "white.xpm", &x, &y);
-	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "black.xpm", &x, &y);
-}
-
-
-void applly_map(t_cub *cub, int x, int y)
-{
-	int i = 0;
-	int j;
-	filexpm_to_image(cub);
-	while (cub->map[i])
-	{
-		j = 0;
-		while (cub->map[i][j])
-		{
-			if (cub->map[i][j] == '1')
-			{
-				mlx_put_image_to_window(cub->mlx, cub->win, cub->img, j * TILE_SIZE, i * TILE_SIZE);
-			}
-			else if (cub->map[i][j] == '0')
-			{
-				mlx_put_image_to_window(cub->mlx, cub->win, cub->img1, j * TILE_SIZE, i * TILE_SIZE);
-			}
-			else
-			{
-				mlx_pixel_put(cub->mlx, cub->win, x - 1, y - 1, 0x0000FF00);
-				mlx_pixel_put(cub->mlx, cub->win, x, y - 1, 0x0000FF00);
-				mlx_pixel_put(cub->mlx, cub->win, x + 1, y - 1, 0x0000FF00);
-				//
-				mlx_pixel_put(cub->mlx, cub->win, x - 1, y, 0x0000FF00);
-				mlx_pixel_put(cub->mlx, cub->win, x, y, 0x0000FF00);
-				mlx_pixel_put(cub->mlx, cub->win, x + 1, y, 0x0000FF00);
-				//
-				mlx_pixel_put(cub->mlx, cub->win, x - 1, y + 1, 0x0000FF00);
-				mlx_pixel_put(cub->mlx, cub->win, x, y + 1, 0x0000FF00);
-				mlx_pixel_put(cub->mlx, cub->win, x + 1, y + 1, 0x0000FF00);
-			}
-			// for(int x = 0; x <= TILE_SIZE; x++) {
-			// 	for(int y = 0; y <= TILE_SIZE; y++){
-			// 		if (y % TILE_SIZE == 0 || x % TILE_SIZE == 0)
-			// 			mlx_pixel_put(cub->mlx, cub->win, x + j * TILE_SIZE, y + i * TILE_SIZE, 0x00FF0000);
-			// 	}
-			// }
-			j++;
-		}
-		i++;
-	}
-    // ft_set_line(cub, cub->p_x + cos(cub->dir) * 14, cub->p_y + sin(cub->dir) * 14, 0x0000FF00);
-}
-
-

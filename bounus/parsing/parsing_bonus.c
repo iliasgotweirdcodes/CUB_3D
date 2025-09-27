@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:25:23 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/26 10:29:48 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/27 10:49:21 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ int	init_cub(t_cub *cub)
 
 void	print_map(t_cub *cub)
 {
-	printf("NO: %s\nSO: %s\nWE: %s\nEA: %s\n", cub->no_texture, cub->so_texture, cub->we_texture, cub->ea_texture);
-	printf("Floor color: %06X\nCeiling color: %06X\n", cub->floor_color, cub->ceiling_color);
-	printf("height: %d, width: %d\n", cub->map_height, cub->map_width);
+	// printf("NO: %s\nSO: %s\nWE: %s\nEA: %s\n", cub->no_texture, cub->so_texture, cub->we_texture, cub->ea_texture);
+	// printf("Floor color: %06X\nCeiling color: %06X\n", cub->floor_color, cub->ceiling_color);
+	// printf("height: %d, width: %d\n", cub->map_height, cub->map_width);
 	int	i = 0;
 	while (cub->map && cub->map[i])
 	{

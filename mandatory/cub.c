@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 16:54:26 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/27 12:45:56 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ void    my_mlx_pixel_put(t_img *img , int x, int y, int color)
         *(unsigned int*)dst = color;
     }
 }
+
+
 
 int main_draw(t_cub *cub)
 {
