@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 12:45:56 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 14:39:01 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 
 #include "cub3d.h"
@@ -103,7 +104,7 @@ int main_draw(t_cub *cub)
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
             // else   
             //     my_mlx_pixel_put(img, ray->index, start, 0x00FF00FF);
-            draw_textured_wall_stripe(cub, img, ray, start);
+            draw_textured_wall(cub, img, ray, start);
             start++;
         }
         i = start;
@@ -151,7 +152,7 @@ int main(int ac, char **av)
     ft_init_key(&cub);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
-     load_all_textures(&cub);
+    load_all_textures(&cub);
     mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
     mlx_hook(cub.win, 2, 1L<<0, key_pr, &cub);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_textures.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 14:57:04 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/25 14:04:29 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/28 15:59:08 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ void	load_all_textures(t_cub *cub)
 	load_texture(&cub->tex_ea, cub->mlx, cub->ea_texture, cub);
 }
 
-// Helper function: choose texture and tex_x coordinate
-t_img	*choose_wall_texture_and_tex_x(t_cub *cub, t_ray *ray, int *tex_x)
+t_img	*choose_wall_texture(t_cub *cub, t_ray *ray, int *tex_x)
 {
 	t_img	*wall_tex;
 	double	wall_hit;
@@ -42,37 +41,40 @@ t_img	*choose_wall_texture_and_tex_x(t_cub *cub, t_ray *ray, int *tex_x)
 	{
 		if (ray->fac_lef)
 			wall_tex = &cub->tex_we;
-		if (ray->fac_right)
+		else if (ray->fac_right)
 			wall_tex = &cub->tex_ea;
-		wall_hit = ray->wall_V_y;
+		wall_hit = (ray->wall_V_y / TILE_SIZE) - floor(ray->wall_V_y / TILE_SIZE);
 	}
 	else
 	{
 		if (ray->fac_up)
 			wall_tex = &cub->tex_no;
-		if (ray->fac_down)
+		else if (ray->fac_down)
 			wall_tex = &cub->tex_so;
-		wall_hit = ray->wall_H_x;
+		wall_hit = (ray->wall_H_x / TILE_SIZE) - floor(ray->wall_H_x / TILE_SIZE);
 	}
-	wall_hit = wall_hit - floor(wall_hit);
 	*tex_x = (int)(wall_hit * wall_tex->width);
-	if ((ray->hit_vertical && ray->fac_right) || (!ray->hit_vertical && ray->fac_up))
+	if (ray->hit_vertical && ray->fac_right)
+		*tex_x = wall_tex->width - *tex_x - 1;
+	if (!ray->hit_vertical && ray->fac_up)
 		*tex_x = wall_tex->width - *tex_x - 1;
 	return (wall_tex);
 }
 
-void	draw_textured_wall_stripe(t_cub *cub, t_img *img, t_ray *ray, int y)
+void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int y)
 {
 	int		tex_x;
 	int		tex_y;
-	int		d;
 	t_img	*wall_tex;
 	char	*pixel;
 	int		color;
+	int		wall_start;
+	int		wall_pixel_pos;
 
-	wall_tex = choose_wall_texture_and_tex_x(cub, ray, &tex_x);
-	d = y * 256 - cub->height * 128 + ray->wall_height * 128;
-	tex_y = ((d * wall_tex->height) / ray->wall_height) / 256;
+	wall_tex = choose_wall_texture(cub, ray, &tex_x);
+	wall_start = (cub->height / 2) - (ray->wall_height / 2);
+	wall_pixel_pos = y - wall_start;
+	tex_y = (wall_pixel_pos * wall_tex->height) / ray->wall_height;
 	if (tex_y < 0)
 		tex_y = 0;
 	if (tex_y >= wall_tex->height)

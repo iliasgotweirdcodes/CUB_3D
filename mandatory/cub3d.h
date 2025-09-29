@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 12:45:52 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 14:39:06 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 
 
@@ -179,6 +180,6 @@ void	print_map(t_cub *cub);
 int	    check_for_gaps(char *line);
 int		parsing(char *file, t_cub *cub);
 void	load_all_textures(t_cub *cub);
-void	draw_textured_wall_stripe(t_cub *cub, t_img *img, t_ray *ray, int start);
+void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int start);
 
 #endif
