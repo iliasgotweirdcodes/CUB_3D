@@ -2,7 +2,7 @@ BNAME = cub3D_bonus
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror -fsanitize=leak -g3
+CFLAGS = -Wall -Wextra -Werror #-fsanitize=leak -g3
 
 BSRC = 	cub_bonus.c\
  		rycasting/builde_map_bonus.c\
@@ -22,7 +22,7 @@ BSRC = 	cub_bonus.c\
 		parsing/parse_map_file2_bonus.c\
     	parsing/parse_map_file3_bonus.c\
 		parsing/clean_bonus.c\
-		parsing/ft_split_bonus.c\
+		parsing/ft_split_bonus.c parsing/load_textures_bonus.c\
 
 BOSRC = $(BSRC:.c=.o)
 

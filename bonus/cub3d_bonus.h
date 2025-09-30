@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 18:27:09 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 15:16:12 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 # define KEY_S 115
 # define KEY_D 100
 # define TILE_SIZE 64
-# define MINI_TILE 15
+# define MINI_TILE 5
 
 typedef struct s_ray
 {
@@ -110,15 +110,21 @@ typedef struct s_cub
 	double	fov;
 	int		mouse_x;
 	int		mouse_y;
-	double	start_x;
-	double	start_y;
-	double	end_x;
-	double	end_y;
+	int	start_x;
+	int	start_y;
+	int	end_x;
+	int	end_y;
+	int radius;
 	t_key	*key;
+	t_img tex_no;
+    t_img tex_so;
+    t_img tex_we;
+    t_img tex_ea;
 	t_img	*imgs;
 }	t_cub;
 
-void	applly_map(t_cub *cub, int x, int y);
+// void	applly_map(t_cub *cub, int x, int y);
+int		applly_map(t_cub *cub, int x, int y);
 void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
 void	ft_set_dir(t_cub *cub);
@@ -163,8 +169,9 @@ int		is_map_line(char *line);
 int		map_height(char *file);
 int		map_width(char *file);
 void	ft_error(t_cub *cub, char *line, char *msg, int fd);
-void	print_map(t_cub *cub);
+void	load_all_textures(t_cub *cub);
 int		check_for_gaps(char *line);
 int		parsing(char *file, t_cub *cub);
+void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int y);
 
 #endif

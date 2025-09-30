@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 18:07:55 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 13:06:19 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	presse_key(t_cub *cub)
 	double	speed;
 	double	s_edg;
 
-	speed = 3;
+	speed = 5;
 	s_edg = 4;
 	new_dir = fix_ang(cub->dir);
 	if (cub->key->s)
@@ -133,8 +133,8 @@ int	presse_key(t_cub *cub)
 		}
 	}
 	if (cub->key->left)
-		cub->dir -= ft_to_rad(1.5);
+		cub->dir -= ft_to_rad(2);
 	if (cub->key->right)
-		cub->dir += ft_to_rad(1.5);
+		cub->dir += ft_to_rad(2);
 	return (0);
 }

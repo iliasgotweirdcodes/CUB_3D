@@ -1,25 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_file_ext_bonus.c                             :+:      :+:    :+:   */
+/*   ft_rot_mouse_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 16:35:43 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/26 10:30:31 by youmoumn         ###   ########.fr       */
+/*   Created: 2025/09/26 11:55:40 by youmoumn          #+#    #+#             */
+/*   Updated: 2025/09/30 09:57:48 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
 
-int	check_file_extension(char *filename)
+int	ft_move_mouse(int x, int y, t_cub *cub)
 {
-	int	len;
-
-	len = ft_strlen(filename);
-	if (len < 4)
-		return (ft_putstr_fd("Error\nfilename too short!\n", 2), 0);
-	if (ft_strncmp(&filename[len - 4], ".cub", 4) != 0)
-		return (ft_putstr_fd("Error\nMap file must have .cub extension\n", 2), 0);
-	return (1);
+	if (x >= 0 && x < cub->width && y >= 0 && y < cub->height)
+	{
+		if (x > cub->mouse_x)
+			cub->dir += ft_to_rad(1);
+		else if (x < cub->mouse_x)
+			cub->dir -= ft_to_rad(1);
+		cub->mouse_x = x;
+		cub->mouse_y = y;
+	}
+	return (0);
 }

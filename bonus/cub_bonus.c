@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 18:16:03 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 15:15:14 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,7 @@ int main_draw(t_cub *cub)
         }
         while (start < end_w)
         {
-            my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
-            // draw_textured_wall_stripe(cub, img, ray, start);
+            draw_textured_wall(cub, img, ray, start);
             start++;
         }
         i = start;
@@ -107,9 +106,8 @@ int main_draw(t_cub *cub)
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
     mlx_destroy_image(cub->mlx, img->my_img);
     presse_key(cub);
-    // applly_map(cub, cub->p_x, cub->p_y);
-    free(ray);
-    free(img);
+    // free(ray);
+    // free(img);
     return (0);
 }
 
@@ -119,7 +117,7 @@ int main(int ac, char **av)
 
     if (ac != 2)
     {
-        return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
+        return (ft_putstr_fd("Usage: ./cub3D_bonus <mapfile.cub>\n", 2), 1);
     }
 	if (!parsing(av[1], &cub))
         return (1);
@@ -133,6 +131,7 @@ int main(int ac, char **av)
     ft_init_key(&cub);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D_bonus");
+    load_all_textures(&cub);
     // mlx_mouse_hide(cub.mlx, cub.win);
     mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);

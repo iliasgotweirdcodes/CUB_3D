@@ -6,31 +6,11 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:42:51 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/25 17:32:56 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 13:04:44 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
-
-
-// void ft_printre_key(t_key *key)
-// {
-// 	printf("ARE=> [%d]\n", key->a);
-//     printf("DRE=> [%d]\n", key->d);
-//     printf("SRE=> [%d]\n", key->s);
-//     printf("WRE=> [%d]\n", key->w);
-//     printf("LRE=> [%d]\n", key->left);
-//     printf("RRE=> [%d]\n", key->right);
-// }
-// void ft_printpr_key(t_key *key)
-// {
-// 	printf("APR=> [%d]\n", key->a);
-//     printf("DPR=> [%d]\n", key->d);
-//     printf("SPR=> [%d]\n", key->s);
-//     printf("WPR=> [%d]\n", key->w);
-//     printf("LPR=> [%d]\n", key->left);
-//     printf("RPR=> [%d]\n", key->right);
-// }
 
 void ft_init_key(t_cub *cub)
 {
@@ -84,7 +64,7 @@ int presse_key(t_cub *cub)
 	double next_px;
 	double next_py;
 	double new_dir;
-	double speed = 2;
+	double speed = 5;
 	double s_edg = 4;
 	new_dir = fix_ang(cub->dir);
 	if (cub->key->s)
@@ -148,8 +128,8 @@ int presse_key(t_cub *cub)
 		}
 	}
 	if (cub->key->left)
-		cub->dir -= ft_to_rad(1);
+		cub->dir -= ft_to_rad(2);
 	if (cub->key->right)
-		cub->dir += ft_to_rad(1);
+		cub->dir += ft_to_rad(2);
 	return (0);
 }
