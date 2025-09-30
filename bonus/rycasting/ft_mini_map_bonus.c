@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 10:21:25 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/30 12:59:14 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 15:39:12 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,10 @@ void	filexpm_to_image(t_cub *cub)
 
 	x = MINI_TILE;
 	y = MINI_TILE;
-	cub->img = mlx_xpm_file_to_image(cub->mlx, "./texter/black.xpm", &x, &y);
+	cub->img = mlx_xpm_file_to_image(cub->mlx, "./textures/black.xpm", &x, &y);
 	if (!cub->img)
 		printf("ERROR\n");
-	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "./texter/white.xpm", &x, &y);
+	cub->img1 = mlx_xpm_file_to_image(cub->mlx, "./textures/white.xpm", &x, &y);
 	if (!cub->img1)
 		printf("ERROR1\n");
 }

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/30 15:15:14 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/09/30 15:38:15 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,27 +84,28 @@ int main_draw(t_cub *cub)
         if (end_w > cub->height)
         end_w = cub->height;
         i = 0;
-        while (i < start)
-        {
-            my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
-            i++;
-        }
-        while (start < end_w)
-        {
-            draw_textured_wall(cub, img, ray, start);
-            start++;
-        }
-        i = start;
-        while(i < cub->height)
-        {
-            my_mlx_pixel_put(img, ray->index, i, cub->floor_color);
-            i++;
-        }
-        ray->dir += (cub->fov / cub->width);
+        // while (i < start)
+        // {
+        //     my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
+        //     i++;
+        // }
+        // while (start < end_w)
+        // {
+        //     draw_textured_wall(cub, img, ray, start);
+        //     start++;
+        // }
+        // i = start;
+        // while(i < cub->height)
+        // {
+        //     my_mlx_pixel_put(img, ray->index, i, cub->floor_color);
+        //     i++;
+        // }
+        // ray->dir += (cub->fov / cub->width);
         ray->index++;
     }
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
     mlx_destroy_image(cub->mlx, img->my_img);
+    applly_map(cub, cub->p_x, cub->p_y);
     presse_key(cub);
     // free(ray);
     // free(img);
