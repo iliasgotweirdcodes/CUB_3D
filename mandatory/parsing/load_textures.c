@@ -6,7 +6,7 @@
 /*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 14:57:04 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/30 14:28:44 by ilel-hla         ###   ########.fr       */
+/*   Updated: 2025/09/30 14:36:25 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,3 +83,5 @@ void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int y)
 	color = *(unsigned int *)pixel;
 	my_mlx_pixel_put(img, ray->index, y, color);
 }
+
+
