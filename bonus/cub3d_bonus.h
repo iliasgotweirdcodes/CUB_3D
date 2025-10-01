@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/30 15:16:12 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/01 18:53:36 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,9 +121,10 @@ typedef struct s_cub
     t_img tex_we;
     t_img tex_ea;
 	t_img	*imgs;
+	double mini_m_w;
+    double mini_m_h;
 }	t_cub;
 
-// void	applly_map(t_cub *cub, int x, int y);
 int		applly_map(t_cub *cub, int x, int y);
 void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
@@ -144,6 +145,7 @@ void	ft_init_key(t_cub *cub);
 int		ft_move_mouse(int x, int y, t_cub *cub);
 int		main_draw(t_cub *cub);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
+void	ft_init_minim(t_cub *cub);
 
 ///////parssing///////
 

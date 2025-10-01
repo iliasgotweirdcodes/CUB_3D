@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/30 14:39:06 by ilel-hla         ###   ########.fr       */
+/*   Updated: 2025/10/01 12:23:45 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,14 +123,11 @@ typedef struct s_cub
     void *img;
     void *img1;
     double fov;
-    // int nb_ray;
-    // double ray_angle_step;
     t_key *key;
     t_img tex_no;
     t_img tex_so;
     t_img tex_we;
     t_img tex_ea;
-    // struct s_key *key;
 } t_cub;
 
 // void	applly_map(t_cub *cub, int x, int y);

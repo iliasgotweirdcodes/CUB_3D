@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/30 15:38:15 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/01 18:54:38 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ int main_draw(t_cub *cub)
         ray->index++;
     }
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
-    mlx_destroy_image(cub->mlx, img->my_img);
+    // mlx_destroy_image(cub->mlx, img->my_img);
     applly_map(cub, cub->p_x, cub->p_y);
     presse_key(cub);
     // free(ray);
@@ -130,9 +130,12 @@ int main(int ac, char **av)
     serche_snwe(&cub);
     ft_set_dir(&cub);
     ft_init_key(&cub);
+    // ft_init_minim(&cub);
     cub.mlx = mlx_init();
     cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D_bonus");
     load_all_textures(&cub);
+    // cub.mini_m_h = cub.height / 5;
+    // cub.mini_m_w = cub.width / 5;
     // mlx_mouse_hide(cub.mlx, cub.win);
     mlx_loop_hook(cub.mlx, clear_win, &cub);
     mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
