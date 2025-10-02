@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/01 18:53:36 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/02 17:43:05 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 # define KEY_S 115
 # define KEY_D 100
 # define TILE_SIZE 64
-# define MINI_TILE 5
+# define MINI_TILE 0.8
 
 typedef struct s_ray
 {
@@ -110,11 +110,10 @@ typedef struct s_cub
 	double	fov;
 	int		mouse_x;
 	int		mouse_y;
-	int	start_x;
-	int	start_y;
-	int	end_x;
-	int	end_y;
-	int radius;
+	double	start_x;
+	double	start_y;
+	double	end_x;
+	double	end_y;
 	t_key	*key;
 	t_img tex_no;
     t_img tex_so;
@@ -125,12 +124,11 @@ typedef struct s_cub
     double mini_m_h;
 }	t_cub;
 
-int		applly_map(t_cub *cub, int x, int y);
+int		applly_map(t_cub *cub, t_img **img);
 void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
 void	ft_set_dir(t_cub *cub);
 double	ft_to_rad(double dgr);
-void	ft_set_line(t_cub *cub, double x_1, double y_1, int color);
 void	ft_wall_h_dis(t_cub *cub, t_ray *ray);
 void	ft_wall_v_dis(t_cub *cub, t_ray *ray);
 void	ft_insec_h(t_cub *cub, t_ray *ray);

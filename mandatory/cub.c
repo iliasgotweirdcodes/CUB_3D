@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/01 12:23:40 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/02 18:03:49 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,12 @@ int clear_win(t_cub *cub)
 
 void ft_init_all(t_ray *ray)
 {
-    // ray->wall_Hhitx_in = 0;
-    // ray->wall_Hhity_in = 0;
-    ray->wall_H_x = INT_MAX;
-    ray->wall_H_y = INT_MAX;
-    ray->wall_V_x = INT_MAX;
-    ray->wall_V_y = INT_MAX;
-    ray->H_distance = INT_MAX;
-    ray->V_distance = INT_MAX;
+    ray->wall_h_x = INT_MAX;
+    ray->wall_h_y = INT_MAX;
+    ray->wall_v_x = INT_MAX;
+    ray->wall_v_y = INT_MAX;
+    ray->h_distance = INT_MAX;
+    ray->v_distance = INT_MAX;
     ray->hit_vertical = false;
 }
 void    my_mlx_pixel_put(t_img *img , int x, int y, int color)
@@ -72,16 +70,14 @@ int main_draw(t_cub *cub)
         return (1);
     ray->index = 0;
     ray->dir = cub->dir - (cub->fov / 2);
-    // if (ray->wall_height >  cub->height)
-    //     ray->wall_height =  cub->height;
     while (ray->index < cub->width)
     {
         ft_init_all(ray);
         ft_init_facing(ray);
         ft_insec_v(cub, ray);
         ft_insec_h(cub, ray);
-        ft_wall_V_dis(cub, ray);
-        ft_wall_H_dis(cub, ray);
+        ft_wall_v_dis(cub, ray);
+        ft_wall_h_dis(cub, ray);
         ft_small_dis(ray);
         ft_draw_wall(cub, ray);
         start = ((cub->height) / 2 ) - (ray->wall_height / 2);
@@ -93,24 +89,17 @@ int main_draw(t_cub *cub)
         i = 0;
         while (i < start)
         {
-            // mlx_pixel_put(cub->mlx, cub->win, ray->index , i, cub->ceiling_color);
             my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
             i++;
         }
         while (start < end_w)
         {
-            // my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
-            // if (ray->hit_vertical)
-            //     my_mlx_pixel_put(img, ray->index, start, 0x00FFFFFF);
-            // else   
-            //     my_mlx_pixel_put(img, ray->index, start, 0x00FF00FF);
             draw_textured_wall(cub, img, ray, start);
             start++;
         }
         i = start;
         while(i < cub->height)
         {
-            // mlx_pixel_put(cub->mlx, cub->win, ray->index , i, cub->floor_color);
             my_mlx_pixel_put(img, ray->index, i, cub->floor_color);
             i++;
         }
@@ -120,8 +109,8 @@ int main_draw(t_cub *cub)
     mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
     mlx_destroy_image(cub->mlx, img->my_img);
     presse_key(cub);
-    // free(ray);
-    // free(img);
+    free(ray);
+    free(img);
     return (0);
 }
 

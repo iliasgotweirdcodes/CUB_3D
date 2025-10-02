@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/01 12:23:45 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/02 18:18:35 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,37 +40,26 @@
 #define KEY_D 100
 # define TILE_SIZE 64
 
-// macos
 
-// # define KEY_EXIT 17
-// # define ESC     53
-// # define KEY_LEF    123
-// # define KEY_RIG   124
-// # define KEY_W 13
-// # define KEY_A 0
-// # define KEY_S 1
-// # define KEY_D 2
-
-//
 typedef struct s_ray
 {
-    double wall_H_y;
-    double wall_H_x;
-    double wall_V_x;
-    double wall_V_y;
-    double wall_Vhitx_in;
-    double wall_Vhity_in;
-    double wall_Hhity_in;
-    double wall_Hhitx_in;
-    double wall_FX;
-    double wall_FY;
-    double  V_distance;
-    double  H_distance;
+    double wall_h_y;
+    double wall_h_x;
+    double wall_v_x;
+    double wall_v_y;
+    double wall_vhitx_in;
+    double wall_vhity_in;
+    double wall_hhity_in;
+    double wall_hhitx_in;
+    double wall_fx;
+    double wall_fy;
+    double  v_distance;
+    double  h_distance;
     bool fac_up;
     bool fac_down;
     bool fac_lef;
     bool fac_right;
-    double  Fdistance;
+    double  fdistance;
     bool hit_vertical;
     int wall_height;
     int index;
@@ -130,19 +119,18 @@ typedef struct s_cub
     t_img tex_ea;
 } t_cub;
 
-// void	applly_map(t_cub *cub, int x, int y);
 void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
 void	ft_set_dir(t_cub *cub);
 double	ft_to_rad(double dgr);
 void	ft_set_line(t_cub *cub, double x_1, double y_1, int color);
-void	ft_wall_H_dis(t_cub *cub, t_ray *ray);
-void	ft_wall_V_dis(t_cub *cub, t_ray *ray);
+void	ft_wall_h_dis(t_cub *cub, t_ray *ray);
+void	ft_wall_v_dis(t_cub *cub, t_ray *ray);
 void	ft_insec_h(t_cub *cub, t_ray *ray);
 void	ft_insec_v(t_cub *cub, t_ray *ray);
 void	ft_init_facing(t_ray *ray);
 void	ft_small_dis(t_ray *ray);
-void	ft_draw_wall(t_cub * cub, t_ray *ray);
+void	ft_draw_wall(t_cub *cub, t_ray *ray);
 double	fix_ang(double angle);
 int		key_re(int keycode, t_cub *cub);
 int		key_pr(int keycode, t_cub *cub);

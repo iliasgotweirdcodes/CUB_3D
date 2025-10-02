@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_textures.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
+/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 14:57:04 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/30 14:36:25 by ilel-hla         ###   ########.fr       */
+/*   Updated: 2025/10/02 18:05:48 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ t_img	*choose_wall_texture(t_cub *cub, t_ray *ray, int *tex_x)
 			wall_tex = &cub->tex_we;
 		else if (ray->fac_right)
 			wall_tex = &cub->tex_ea;
-		wall_hit = (ray->wall_V_y / TILE_SIZE) - floor(ray->wall_V_y / TILE_SIZE);
+		wall_hit = (ray->wall_v_y / TILE_SIZE) - floor(ray->wall_v_y / TILE_SIZE);
 	}
 	else
 	{
@@ -51,7 +51,7 @@ t_img	*choose_wall_texture(t_cub *cub, t_ray *ray, int *tex_x)
 			wall_tex = &cub->tex_no;
 		else if (ray->fac_down)
 			wall_tex = &cub->tex_so;
-		wall_hit = (ray->wall_H_x / TILE_SIZE) - floor(ray->wall_H_x / TILE_SIZE);
+		wall_hit = (ray->wall_h_x / TILE_SIZE) - floor(ray->wall_h_x / TILE_SIZE);
 	}
 	*tex_x = (int)(wall_hit * wall_tex->width);
 	if (ray->hit_vertical && ray->fac_right)

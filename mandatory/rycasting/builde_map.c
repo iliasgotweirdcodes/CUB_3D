@@ -6,15 +6,17 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 12:44:09 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/02 18:00:08 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+
 double	ft_to_rad(double dgr)
 {
 	return (dgr * (M_PI / 180));
 }
+
 void	serche_snwe(t_cub *cub)
 {
 	int	j;
