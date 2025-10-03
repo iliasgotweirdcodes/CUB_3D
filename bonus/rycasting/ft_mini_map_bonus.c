@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 10:21:25 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/02 17:42:42 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/03 21:00:23 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,11 @@ int	applly_map(t_cub *cub, t_img **img)
 		{
 			int x = floor(j / TILE_SIZE);
 			int y = floor(i / TILE_SIZE);
+			if (x < 0 || x > cub->map_width - 1 || y < 0 || y > cub->map_height - 1)
+			{
+				x = 0;
+				y = 0;
+			}
 			if (x < 0 || x > (cub->map_width / TILE_SIZE) || y < 0 || y > (cub->map_height / TILE_SIZE))
 			{
 				my_mlx_pixel_put(*img, (j - cub->start_x) * MINI_TILE, (i - cub->start_y) * MINI_TILE, 0x000000);
