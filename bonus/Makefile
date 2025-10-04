@@ -12,6 +12,7 @@ BSRC = 	cub_bonus.c\
 		rycasting/ft_help_bonus.c\
 		rycasting/ft_rot_mouse_bonus.c\
 		rycasting/ft_mini_map_bonus.c\
+		rycasting/ft_help_move_bonus.c\
 		gnl/get_next_line_bonus.c\
 		gnl/get_next_line_utils_bonus.c\
     	parsing/parsing_bonus.c\

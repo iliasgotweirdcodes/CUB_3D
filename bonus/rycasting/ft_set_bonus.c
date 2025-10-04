@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 18:09:03 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/04 17:01:47 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,12 @@ void	ft_set_line(t_cub *cub, double x_1, double y_1, int color)
 		p_y += y_inc;
 		steps -= 1;
 	}
+}
+
+void	ft_move_x(t_cub *cub, double next_px, int edg)
+{
+	if (ft_help_press(cub, next_px, cub->p_y, edg))
+		cub->p_x = next_px;
+	else
+		next_px = cub->p_x;
 }

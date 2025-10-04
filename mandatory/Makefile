@@ -10,6 +10,7 @@ SRC = 	cub.c\
 		rycasting/ft_mouvment.c\
 		rycasting/ft_intersection.c\
 		rycasting/ft_help.c\
+		rycasting/ft_help_move.c\
 		gnl/get_next_line.c gnl/get_next_line_utils.c \
     	parsing/parsing.c parsing/check_file_ext.c parsing/parse_map_file.c \
     	parsing/parsing_utils.c parsing/parse_map_file1.c parsing/parse_map_file2.c \

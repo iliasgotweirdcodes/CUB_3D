@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/03 20:22:21 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/04 17:55:24 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ typedef struct s_ray
 	int		wall_height;
 	int		index;
 	double	dir;
+	double	step_x;
+	double	step_y;
 }	t_ray;
 
 typedef struct s_img
@@ -115,13 +117,13 @@ typedef struct s_cub
 	double	end_x;
 	double	end_y;
 	t_key	*key;
-	t_img tex_no;
-    t_img tex_so;
-    t_img tex_we;
-    t_img tex_ea;
+	t_img	tex_no;
+	t_img	tex_so;
+	t_img	tex_we;
+	t_img	tex_ea;
 	t_img	*imgs;
-	double mini_m_w;
-    double mini_m_h;
+	double	mini_m_w;
+	double	mini_m_h;
 }	t_cub;
 
 int		applly_map(t_cub *cub, t_img **img);
@@ -144,6 +146,16 @@ int		ft_move_mouse(int x, int y, t_cub *cub);
 int		main_draw(t_cub *cub);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_init_minim(t_cub *cub);
+void	ft_set_line(t_cub *cub, double x_1, double y_1, int color);
+void	ft_help_inter_h(t_cub *cub, t_ray *ray, double nx_s_y, double nx_s_x);
+void	ft_help_inter_v(t_cub *cub, t_ray *ray, double nx_s_y, double nx_s_x);
+void	ft_move_x(t_cub *cub, double next_px, int edg);
+void	ft_move_d(t_cub *cub, double next_px, double next_py, double new_dir);
+void	ft_move_a(t_cub *cub, double next_px, double next_py, double new_dir);
+void	ft_move_w(t_cub *cub, double next_px, double next_py, double new_dir);
+void	ft_move_s(t_cub *cub, double next_px, double next_py, double new_dir);
+int		ft_help_press(t_cub *cub, double next_px, double next_py, int edg);
+void	ft_move_x(t_cub *cub, double next_px, int edg);
 
 ///////parssing///////
 
