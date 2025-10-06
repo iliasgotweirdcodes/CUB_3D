@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/06 10:56:03 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 17:58:55 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,6 +124,13 @@ typedef struct s_cub
 	t_img	*imgs;
 	double	mini_m_w;
 	double	mini_m_h;
+	double	h_door_dis_x;
+	double	h_door_dis_y;
+	double	v_door_dis_x;
+	double	v_door_dis_y;
+	double	v_door_dis;
+	double	h_door_dis;
+	double	f_door_dis;
 }	t_cub;
 
 int		applly_map(t_cub *cub, t_img **img);
