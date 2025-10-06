@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/04 17:55:24 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 10:56:03 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,6 +156,11 @@ void	ft_move_w(t_cub *cub, double next_px, double next_py, double new_dir);
 void	ft_move_s(t_cub *cub, double next_px, double next_py, double new_dir);
 int		ft_help_press(t_cub *cub, double next_px, double next_py, int edg);
 void	ft_move_x(t_cub *cub, double next_px, int edg);
+int		press_x(t_cub *cub);
+int		clear_win(t_cub *cub);
+void	ft_init_all(t_ray *ray);
+void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
+void	ft_help_init_b(t_ray *ray, t_cub *cub);
 
 ///////parssing///////
 

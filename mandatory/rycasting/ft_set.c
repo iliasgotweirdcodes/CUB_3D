@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/04 16:42:36 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 10:33:20 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,27 @@ void	ft_move_x(t_cub *cub, double next_px, int edg)
 		cub->p_x = next_px;
 	else
 		next_px = cub->p_x;
+}
+
+void	ft_init_all(t_ray *ray)
+{
+	ray->wall_h_x = INT_MAX;
+	ray->wall_h_y = INT_MAX;
+	ray->wall_v_x = INT_MAX;
+	ray->wall_v_y = INT_MAX;
+	ray->h_distance = INT_MAX;
+	ray->v_distance = INT_MAX;
+	ray->hit_vertical = false;
+}
+
+void	ft_help_init(t_ray *ray, t_cub *cub)
+{
+	ft_init_all(ray);
+	ft_init_facing(ray);
+	ft_insec_v(cub, ray);
+	ft_insec_h(cub, ray);
+	ft_wall_v_dis(cub, ray);
+	ft_wall_h_dis(cub, ray);
+	ft_small_dis(ray);
+	ft_draw_wall(cub, ray);
 }

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/27 17:11:18 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 10:55:58 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,38 @@ void	serche_snwe(t_cub *cub)
 		}
 		i++;
 	}
+}
+
+void	ft_init_all(t_ray *ray)
+{
+	ray->wall_h_x = INT_MAX;
+	ray->wall_h_y = INT_MAX;
+	ray->wall_v_x = INT_MAX;
+	ray->wall_v_y = INT_MAX;
+	ray->h_distance = INT_MAX;
+	ray->v_distance = INT_MAX;
+	ray->hit_vertical = false;
+}
+
+void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
+{
+	char	*dst;
+
+	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
+	{
+		dst = img->my_img_addr + (y * img->line_len + x * (img->bpp / 8));
+		*(unsigned int *)dst = color;
+	}
+}
+
+void	ft_help_init_b(t_ray *ray, t_cub *cub)
+{
+	ft_init_all(ray);
+	ft_init_facing(ray);
+	ft_insec_v(cub, ray);
+	ft_insec_h(cub, ray);
+	ft_wall_v_dis(cub, ray);
+	ft_wall_h_dis(cub, ray);
+	ft_small_dis(ray);
+	ft_draw_wall(cub, ray);
 }

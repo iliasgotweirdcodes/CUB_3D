@@ -2,7 +2,7 @@
 NAME = cub3D
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS = -Wall -Wextra -Werror -fsanitize=leak -g3
 
 SRC = 	cub.c\
  		rycasting/builde_map.c\

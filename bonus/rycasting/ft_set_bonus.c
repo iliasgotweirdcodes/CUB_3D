@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/04 17:01:47 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 10:44:25 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,16 @@ void	ft_move_x(t_cub *cub, double next_px, int edg)
 		cub->p_x = next_px;
 	else
 		next_px = cub->p_x;
+}
+
+int	press_x(t_cub *cub)
+{
+	mlx_destroy_window(cub->mlx, cub->win);
+	exit(0);
+}
+
+int	clear_win(t_cub *cub)
+{
+	mlx_clear_window(cub->mlx, cub->win);
+	return (1);
 }

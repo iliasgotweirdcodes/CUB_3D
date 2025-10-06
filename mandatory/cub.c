@@ -6,58 +6,14 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/04 18:06:49 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 11:39:15 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	press_x(t_cub *cub)
+int	ft_help_norm_draw(t_cub *cub, t_img *img, t_ray *ray)
 {
-	mlx_destroy_window(cub->mlx, cub->win);
-	exit(0);
-}
-
-int	clear_win(t_cub *cub)
-{
-	mlx_clear_window(cub->mlx, cub->win);
-	return (1);
-}
-
-void	ft_init_all(t_ray *ray)
-{
-	ray->wall_h_x = INT_MAX;
-	ray->wall_h_y = INT_MAX;
-	ray->wall_v_x = INT_MAX;
-	ray->wall_v_y = INT_MAX;
-	ray->h_distance = INT_MAX;
-	ray->v_distance = INT_MAX;
-	ray->hit_vertical = false;
-}
-
-void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
-{
-	char	*dst;
-
-	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
-	{
-		dst = img->my_img_addr + (y * img->line_len + x * (img->bpp / 8));
-		*(unsigned int *)dst = color;
-	}
-}
-
-int	main_draw(t_cub *cub)
-{
-	t_ray	*ray;
-	t_img	*img;
-	int		start;
-	int		end_w;
-	int		i;
-
-	ray = malloc(sizeof(t_ray));
-	img = malloc(sizeof(t_img));
-	if (!ray || !img)
-		return (0);
 	img->width = cub->width;
 	img->height = cub->height;
 	img->my_img = mlx_new_image(cub->mlx, cub->width, cub->height);
@@ -69,16 +25,19 @@ int	main_draw(t_cub *cub)
 		return (1);
 	ray->index = 0;
 	ray->dir = cub->dir - (cub->fov / 2);
+	return (0);
+}
+
+void	ft_loop_draw(t_cub *cub, t_ray *ray, t_img *img)
+{
+	int		start;
+	int		end_w;
+	int		i;
+
+	ft_help_norm_draw(cub, img, ray);
 	while (ray->index < cub->width)
 	{
-		ft_init_all(ray);
-		ft_init_facing(ray);
-		ft_insec_v(cub, ray);
-		ft_insec_h(cub, ray);
-		ft_wall_v_dis(cub, ray);
-		ft_wall_h_dis(cub, ray);
-		ft_small_dis(ray);
-		ft_draw_wall(cub, ray);
+		ft_help_init(ray, cub);
 		start = ((cub->height) / 2) - (ray->wall_height / 2);
 		if (start < 0)
 			start = 0;
@@ -87,30 +46,40 @@ int	main_draw(t_cub *cub)
 			end_w = cub->height;
 		i = 0;
 		while (i < start)
-		{
-			my_mlx_pixel_put(img, ray->index, i, cub->ceiling_color);
-			i++;
-		}
+			my_mlx_pixel_put(img, ray->index, i++, cub->ceiling_color);
 		while (start < end_w)
-		{
-			draw_textured_wall(cub, img, ray, start);
-			start++;
-		}
+			draw_textured_wall(cub, img, ray, start++);
 		i = start;
 		while (i < cub->height)
-		{
-			my_mlx_pixel_put(img, ray->index, i, cub->floor_color);
-			i++;
-		}
+			my_mlx_pixel_put(img, ray->index, i++, cub->floor_color);
 		ray->dir += (cub->fov / cub->width);
 		ray->index++;
 	}
+}
+
+int	main_draw(t_cub *cub)
+{
+	t_ray	*ray;
+	t_img	*img;
+
+	ray = malloc(sizeof(t_ray));
+	img = malloc(sizeof(t_img));
+	if (!ray || !img)
+		return (0);
+	ft_loop_draw(cub, ray, img);
 	mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
 	mlx_destroy_image(cub->mlx, img->my_img);
 	presse_key(cub);
 	free(ray);
 	free(img);
 	return (0);
+}
+
+void	ft_help_main_norm(t_cub *cub)
+{
+	serche_snwe(cub);
+	ft_set_dir(cub);
+	ft_init_key(cub);
 }
 
 int	main(int ac, char **av)
@@ -128,9 +97,7 @@ int	main(int ac, char **av)
 		return (1);
 	cub.width = 1200;
 	cub.height = 600;
-	serche_snwe(&cub);
-	ft_set_dir(&cub);
-	ft_init_key(&cub);
+	ft_help_main_norm(&cub);
 	cub.mlx = mlx_init();
 	cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
 	load_all_textures(&cub);

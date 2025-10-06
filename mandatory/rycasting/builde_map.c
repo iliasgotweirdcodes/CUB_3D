@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/02 18:00:08 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/06 10:33:30 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,5 +40,28 @@ void	serche_snwe(t_cub *cub)
 			j++;
 		}
 		i++;
+	}
+}
+
+int	press_x(t_cub *cub)
+{
+	mlx_destroy_window(cub->mlx, cub->win);
+	exit(0);
+}
+
+int	clear_win(t_cub *cub)
+{
+	mlx_clear_window(cub->mlx, cub->win);
+	return (1);
+}
+
+void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
+{
+	char	*dst;
+
+	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
+	{
+		dst = img->my_img_addr + (y * img->line_len + x * (img->bpp / 8));
+		*(unsigned int *)dst = color;
 	}
 }
