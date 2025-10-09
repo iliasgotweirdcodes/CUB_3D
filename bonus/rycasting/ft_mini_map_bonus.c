@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 10:21:25 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/04 17:53:31 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/09 16:06:04 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,6 @@ void	ft_set_player(t_img **img, t_cub *cub)
 	(cub->mini_m_h * MINI_TILE) / 2 + 1, 0xFF0000);
 }
 
-void	ft_help_norm(t_cub *cub, int x, int y)
-{
-	if (x < 0 || x > cub->map_width - 1 \
-	|| y < 0 || y > cub->map_height - 1)
-	{
-		x = 0;
-		y = 0;
-	}
-}
-
 void	ft_help_norm2(t_cub *cub, t_img **img, int i, int j)
 {
 	int	x;
@@ -59,7 +49,12 @@ void	ft_help_norm2(t_cub *cub, t_img **img, int i, int j)
 
 	x = floor(j / TILE_SIZE);
 	y = floor(i / TILE_SIZE);
-	ft_help_norm(cub, x, y);
+	if (x < 0 || x > cub->map_width - 1 \
+	|| y < 0 || y > cub->map_height - 1)
+	{
+		x = 0;
+		y = 0;
+	}
 	if (x < 0 || x > (cub->map_width / TILE_SIZE) || \
 	y < 0 || y > (cub->map_height / TILE_SIZE) || cub->map[y][x] == '1')
 		my_mlx_pixel_put(*img, (j - cub->start_x) * MINI_TILE, \
