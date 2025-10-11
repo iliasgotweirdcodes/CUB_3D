@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/06 17:58:55 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/11 13:22:51 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,7 +153,6 @@ int		ft_move_mouse(int x, int y, t_cub *cub);
 int		main_draw(t_cub *cub);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_init_minim(t_cub *cub);
-void	ft_set_line(t_cub *cub, double x_1, double y_1, int color);
 void	ft_help_inter_h(t_cub *cub, t_ray *ray, double nx_s_y, double nx_s_x);
 void	ft_help_inter_v(t_cub *cub, t_ray *ray, double nx_s_y, double nx_s_x);
 void	ft_move_x(t_cub *cub, double next_px, int edg);

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/06 10:32:45 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/11 13:22:41 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,6 @@ void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
 void	ft_set_dir(t_cub *cub);
 double	ft_to_rad(double dgr);
-void	ft_set_line(t_cub *cub, double x_1, double y_1, int color);
 void	ft_wall_h_dis(t_cub *cub, t_ray *ray);
 void	ft_wall_v_dis(t_cub *cub, t_ray *ray);
 void	ft_insec_h(t_cub *cub, t_ray *ray);
