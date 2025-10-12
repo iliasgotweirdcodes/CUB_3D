@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/11 13:22:41 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/12 15:40:20 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,7 +129,6 @@ double	fix_ang(double angle);
 int		key_re(int keycode, t_cub *cub);
 int		key_pr(int keycode, t_cub *cub);
 void	ft_init_key(t_cub *cub);
-void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_move_x(t_cub *cub, double next_px, int edg);
 void	ft_move_d(t_cub *cub, double next_px, double next_py, double new_dir);
 void	ft_move_a(t_cub *cub, double next_px, double next_py, double new_dir);
