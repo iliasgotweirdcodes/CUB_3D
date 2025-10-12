@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/06 11:39:15 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/12 18:54:59 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,19 @@ int	main(int ac, char **av)
 	cub.height = 600;
 	ft_help_main_norm(&cub);
 	cub.mlx = mlx_init();
+	if (!cub.mlx)
+	{
+		free_cub(&cub);
+		free(cub.key);
+		return (1);
+	}
 	cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
+	if (!cub.win)
+	{
+		free_cub(&cub);
+		free(cub.key);
+		return (1);
+	}
 	load_all_textures(&cub);
 	mlx_loop_hook(cub.mlx, clear_win, &cub);
 	mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
@@ -107,5 +119,7 @@ int	main(int ac, char **av)
 	mlx_hook(cub.win, 3, 1L << 1, key_re, &cub);
 	mlx_loop_hook(cub.mlx, main_draw, &cub);
 	mlx_loop(cub.mlx);
+	free(cub.key);
+	free(cub.mlx);
 	free_cub(&cub);
 }
