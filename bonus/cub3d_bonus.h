@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/11 13:22:51 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/12 22:58:19 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,6 +133,15 @@ typedef struct s_cub
 	double	f_door_dis;
 }	t_cub;
 
+typedef struct s_sprites
+{
+	void	*frames[3];
+	double	x;
+	double	y;
+	int		count;
+	int		c_frame;
+}	t_sprites;
+
 int		applly_map(t_cub *cub, t_img **img);
 void	serche_snwe(t_cub *cub);
 int		presse_key(t_cub *cub);
@@ -167,6 +176,9 @@ int		clear_win(t_cub *cub);
 void	ft_init_all(t_ray *ray);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_help_init_b(t_ray *ray, t_cub *cub);
+// void    ft_animated_sprites(t_sprites *anim, t_cub *cub, t_img *img);
+void ft_animated_sprites(t_sprites *anim, t_cub *cub);
+void    apply_animation(t_sprites *anim, t_cub *cub);
 
 ///////parssing///////
 

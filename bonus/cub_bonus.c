@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/06 18:07:07 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/13 22:05:48 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,14 +60,18 @@ int	main_draw(t_cub *cub)
 {
 	t_ray	*ray;
 	t_img	*img;
+	// t_sprites *anim;
 
 	ray = malloc(sizeof(t_ray));
 	img = malloc(sizeof(t_img));
+	// anim = malloc(sizeof(t_sprites));
 	if (!ray || !img)
 		return (0);
 	ft_help_draw_b(img, cub, ray);
 	ft_loop_draw_b(ray, cub, img);
 	applly_map(cub, &img);
+	// apply_animation(anim, cub);
+	// ft_animated_sprites(anim, cub);
 	mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
 	mlx_destroy_image(cub->mlx, img->my_img);
 	presse_key(cub);
@@ -76,22 +80,23 @@ int	main_draw(t_cub *cub)
 	return (0);
 }
 
-void	ft_help_main_norm(t_cub cub)
+void	ft_help_main_norm(t_cub *cub)
 {
-	load_all_textures(&cub);
-	cub.mini_m_h = cub.height / 4;
-	cub.mini_m_w = cub.width / 4;
-	mlx_loop_hook(cub.mlx, clear_win, &cub);
-	mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
-	mlx_hook(cub.win, 2, 1L << 0, key_pr, &cub);
-	mlx_hook(cub.win, 3, 1L << 1, key_re, &cub);
-	mlx_hook(cub.win, 6, 1L << 6, ft_move_mouse, &cub);
-	mlx_loop_hook(cub.mlx, main_draw, &cub);
+	load_all_textures(cub);
+	cub->mini_m_h = cub->height / 4;
+	cub->mini_m_w = cub->width / 4;
+	mlx_loop_hook(cub->mlx, clear_win, cub);
+	mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
+	mlx_hook(cub->win, 2, 1L << 0, key_pr, cub);
+	mlx_hook(cub->win, 3, 1L << 1, key_re, cub);
+	mlx_hook(cub->win, 6, 1L << 6, ft_move_mouse, cub);
+	mlx_loop_hook(cub->mlx, main_draw, cub);
 }
 
 int	main(int ac, char **av)
 {
 	t_cub	cub;
+	// t_sprites *anim;
 
 	if (ac != 2)
 	{
@@ -100,6 +105,7 @@ int	main(int ac, char **av)
 	if (!parsing(av[1], &cub))
 		return (1);
 	cub.key = malloc(sizeof(t_key));
+	// anim = malloc(sizeof(t_sprites));
 	if (!cub.key)
 		return (1);
 	cub.width = 1200;
@@ -109,7 +115,9 @@ int	main(int ac, char **av)
 	ft_init_key(&cub);
 	cub.mlx = mlx_init();
 	cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D_bonus");
-	ft_help_main_norm(cub);
+	// apply_animation(anim, &cub);
+	// ft_animated_sprites(anim, &cub);
+	ft_help_main_norm(&cub);
 	mlx_loop(cub.mlx);
 	free_cub(&cub);
 	free(cub.key);
