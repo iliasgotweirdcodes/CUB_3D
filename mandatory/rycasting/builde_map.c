@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:32 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/12 18:57:22 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/14 16:54:06 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ int	press_x(t_cub *cub)
 {
 	mlx_destroy_window(cub->mlx, cub->win);
 	exit(0);
+	return (0);
 }
 
 int	clear_win(t_cub *cub)

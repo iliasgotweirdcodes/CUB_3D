@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/12 18:54:59 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/14 17:06:27 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,23 @@ void	ft_help_main_norm(t_cub *cub)
 	serche_snwe(cub);
 	ft_set_dir(cub);
 	ft_init_key(cub);
+	cub->width = 1200;
+	cub->height = 600;
+}
+
+void	mlx_fun(t_cub *cub)
+{
+	mlx_loop_hook(cub->mlx, clear_win, cub);
+	mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
+	mlx_hook(cub->win, 2, 1L << 0, key_pr, cub);
+	mlx_hook(cub->win, 3, 1L << 1, key_re, cub);
+	mlx_loop_hook(cub->mlx, main_draw, cub);
+}
+
+void	ft_help_intmain(t_cub *cub)
+{
+	load_all_textures(cub);
+	mlx_fun(cub);
 }
 
 int	main(int ac, char **av)
@@ -87,39 +104,27 @@ int	main(int ac, char **av)
 	t_cub	cub;
 
 	if (ac != 2)
-	{
 		return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
-	}
 	if (!parsing(av[1], &cub))
 		return (1);
 	cub.key = malloc(sizeof(t_key));
 	if (!cub.key)
 		return (1);
-	cub.width = 1200;
-	cub.height = 600;
 	ft_help_main_norm(&cub);
 	cub.mlx = mlx_init();
 	if (!cub.mlx)
 	{
 		free_cub(&cub);
-		free(cub.key);
 		return (1);
 	}
 	cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D");
 	if (!cub.win)
 	{
 		free_cub(&cub);
-		free(cub.key);
 		return (1);
 	}
-	load_all_textures(&cub);
-	mlx_loop_hook(cub.mlx, clear_win, &cub);
-	mlx_hook(cub.win, KEY_EXIT, 0, press_x, &cub);
-	mlx_hook(cub.win, 2, 1L << 0, key_pr, &cub);
-	mlx_hook(cub.win, 3, 1L << 1, key_re, &cub);
-	mlx_loop_hook(cub.mlx, main_draw, &cub);
+	ft_help_intmain(&cub);
 	mlx_loop(cub.mlx);
-	free(cub.key);
 	free(cub.mlx);
 	free_cub(&cub);
 }

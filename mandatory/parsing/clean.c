@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 17:52:54 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/10/12 18:38:33 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/14 16:52:49 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ void free_cub(t_cub *cub)
         free(cub->map);
         cub->map = NULL;
     }
+	free(cub->key);
 }
 
 void	free_map_rows(char **map, int rows)
