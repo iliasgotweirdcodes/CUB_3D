@@ -2,7 +2,7 @@ BNAME = cub3D_bonus
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror #-fsanitize=leak -g3
+CFLAGS = -Wall -Wextra -Werror
 
 BSRC = 	cub_bonus.c\
  		rycasting/builde_map_bonus.c\

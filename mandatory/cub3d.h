@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/14 16:59:56 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/18 14:34:43 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,6 +143,11 @@ int		clear_win(t_cub *cub);
 void	ft_init_all(t_ray *ray);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_help_init(t_ray *ray, t_cub *cub);
+int		ft_help_norme(t_cub *cub);
+void	ft_help_main_norm(t_cub *cub);
+void	mlx_fun(t_cub *cub);
+void	ft_help_intmain(t_cub *cub);
+int		main_draw(t_cub *cub);
 
 ///////parssing///////
 

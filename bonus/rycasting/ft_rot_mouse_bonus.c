@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 11:55:40 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/09/30 09:57:48 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/18 11:01:38 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,21 @@ int	ft_move_mouse(int x, int y, t_cub *cub)
 		cub->mouse_x = x;
 		cub->mouse_y = y;
 	}
+	return (0);
+}
+
+int	ft_help_normi(t_cub *cub)
+{
+	cub->key = malloc(sizeof(t_key));
+	if (!cub->key)
+	{
+		free_cub(cub);
+		return (1);
+	}
+	cub->width = 1200;
+	cub->height = 600;
+	serche_snwe(cub);
+	ft_set_dir(cub);
+	ft_init_key(cub);
 	return (0);
 }

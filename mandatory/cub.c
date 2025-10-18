@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/14 17:06:27 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/18 11:10:21 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,21 +84,6 @@ void	ft_help_main_norm(t_cub *cub)
 	cub->height = 600;
 }
 
-void	mlx_fun(t_cub *cub)
-{
-	mlx_loop_hook(cub->mlx, clear_win, cub);
-	mlx_hook(cub->win, KEY_EXIT, 0, press_x, cub);
-	mlx_hook(cub->win, 2, 1L << 0, key_pr, cub);
-	mlx_hook(cub->win, 3, 1L << 1, key_re, cub);
-	mlx_loop_hook(cub->mlx, main_draw, cub);
-}
-
-void	ft_help_intmain(t_cub *cub)
-{
-	load_all_textures(cub);
-	mlx_fun(cub);
-}
-
 int	main(int ac, char **av)
 {
 	t_cub	cub;
@@ -107,10 +92,8 @@ int	main(int ac, char **av)
 		return (ft_putstr_fd("Usage: ./cub3D <mapfile.cub>\n", 2), 1);
 	if (!parsing(av[1], &cub))
 		return (1);
-	cub.key = malloc(sizeof(t_key));
-	if (!cub.key)
+	if (ft_help_norme(&cub))
 		return (1);
-	ft_help_main_norm(&cub);
 	cub.mlx = mlx_init();
 	if (!cub.mlx)
 	{
@@ -121,6 +104,7 @@ int	main(int ac, char **av)
 	if (!cub.win)
 	{
 		free_cub(&cub);
+		free(cub.mlx);
 		return (1);
 	}
 	ft_help_intmain(&cub);

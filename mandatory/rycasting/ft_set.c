@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:21:31 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/11 13:22:34 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/18 11:17:42 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,16 @@ void	ft_help_init(t_ray *ray, t_cub *cub)
 	ft_wall_h_dis(cub, ray);
 	ft_small_dis(ray);
 	ft_draw_wall(cub, ray);
+}
+
+int	ft_help_norme(t_cub *cub)
+{
+	cub->key = malloc(sizeof(t_key));
+	if (!cub->key)
+	{
+		free_cub(cub);
+		return (1);
+	}
+	ft_help_main_norm(cub);
+	return (0);
 }

@@ -52,6 +52,7 @@ void free_cub(t_cub *cub)
         free(cub->map);
         cub->map = NULL;
     }
+	free(cub->key);
 }
 
 void	free_map_rows(char **map, int rows)

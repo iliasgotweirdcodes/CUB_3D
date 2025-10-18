@@ -2,7 +2,7 @@
 NAME = cub3D
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -fsanitize=leak -g3
+CFLAGS = -Wall -Wextra -Werror
 
 SRC = 	cub.c\
  		rycasting/builde_map.c\
@@ -11,6 +11,7 @@ SRC = 	cub.c\
 		rycasting/ft_intersection.c\
 		rycasting/ft_help.c\
 		rycasting/ft_help_move.c\
+		rycasting/ft_help_nrm.c\
 		gnl/get_next_line.c gnl/get_next_line_utils.c \
     	parsing/parsing.c parsing/check_file_ext.c parsing/parse_map_file.c \
     	parsing/parsing_utils.c parsing/parse_map_file1.c parsing/parse_map_file2.c \

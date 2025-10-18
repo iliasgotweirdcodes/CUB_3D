@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/12 22:58:19 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/18 11:00:25 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,6 +179,7 @@ void	ft_help_init_b(t_ray *ray, t_cub *cub);
 // void    ft_animated_sprites(t_sprites *anim, t_cub *cub, t_img *img);
 void ft_animated_sprites(t_sprites *anim, t_cub *cub);
 void    apply_animation(t_sprites *anim, t_cub *cub);
+int		ft_help_normi(t_cub *cub);
 
 ///////parssing///////
 

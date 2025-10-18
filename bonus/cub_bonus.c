@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/13 22:05:48 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/18 11:00:31 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,18 +60,14 @@ int	main_draw(t_cub *cub)
 {
 	t_ray	*ray;
 	t_img	*img;
-	// t_sprites *anim;
 
 	ray = malloc(sizeof(t_ray));
 	img = malloc(sizeof(t_img));
-	// anim = malloc(sizeof(t_sprites));
 	if (!ray || !img)
 		return (0);
 	ft_help_draw_b(img, cub, ray);
 	ft_loop_draw_b(ray, cub, img);
 	applly_map(cub, &img);
-	// apply_animation(anim, cub);
-	// ft_animated_sprites(anim, cub);
 	mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
 	mlx_destroy_image(cub->mlx, img->my_img);
 	presse_key(cub);
@@ -96,29 +92,28 @@ void	ft_help_main_norm(t_cub *cub)
 int	main(int ac, char **av)
 {
 	t_cub	cub;
-	// t_sprites *anim;
 
 	if (ac != 2)
-	{
 		return (ft_putstr_fd("Usage: ./cub3D_bonus <mapfile.cub>\n", 2), 1);
-	}
 	if (!parsing(av[1], &cub))
 		return (1);
-	cub.key = malloc(sizeof(t_key));
-	// anim = malloc(sizeof(t_sprites));
-	if (!cub.key)
+	if (ft_help_normi(&cub))
 		return (1);
-	cub.width = 1200;
-	cub.height = 600;
-	serche_snwe(&cub);
-	ft_set_dir(&cub);
-	ft_init_key(&cub);
 	cub.mlx = mlx_init();
+	if (!cub.mlx)
+	{
+		free_cub(&cub);
+		return (1);
+	}
 	cub.win = mlx_new_window(cub.mlx, cub.width, cub.height, "cub_3D_bonus");
-	// apply_animation(anim, &cub);
-	// ft_animated_sprites(anim, &cub);
+	if (!cub.win)
+	{
+		free_cub(&cub);
+		free(cub.mlx);
+		return (1);
+	}
 	ft_help_main_norm(&cub);
 	mlx_loop(cub.mlx);
+	free(cub.mlx);
 	free_cub(&cub);
-	free(cub.key);
 }
