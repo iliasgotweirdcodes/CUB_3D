@@ -30,7 +30,7 @@ BOSRC = $(BSRC:.c=.o)
 
 BHEADER = cub3d_bonus.h
 
-MLX_DIR = ./minilibx-linux
+MLX_DIR = ../minilibx-linux
 MLX = $(MLX_DIR)/libmlx.a
 MLXFLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
