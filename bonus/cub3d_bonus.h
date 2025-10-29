@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/19 11:33:35 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/29 16:25:38 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,13 +124,6 @@ typedef struct s_cub
 	t_img	*imgs;
 	double	mini_m_w;
 	double	mini_m_h;
-	double	h_door_dis_x;
-	double	h_door_dis_y;
-	double	v_door_dis_x;
-	double	v_door_dis_y;
-	double	v_door_dis;
-	double	h_door_dis;
-	double	f_door_dis;
 }	t_cub;
 
 typedef struct s_sprites
@@ -176,8 +169,7 @@ int		clear_win(t_cub *cub);
 void	ft_init_all(t_ray *ray);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_help_init_b(t_ray *ray, t_cub *cub);
-// void    ft_animated_sprites(t_sprites *anim, t_cub *cub, t_img *img);
-void ft_animated_sprites(t_sprites *anim, t_cub *cub);
+void	ft_animated_sprites(t_sprites *anim, t_cub *cub);
 void    apply_animation(t_sprites *anim, t_cub *cub);
 int		ft_help_normi(t_cub *cub);
 
