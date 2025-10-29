@@ -20,15 +20,16 @@ BSRC = 	cub_bonus.c\
 		parsing/check_file_ext_bonus.c\
 		parsing/parse_map_file_bonus.c\
     	parsing/parsing_utils_bonus.c\
-		parsing/parse_map_file1_bonus.c\
-		parsing/parse_map_file2_bonus.c\
-    	parsing/parse_map_file3_bonus.c\
-		parsing/clean_bonus.c\
+		parsing/parse_map_file1_bonus.c parsing/ft_bzero_bonus.c\
+		parsing/parse_map_file2_bonus.c parsing/door_bonus.c\
+    	parsing/parse_map_file3_bonus.c parsing/parse_map_file4_bonus.c\
+		parsing/clean_bonus.c parsing/parsing_utils1_bonus.c\
 		parsing/ft_split_bonus.c parsing/load_textures_bonus.c\
 
 BOSRC = $(BSRC:.c=.o)
 
 BHEADER = cub3d_bonus.h
+GNLHEADER = gnl/get_next_line_bonus.h
 
 MLX_DIR = ../minilibx-linux
 MLX = $(MLX_DIR)/libmlx.a
@@ -36,7 +37,7 @@ MLXFLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
 all : $(BNAME)
 
-%.o: %.c $(BHEADER)
+%.o: %.c $(BHEADER) $(GNLHEADER)
 	@$(CC) -c $< $(CFLAGS) -o $@
 	@echo "Compiling" $< "to" $@
 

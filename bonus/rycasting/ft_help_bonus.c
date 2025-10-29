@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 15:51:55 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/29 16:26:56 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/29 17:54:31 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,9 @@ void	ft_help_inter_h(t_cub *cub, t_ray *ray, double nx_s_y, double nx_s_x)
 	nx_s_y >= 0 && nx_s_y < cub->map_height * TILE_SIZE)
 	{
 		if ((cub->map && cub->map[(int)(nx_s_y / TILE_SIZE)] \
-		[(int)(nx_s_x / TILE_SIZE)] == '1'))
+		[(int)(nx_s_x / TILE_SIZE)] == '1') || \
+		(cub->map && cub->map[(int)(nx_s_y / TILE_SIZE)] \
+		[(int)(nx_s_x / TILE_SIZE)] == 'D'))
 		{
 			ray->wall_h_x = nx_s_x;
 			if (ray->fac_up)
@@ -69,7 +71,9 @@ void	ft_help_inter_v(t_cub *cub, t_ray *ray, double nx_s_y, double nx_s_x)
 	nx_s_x >= 0 && nx_s_x < cub->map_width * TILE_SIZE)
 	{
 		if ((cub->map && cub->map[(int)(nx_s_y / TILE_SIZE)] \
-		[(int)(nx_s_x / TILE_SIZE)] == '1'))
+		[(int)(nx_s_x / TILE_SIZE)] == '1') || \
+		(cub->map && cub->map[(int)(nx_s_y / TILE_SIZE)] \
+		[(int)(nx_s_x / TILE_SIZE)] == 'D'))
 		{
 			if (ray->fac_lef)
 				ray->wall_v_x = nx_s_x + 1;

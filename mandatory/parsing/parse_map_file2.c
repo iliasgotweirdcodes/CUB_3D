@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map_file2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 21:28:18 by ilel-hla          #+#    #+#             */
-/*   Updated: 2025/09/18 14:48:31 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/07 14:50:53 by ilel-hla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,25 +69,31 @@ int	validate_bottom_lines(int fd)
 	return (1);
 }
 
-int	check_for_gaps(char *line)
+int	read_map_rows(int fd, t_cub *cub, char *line)
 {
-	int	j;
+	int	i;
 
-	j = 0;
-	while (line[j])
+	i = 0;
+	while (line && i < cub->map_height)
 	{
-		if (line[j] != ' ' && line[j] != '\t' && line[j] != '\n')
-			return (1);
-		j++;
+		if (!check_for_gaps(line))
+			return (close(fd), free(line), free_map_rows(cub->map, i), 0);
+		cub->map[i] = pad_line(line, cub->map_width);
+		if (!cub->map[i])
+			return (close(fd), free(line), free_map_rows(cub->map, i), 0);
+		i++;
+		free(line);
+		line = get_next_line(fd);
 	}
-	return (0);
+	free(line);
+	cub->map[i] = NULL;
+	return (1);
 }
 
 int	read_map(char *file, t_cub *cub)
 {
 	int		fd;
 	char	*line;
-	int		i;
 
 	cub->map_width = map_width(file);
 	cub->map_height = map_height(file);
@@ -100,21 +106,10 @@ int	read_map(char *file, t_cub *cub)
 	if (fd < 0)
 		return (0);
 	line = skip_to_first_map_line(fd);
-	i = 0;
-	while (line && i < cub->map_height)
-	{
-		if (!check_for_gaps(line))
-			return (free(line), free_map_rows(cub->map, i), close(fd), 0);
-		cub->map[i] = pad_line(line, cub->map_width);
-		if (!cub->map[i])
-			return (free(line), free_map_rows(cub->map, i), close(fd), 0);
-		i++;
-		free(line);
-		line = get_next_line(fd);
-	}
-	free(line);
-	cub->map[i] = NULL;
+	if (!read_map_rows(fd, cub, line))
+		return (0);
 	if (!validate_bottom_lines(fd))
-		return (free_map_rows(cub->map, i), close(fd), 0);
-	return (close(fd), 1);
+		return (close(fd), free_map_rows(cub->map, cub->map_height), 0);
+	close(fd);
+	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 23:41:37 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/18 11:00:31 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/29 17:49:35 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ int	main_draw(t_cub *cub)
 	ft_help_draw_b(img, cub, ray);
 	ft_loop_draw_b(ray, cub, img);
 	applly_map(cub, &img);
+	draw_animated_sprite(cub->anim, img);
 	mlx_put_image_to_window(cub->mlx, cub->win, img->my_img, 0, 0);
 	mlx_destroy_image(cub->mlx, img->my_img);
 	presse_key(cub);
@@ -78,7 +79,13 @@ int	main_draw(t_cub *cub)
 
 void	ft_help_main_norm(t_cub *cub)
 {
+	cub->anim = malloc(sizeof(t_sprites));
+	if (!cub->anim)
+		return ;
 	load_all_textures(cub);
+	ft_bzero(cub->anim, sizeof(t_sprites));
+	init_frames(cub->anim);
+	load_all_sprite_frames(cub->anim, cub->mlx, cub);
 	cub->mini_m_h = cub->height / 4;
 	cub->mini_m_w = cub->width / 4;
 	mlx_loop_hook(cub->mlx, clear_win, cub);

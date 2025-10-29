@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/29 16:25:38 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/29 17:49:27 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,9 @@
 # define KEY_D 100
 # define TILE_SIZE 64
 # define MINI_TILE 0.8
+
+# define ANIM_FRAMES 4
+# define TICKS_PER_FRAME 10
 
 typedef struct s_ray
 {
@@ -65,14 +68,28 @@ typedef struct s_ray
 
 typedef struct s_img
 {
-	void	*my_img;
-	char	*my_img_addr;
-	int		bpp;
-	int		end;
-	int		line_len;
-	int		width;
-	int		height;
+	void			*my_img;
+	char			*my_img_addr;
+	int				bpp;
+	int				end;
+	int				line_len;
+	int				width;
+	int				height;
+	char			*pixel;
+	int				color;
+	unsigned int	c;
+	int				wall_start;
+	int				wall_pixel_pos;
 }	t_img;
+
+typedef struct s_sprites
+{
+	t_img	frames[4];
+	char	*frame_paths[4];
+	int		count;
+	int		x;
+	int		y;
+}	t_sprites;
 
 typedef struct s_key
 {
@@ -86,54 +103,56 @@ typedef struct s_key
 
 typedef struct s_cub
 {
-	void	*mlx;
-	void	*win;
-	char	**map;
-	int		map_height;
-	int		map_width;
-	char	*no_texture;
-	char	*so_texture;
-	char	*we_texture;
-	char	*ea_texture;
-	int		floor_color;
-	int		ceiling_color;
-	int		height;
-	int		width;
-	double	p_x;
-	double	p_y;
-	double	m_x;
-	double	m_y;
-	int		dir_y;
-	int		dir_x;
-	double	dir;
-	char	trend;
-	void	*img;
-	void	*img1;
-	double	fov;
-	int		mouse_x;
-	int		mouse_y;
-	double	start_x;
-	double	start_y;
-	double	end_x;
-	double	end_y;
-	t_key	*key;
-	t_img	tex_no;
-	t_img	tex_so;
-	t_img	tex_we;
-	t_img	tex_ea;
-	t_img	*imgs;
-	double	mini_m_w;
-	double	mini_m_h;
+	void				*mlx;
+	void				*win;
+	char				**map;
+	int					map_height;
+	int					map_width;
+	char				*no_texture;
+	char				*so_texture;
+	char				*we_texture;
+	char				*ea_texture;
+	int					floor_color;
+	int					ceiling_color;
+	int					height;
+	int					width;
+	int					open_door;
+	double				p_x;
+	double				p_y;
+	double				m_x;
+	double				m_y;
+	int					dir_y;
+	int					dir_x;
+	double				dir;
+	char				trend;
+	void				*img;
+	void				*img1;
+	double				fov;
+	int					mouse_x;
+	int					mouse_y;
+	double				start_x;
+	double				start_y;
+	double				end_x;
+	double				end_y;
+	t_key				*key;
+	t_img				tex_no;
+	t_img				tex_so;
+	t_img				tex_we;
+	t_img				tex_ea;
+	t_img				*imgs;
+	double				mini_m_w;
+	double				mini_m_h;
+	char				*door_texture;
+	t_img				tex_door;
+	double				h_door_dis_x;
+	double				h_door_dis_y;
+	double				v_door_dis_x;
+	double				v_door_dis_y;
+	double				v_door_dis;
+	double				h_door_dis;
+	double				f_door_dis;
+	struct s_sprites	*anim;
 }	t_cub;
-
-typedef struct s_sprites
-{
-	void	*frames[3];
-	double	x;
-	double	y;
-	int		count;
-	int		c_frame;
-}	t_sprites;
 
 int		applly_map(t_cub *cub, t_img **img);
 void	serche_snwe(t_cub *cub);
@@ -169,8 +188,6 @@ int		clear_win(t_cub *cub);
 void	ft_init_all(t_ray *ray);
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	ft_help_init_b(t_ray *ray, t_cub *cub);
-void	ft_animated_sprites(t_sprites *anim, t_cub *cub);
-void    apply_animation(t_sprites *anim, t_cub *cub);
 int		ft_help_normi(t_cub *cub);
 
 ///////parssing///////
@@ -187,6 +204,12 @@ void	free_cub(t_cub *cub);
 void	free_textures(t_cub *cub);
 void	free_map_rows(char **map, int rows);
 int		check_file_extension(char *filename);
+char	get_cfg_type(char *line);
+int		valid_comma_count(char *line);
+int		check_config(t_cub *cub, char *line, int fd);
+int		parse_texture(t_cub *cub, char *line, char *id, int fd);
+int		parse_color(t_cub *cub, char *line, char id, int fd);
+void	handle_cfg_line(t_cub *cub, char *line, int *count, int fd);
 int		parse_cfg(t_cub *cub, int fd);
 int		read_map(char *file, t_cub *cub);
 int		check_valid_chars(t_cub *cub);
@@ -197,9 +220,19 @@ int		is_map_line(char *line);
 int		map_height(char *file);
 int		map_width(char *file);
 void	ft_error(t_cub *cub, char *line, char *msg, int fd);
-void	load_all_textures(t_cub *cub);
 int		check_for_gaps(char *line);
+int		validate_configs(t_cub *cub);
 int		parsing(char *file, t_cub *cub);
-void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int y);
+void	load_texture(t_img *img, void *mlx_ptr, char *path, t_cub *cub);
+void	load_all_textures(t_cub *cub);
+void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int start);
+int		check_doors(t_cub *cub);
+int		check_valid_doors(t_cub *cub);
+int		is_door(t_cub *cub, t_ray *ray);
+int		tex_help_n(t_img *tex, double wall_hit);
+void	init_frames(t_sprites *anim);
+void	load_all_sprite_frames(t_sprites *anim, void *mlx_ptr, t_cub *cub);
+void	draw_animated_sprite(t_sprites *anim, t_img *img);
+void	ft_bzero(void *s, size_t n);
 
 #endif

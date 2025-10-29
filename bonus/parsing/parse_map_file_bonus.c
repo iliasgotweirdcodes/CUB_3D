@@ -1,24 +1,30 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_map_file_bonus.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/07 19:47:33 by ilel-hla          #+#    #+#             */
+/*   Updated: 2025/10/08 17:14:53 by ilel-hla         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
 
-char	get_cfg_type(char *line)
+char	**get_texture_dst(t_cub *cub, char *id, char *trim, int fd)
 {
-	int	i = 0;
-	while (line[i] == ' ' || line[i] == '\t')
-		i++;
-	if (ft_strncmp(line + i, "NO ", 3) == 0)
-		return ('N');
-	if (ft_strncmp(line + i, "SO ", 3) == 0)
-		return ('S');
-	if (ft_strncmp(line + i, "WE ", 3) == 0)
-		return ('W');
-	if (ft_strncmp(line + i, "EA ", 3) == 0)
-		return ('E');
-	if (ft_strncmp(line + i, "F ", 2) == 0)
-		return ('F');
-	if (ft_strncmp(line + i, "C ", 2) == 0)
-		return ('C');
-	return (0);
+	if (ft_strlen(id) == 2 && ft_strncmp(id, "NO", 2) == 0)
+		return (&cub->no_texture);
+	if (ft_strlen(id) == 2 && ft_strncmp(id, "SO", 2) == 0)
+		return (&cub->so_texture);
+	if (ft_strlen(id) == 2 && ft_strncmp(id, "WE", 2) == 0)
+		return (&cub->we_texture);
+	if (ft_strlen(id) == 2 && ft_strncmp(id, "EA", 2) == 0)
+		return (&cub->ea_texture);
+	free(trim);
+	ft_error(cub, NULL, "Invalid texture identifier\n", fd);
+	return (NULL);
 }
 
 int	parse_texture(t_cub *cub, char *line, char *id, int fd)
@@ -31,20 +37,7 @@ int	parse_texture(t_cub *cub, char *line, char *id, int fd)
 	trim = ft_strtrim(line, " \t\n");
 	if (!trim)
 		ft_error(cub, NULL, "Failed to allocate memory for texture\n", fd);
-	dst = NULL;
-	if (ft_strlen(id) == 2 && ft_strncmp(id, "NO", 2) == 0)
-		dst = &cub->no_texture;
-	else if (ft_strlen(id) == 2 && ft_strncmp(id, "SO", 2) == 0)
-		dst = &cub->so_texture;
-	else if (ft_strlen(id) == 2 && ft_strncmp(id, "WE", 2) == 0)
-		dst = &cub->we_texture;
-	else if (ft_strlen(id) == 2 && ft_strncmp(id, "EA", 2) == 0)
-		dst = &cub->ea_texture;
-	else
-	{
-		free(trim);
-		ft_error(cub, NULL, "Invalid texture identifier\n", fd);
-	}
+	dst = get_texture_dst(cub, id, trim, fd);
 	if (*dst != NULL)
 	{
 		free(trim);
@@ -54,40 +47,11 @@ int	parse_texture(t_cub *cub, char *line, char *id, int fd)
 	return (1);
 }
 
-int	valid_comma_count(char *line)
+void	validate_rgb(char **split, int *rgb, t_cub *cub, int fd)
 {
-	int c;
-	int j;
-
-	if (!line)
-		return (0);
-	j = 0;
-	c = 0;
-	while (line[j])
-	{
-		if (line[j] == ',')
-			c++;
-		j++;
-	}
-	return (c == 2);
-}
-
-int	parse_color(t_cub *cub, char *line, char id, int fd)
-{
-	char	**split;
-	int		rgb[3];
 	int		i;
-	int		color;
 	char	*trim;
 
-	while (*line == ' ' || *line == '\t')
-		line++;
-	split = ft_split(line, ',');
-	if (!valid_comma_count(line) || !split || !split[0] || !split[1] || !split[2] || split[3])
-	{
-		free_split(split);
-		ft_error(cub, NULL, "Color must have exactly three values separated by two commas\n", fd);
-	}
 	i = 0;
 	while (i < 3)
 	{
@@ -101,79 +65,57 @@ int	parse_color(t_cub *cub, char *line, char id, int fd)
 		}
 		i++;
 	}
+}
+
+int	parse_color(t_cub *cub, char *line, char id, int fd)
+{
+	char	**split;
+	int		rgb[3];
+	int		color;
+
+	while (*line == ' ' || *line == '\t')
+		line++;
+	split = ft_split(line, ',');
+	if (!valid_comma_count(line) || !split || !split[0] || !split[1]
+		|| !split[2] || split[3])
+	{
+		free_split(split);
+		ft_error(cub, NULL, "Color needs three values, split by two ','\n", fd);
+	}
+	validate_rgb(split, rgb, cub, fd);
 	free_split(split);
 	color = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
 	if (id == 'F')
 		cub->floor_color = color;
-	else if (id == 'C') 
+	else if (id == 'C')
 		cub->ceiling_color = color;
 	return (1);
 }
 
-int	check_config(t_cub *cub, char *line, int fd)
+void	handle_cfg_line(t_cub *cub, char *line, int *count, int fd)
 {
-	while (*line == ' ' || *line == '\t')
-		line++;
-	if (ft_strncmp(line, "NO ", 3) == 0)
-		return (parse_texture(cub, line + 3, "NO", fd));
-	if (ft_strncmp(line, "SO ", 3) == 0)
-		return (parse_texture(cub, line + 3, "SO", fd));
-	if (ft_strncmp(line, "WE ", 3) == 0)
-		return (parse_texture(cub, line + 3, "WE", fd));
-	if (ft_strncmp(line, "EA ", 3) == 0)
-		return (parse_texture(cub, line + 3, "EA", fd));
-	if (ft_strncmp(line, "F ", 2) == 0)
-		return (parse_color(cub, line + 2, 'F', fd));
-	if (ft_strncmp(line, "C ", 2) == 0)
-		return (parse_color(cub, line + 2, 'C', fd));
-	return (0);
-}
-
-int validate_configs(t_cub *cub)
-{
-    if (!cub->no_texture || !cub->so_texture || !cub->we_texture || !cub->ea_texture)
-        return (0);
-    if (cub->floor_color == -1 || cub->ceiling_color == -1)
-        return (0);
-    return (1);
-}
-
-int	parse_cfg(t_cub *cub, int fd)
-{
-	int		count = 0;
-	char	*line;
 	char	*tmp;
-	int		found_line = 0;
 
-	while ((line = get_next_line(fd)))
+	tmp = line;
+	while (*tmp == ' ' || *tmp == '\t')
+		tmp++;
+	if (*tmp == '\n' || *tmp == '\0')
+		free(line);
+	else if (*count < 6)
 	{
-		found_line = 1;
-		tmp = line;
-		while (*tmp == ' ' || *tmp == '\t')
-			tmp++;
-		if (*tmp == '\n' || *tmp == '\0')
-			free(line);
-		else if (count < 6)
-		{
-			if (check_config(cub, line, fd))
-				count++;
-			else
-			{
-				free(line);
-				ft_error(cub, NULL, "Invalid config line\n", fd);
-			}
-			free(line);
-		}
-		else if (get_cfg_type(tmp))
-			ft_error(cub, line, "Too many configuration lines\n", fd);
-		else if (!is_map_line(tmp))
-        	ft_error(cub, line, "Invalid config line Or Invalid char\n", fd);
+		if (check_config(cub, line, fd))
+			(*count)++;
 		else
+		{
 			free(line);
+			ft_error(cub, NULL, "Invalid config line\n", fd);
+		}
+		free(line);
 	}
-	if (!found_line)
-		ft_error(cub, NULL, "The map is empty\n", fd);
-	if (count != 6 || !validate_configs(cub))
-		ft_error(cub, NULL, "Invalid or missing configuration\n", fd);
-	return (1);
+	else if (get_cfg_type(tmp))
+		ft_error(cub, line, "Too many configuration lines\n", fd);
+	else if (!is_map_line(tmp))
+		ft_error(cub, line, "Invalid Config or bad character\n", fd);
+	else
+		free(line);
 }

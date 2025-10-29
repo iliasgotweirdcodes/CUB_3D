@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/19 11:34:25 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/29 17:37:54 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,10 @@ typedef struct s_img
 	int		line_len;
 	int		width;
 	int		height;
+	char	*pixel;
+	int		color;
+	int		wall_start;
+	int		wall_pixel_pos;
 }	t_img;
 
 typedef struct s_key
@@ -163,6 +167,12 @@ void	free_cub(t_cub *cub);
 void	free_textures(t_cub *cub);
 void	free_map_rows(char **map, int rows);
 int		check_file_extension(char *filename);
+char	get_cfg_type(char *line);
+int		valid_comma_count(char *line);
+int		check_config(t_cub *cub, char *line, int fd);
+int		parse_texture(t_cub *cub, char *line, char *id, int fd);
+int		parse_color(t_cub *cub, char *line, char id, int fd);
+void	handle_cfg_line(t_cub *cub, char *line, int *count, int fd);
 int		parse_cfg(t_cub *cub, int fd);
 int		read_map(char *file, t_cub *cub);
 int		check_valid_chars(t_cub *cub);
@@ -173,8 +183,8 @@ int		is_map_line(char *line);
 int		map_height(char *file);
 int		map_width(char *file);
 void	ft_error(t_cub *cub, char *line, char *msg, int fd);
-void	print_map(t_cub *cub);
 int		check_for_gaps(char *line);
+int		validate_configs(t_cub *cub);
 int		parsing(char *file, t_cub *cub);
 void	load_all_textures(t_cub *cub);
 void	draw_textured_wall(t_cub *cub, t_img *img, t_ray *ray, int start);

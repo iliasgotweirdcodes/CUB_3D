@@ -1,19 +1,30 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   clean_bonus.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/07 19:46:29 by ilel-hla          #+#    #+#             */
+/*   Updated: 2025/10/18 19:39:52 by ilel-hla         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
 
 void	free_split(char **split)
 {
-	int i;
+	int	i;
 
 	if (!split)
-		return;
+		return ;
 	i = 0;
 	while (split[i])
 		free(split[i++]);
 	free(split);
 }
 
-void free_textures(t_cub *cub)
+void	free_textures(t_cub *cub)
 {
 	if (cub->no_texture)
 		free(cub->no_texture);
@@ -26,32 +37,32 @@ void free_textures(t_cub *cub)
 	free(cub->map);
 }
 
-void free_cub(t_cub *cub)
+void	free_cub(t_cub *cub)
 {
-	int i;
+	int	i;
 
 	i = 0;
-    if (!cub)
-        return;
-    if (cub->no_texture)
-        free(cub->no_texture);
-    if (cub->so_texture)
-        free(cub->so_texture);
-    if (cub->we_texture)
-        free(cub->we_texture);
-    if (cub->ea_texture)
-        free(cub->ea_texture);
-    if (cub->map)
-    {
-        while (cub->map[i])
-        {
-            free(cub->map[i]);
-            cub->map[i] = NULL;
-            i++;
-        }
-        free(cub->map);
-        cub->map = NULL;
-    }
+	if (!cub)
+		return ;
+	if (cub->no_texture)
+		free(cub->no_texture);
+	if (cub->so_texture)
+		free(cub->so_texture);
+	if (cub->we_texture)
+		free(cub->we_texture);
+	if (cub->ea_texture)
+		free(cub->ea_texture);
+	if (cub->map)
+	{
+		while (cub->map[i])
+		{
+			free(cub->map[i]);
+			cub->map[i] = NULL;
+			i++;
+		}
+		free(cub->map);
+		cub->map = NULL;
+	}
 	free(cub->key);
 }
 

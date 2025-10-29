@@ -1,31 +1,41 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing_utils_bonus.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ilel-hla <ilel-hla@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/07 19:49:00 by ilel-hla          #+#    #+#             */
+/*   Updated: 2025/10/28 22:01:44 by ilel-hla         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
 
 int	ft_atoi(char *str)
 {
-	int	i;
-	int	res;
+	int		i;
+	int		sign;
+	long	res;
 
 	i = 0;
+	sign = 1;
 	res = 0;
-	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
+	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
 		i++;
 	if (str[i] == '-' || str[i] == '+')
 	{
-		if (str[i] == '-')
-			return (-1);
-		i++;
+		if (str[i++] == '-')
+			sign = sign * -1;
 	}
-	if (!(str[i] >= '0' && str[i] <= '9'))
-		return (-1);
 	while (str[i] >= '0' && str[i] <= '9')
-	{
-		res = res * 10 + (str[i] - '0');
-		i++;
-	}
-	if (str[i] != '\0' && str[i] != '\n')
+		res = res * 10 + (str[i++] - 48);
+	if ((sign == 1 && res > 2147483647)
+		|| (sign == -1 && res > 2147483648))
 		return (-1);
-	return (res);
+	if (str[i] != '\0')
+		return (-1);
+	return (res * sign);
 }
 
 int	ft_strncmp(char *s1, char *s2, size_t n)
@@ -44,16 +54,6 @@ int	ft_strncmp(char *s1, char *s2, size_t n)
 		i++;
 	}
 	return (0);
-}
-
-void	ft_putstr_fd(char *s, int fd)
-{
-	size_t	len;
-
-	if (!s || fd < 0)
-		return ;
-	len = ft_strlen(s);
-	write(fd, s, len);
 }
 
 char	*ft_substr(char *s, unsigned int start, size_t len)
