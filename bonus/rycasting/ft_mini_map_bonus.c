@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 10:21:25 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/09 16:06:04 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/29 18:19:34 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,9 @@ void	ft_help_norm2(t_cub *cub, t_img **img, int i, int j)
 	if (cub->map[y][x] == '0')
 		my_mlx_pixel_put(*img, (j - cub->start_x) * MINI_TILE, \
 		(i - cub->start_y) * MINI_TILE, 0xFFFFFF);
+	if (cub->map[y][x] == 'D')
+        my_mlx_pixel_put(*img, (j - cub->start_x) * MINI_TILE, \
+        (i - cub->start_y) * MINI_TILE, 0xFF);
 }
 
 int	applly_map(t_cub *cub, t_img **img)
