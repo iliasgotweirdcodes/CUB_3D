@@ -6,7 +6,7 @@
 /*   By: youmoumn <youmoumn@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/18 14:25:13 by youmoumn          #+#    #+#             */
-/*   Updated: 2025/10/29 18:15:48 by youmoumn         ###   ########.fr       */
+/*   Updated: 2025/10/30 10:00:43 by youmoumn         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@
 # define KEY_D 100
 # define TILE_SIZE 64
 # define MINI_TILE 0.8
-
 # define ANIM_FRAMES 4
 # define TICKS_PER_FRAME 10
 
